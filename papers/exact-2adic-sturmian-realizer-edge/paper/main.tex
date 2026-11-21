@@ -1,0 +1,1438 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref,microtype,booktabs,array,tabularx}
+\usepackage{xltabular}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}{Problem}
+
+\newcommand{\Zt}{\mathbb{Z}_2}
+\newcommand{\Qt}{\mathbb{Q}_2}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PH}{\Phi}
+\newcommand{\vtwo}{v_2}
+\newcommand{\ice}{\operatorname{ice}}
+\newcommand{\Av}{A(\gamma)}
+\newcommand{\bs}{\beta^{*}}
+\newcommand{\lcp}{\operatorname{lcp}}
+\newcommand{\mt}{\mu_2}
+\newcommand{\nt}{\nu_2}
+
+\begin{document}
+
+\title[Exact 2-adic exponents and the critical realizer edge]{Exact $2$-Adic Irrationality
+Exponents and the Critical Sturmian Realizer Edge of the $3x+1$ Map}
+\author{Elias De Jes\'us}
+\address{Independent Researcher. ORCID 0009-0007-0190-9143}
+\email{dejesuselias10@gmail.com}
+\date{21 November 2026}
+
+\begin{abstract}
+Let $\PH$ be the Bernstein--Lagarias conjugacy map of the $3x+1$ shortcut map and let $c_\gamma$
+be the characteristic Sturmian word of irrational slope $\gamma$, with convergent denominators
+$q_k$. We make explicit, from results already in the author's deposited manuscripts, the exact
+$2$-adic irrationality exponent at and below the critical slope: for every irrational
+$\gamma\in(0,\log_32]$,
+\[
+  \mt\bigl(\PH(c_\gamma)\bigr)\;=\;1+\limsup_k\frac{q_{k+1}}{q_k}\;=\;\ice(c_\gamma),
+\]
+both sides being $+\infty$ exactly when the partial quotients of $\gamma$ are unbounded; and we
+record the sharp spectral gap $\mt\in\{\varphi^{2}\}\cup[2+\sqrt2,\infty]$, both endpoints
+attained. We then identify the critical slope: the parity word of a width-one valuation word of
+the accelerated map is the mechanical word of slope exactly $\log_32$, and the Hecke--Mahler value
+$\Xi_{\alpha,\bs}$ of the realizer edge equals $\PH$ of that word identically. This settles the
+irrationality problem of that edge at every intercept, and, combined with Allikvere's theorem
+that $\PH$ is transcendental on every Sturmian word --- whose mechanism is his, the transfer
+identity being ours --- it gives transcendence at every intercept as well; the author's own
+earlier argument reaches only the shift orbit of the characteristic word, by a different route. We separate three notions of approximation that the
+literature has sometimes merged --- by all rationals, by positive integers, and the induced lower
+bound on least realizers --- and we attribute the effective positive-integer bound at the critical
+slope to Houze and to Weaver, whose exponent $2$ (and, at one intercept, $11/6+\eta$) supersedes
+what the exponent classification gives: the classification contributes nothing to the realizer
+floor, and we say so. We audit the measure/zero-run equivalence, the exit-time identity
+$M(k)=k+1+z_k$, and the exact depth invariant for Christoffel products, and we isolate for each
+remaining problem the one missing lemma. Finally we state what is open: the exponent above the
+critical slope (with an explicit region where two named inputs would suffice, and a computed
+failure elsewhere), the sublinear Hensel zero-run law, the optimal integer exponent, the extension
+to non-mechanical critical-density itineraries, and the fixed-origin occupation bound of the
+aligned two-block family. Nothing here bears on the convergence of $3x+1$ orbits, on the
+Periodicity Conjecture in general, or on the exclusion of divergent orbits.
+\end{abstract}
+
+\maketitle
+
+\section*{Status and non-claims}
+This is a technical synthesis, not a survey and not a new theory. Section~\ref{sec:prov} tabulates
+every statement by provenance: proved in a deposited manuscript of the author; a corollary of such
+results made explicit here; proved by another author; a connection established here by an exact
+identity; or open. Three cautions, stated once and meant:
+\begin{itemize}
+\item \emph{Nothing below bears on the Collatz conjecture.} No statement here excludes divergent
+  orbits, excludes nontrivial cycles, or proves the Periodicity Conjecture of Lagarias
+  \cite{Lagarias85} in any generality. The words treated are Sturmian --- a measure-zero subclass
+  of binary parity sequences, of zero entropy and factor complexity $p(L)=L+1$ --- whereas that
+  conjecture quantifies over all aperiodic words. The \emph{slopes} covered are uncountably many:
+  Theorem~\ref{thm:A} holds for every irrational $\gamma\in(0,\log_32]$. Only the intercepts in
+  the shift-orbit statements are countable.
+\item \emph{The effective positive-integer bound at the critical slope is not the author's.} It is
+  due to Houze \cite{Houze26} at intercept $0$, with sharp constants and a Lean development, and
+  to Weaver \cite{P84} at every intercept; Weaver also reports an improvement to $11/6+\eta$ at the
+  characteristic intercept. The exponent classification of \S\ref{sec:class} does not prove or
+  improve either, and \S\ref{sec:three} says exactly why.
+\item \emph{Two external theorems are used as inputs without independent verification}:
+  \cite[Thm.~1 and Thm.~9]{P84} and \cite[Thm.~1, Cor.~2, Cor.~21]{Houze26}. They are flagged at
+  every use. The author's own results are re-derived or re-verified here wherever they are used
+  quantitatively, with the exceptions listed in \S\ref{sec:verif}; the qualitative input
+  \cite[Cor.~10.5]{DJirr} is cited, not reproved.
+\end{itemize}
+
+\section{Notation, and two exponents that must not be confused}\label{sec:not}
+
+\subsection{The maps}
+$T$ denotes the \emph{shortcut} map on $\Zt$: $T(x)=x/2$ for $x$ even, $T(x)=(3x+1)/2$ for $x$
+odd. Its parity vector is $\pi(x)=(x_0\bmod 2,\,x_1\bmod2,\dots)$ with $x_t=T^t(x)$, and
+$\PH\colon\{0,1\}^{\N}\to\Zt$ is the Bernstein--Lagarias conjugacy \cite{BL96}, the inverse of
+$\pi$; it is an isometry in the strong sense
+\begin{equation}\label{eq:iso}
+  \vtwo\bigl(\PH(v)-\PH(w)\bigr)=\lcp(v,w),
+\end{equation}
+the length of the longest common prefix. $\widehat T$ denotes the \emph{accelerated} map on odd
+integers, $\widehat T(m)=(3m+1)/2^{\vtwo(3m+1)}$, with valuation word $d_i=\vtwo(3m_i+1)\ge1$ and
+discharge $S_j=\sum_{i<j}d_i$.
+
+\subsection{Two slopes and one intercept}
+Throughout
+\begin{gather*}
+  \alpha=\log_23=1.5849625\ldots\quad(\text{\emph{valuation} slope}),\\
+  \gamma=1/\alpha=\log_32=0.6309297\ldots\quad(\text{\emph{parity} slope}),
+\end{gather*}
+and $\bs\in[0,1)$ denotes an \emph{accelerated intercept}, i.e.\ the intercept of a valuation word
+$S_j=\lfloor j\alpha+\bs\rfloor$. We reserve $\gamma$ for a general slope in $(0,1)$ as well, so
+that ``$\gamma=\log_32$'' is the critical case, and we write
+\[
+  \Av=\max(1,\gamma\log_23),\qquad \varphi=\tfrac{1+\sqrt5}2 .
+\]
+\textbf{A notation warning.} Houze \cite{Houze26} writes $\alpha$ for the parity slope $\log_32$,
+i.e.\ for our $\gamma$; the Sturmian--Mahler edge note \cite{DJedge} and the Christoffel depth note
+\cite{DJchr} write $\alpha=\log_23$ as we do. Every slope quoted from \cite{Houze26} below has been
+translated.
+
+\subsection{Words}
+For irrational $\gamma\in(0,1)$ the \emph{standard characteristic word} is
+\begin{equation}\label{eq:cw}
+  c_\gamma(j)=\lfloor (j+1)\gamma\rfloor-\lfloor j\gamma\rfloor\qquad(j\ge1),
+\end{equation}
+and the \emph{mechanical words} of slope $\gamma$ and intercept $\rho$ are
+$s_{\gamma,\rho}(j)=\lfloor(j+1)\gamma+\rho\rfloor-\lfloor j\gamma+\rho\rfloor$ (lower
+convention) and $s'_{\gamma,\rho}(j)=\lceil(j+1)\gamma+\rho\rceil-\lceil j\gamma+\rho\rceil$
+(upper). The two words of intercept $0$ are $0c_\gamma$ and $1c_\gamma$; $X_\gamma$ denotes the
+Sturmian subshift of slope $\gamma$, i.e.\ all words with the same factor set. $\ice(\omega)$ is
+the initial critical exponent of Berth\'e--Holton--Zamboni \cite{BHZ06}: the supremum of the
+rational $e$ such that $\omega$ begins with a prefix power of order $e$. We use throughout
+\begin{equation}\label{eq:icefla}
+  \ice(c_\gamma)=\limsup_k\frac{q_{k+1}+q_k-2}{q_k}=1+\Lambda,\qquad
+  \lambda:=\liminf_k\frac{q_{k+1}}{q_k},\quad \Lambda:=\limsup_k\frac{q_{k+1}}{q_k},
+\end{equation}
+from \cite[\S4.2]{BHZ06}, and the uniform floor $\ice(\omega)\ge2$ valid for \emph{every} Sturmian
+word \cite{ADQZ01}, as well as $\ice(c_\gamma)\ge1+\varphi$ for characteristic words
+\cite[\S4.2]{BHZ06}.
+
+\begin{remark}[An indexing erratum, with no consequence downstream]\label{rem:index}
+\cite[\S2]{DJtr} writes \eqref{eq:cw} with $j\ge0$, which prepends a spurious letter
+$\lfloor\gamma\rfloor=0$. The depth law \eqref{eq:depth} below is \emph{false} for that word at
+alternate $k$: for $\gamma=\log_32$ the prefix of $0c_\gamma$ of length $q_k$ has periodization
+agreeing with the word to depth $4,3,26,19,148,84$ at $q_k=2,3,8,19,65,84$, against the predicted
+$3,9,25,82,147,567$ --- the prefixes of $0c_\gamma$ of length $q_k$ are not standard words. With
+\eqref{eq:cw} as stated here, the law holds at every $k$ (verified at seven slopes,
+\S\ref{sec:verif}). Every use of the law in \cite{DJtr}, and every use of it below, is to the
+standard word, so no result changes; the definition line needs the index range corrected.
+\end{remark}
+
+\subsection{Two exponents}
+For $r=p/q\in\Q$ in lowest terms with $q>0$ put $H(r)=\max(|p|,q)$. For $\xi\in\Zt$ define
+\begin{align}
+  \mt(\xi)&:=\sup\bigl\{\mu:\ |\xi-r|_2\le H(r)^{-\mu}\ \text{for infinitely many }r\in\Q\cap\Zt\bigr\},
+  \label{eq:mu}\\
+  \nt(\xi)&:=\inf\bigl\{\mu:\ \exists\,C>0\ \ |\xi-y|_2\ge C\,y^{-\mu}\ \text{for all integers }y\ge1\bigr\}.
+  \label{eq:nu}
+\end{align}
+$\mt$ is the \emph{rational} exponent in the normalisation $\mt=1+\omega_1^{(2)}$, where
+$\omega_1^{(2)}$ is Koksma's exponent as used in \cite[\S2.4, eq.~(7)]{DJtr}: the supremum of the
+$w$ with $|\xi-r|_2\le H(r)^{-(1+w)}$ infinitely often. $\nt$ is the \emph{positive-integer}
+exponent; it is the quantity asked for in \cite[\S12, problem~(2)]{DJirr} and
+\cite[Open Problem~2]{DJedge}. The approximants in \eqref{eq:mu} are restricted to
+$\Q\cap\Zt$, the rationals of odd denominator, which loses nothing: if $q$ is even then
+$|r|_2>1\ge|\xi|_2$, so $|\xi-r|_2=|r|_2>1$ and the inequality in \eqref{eq:mu} fails for every
+$\mu\ge0$.
+
+Two combinatorial exponents of the \emph{word} enter alongside these. A \emph{shadow} of
+$w$ is a triple $(U,V,L)$ with $V$ nonempty and $L\ge|UV|$ such that $w$ and $UV^{\infty}$
+agree on their first $L$ letters; the \emph{Diophantine exponent} of
+Adamczewski--Bugeaud is
+\begin{equation}\label{eq:dio}
+  \operatorname{Dio}(w)=\sup\Bigl\{\eta\ge1:\ \exists\text{ shadows }(U_n,V_n,L_n),\
+  |V_n|\to\infty,\ L_n\ge\eta\,|U_nV_n|\Bigr\},
+\end{equation}
+while $\ice(w)$ is the same supremum restricted to $U_n$ empty, i.e.\ to initial powers; hence
+\begin{equation}\label{eq:dioice}
+  \operatorname{Dio}(w)\ \ge\ \ice(w).
+\end{equation}
+The inequality can be strict, and for words of low complexity it must be: Adamczewski showed
+that a coding of a rotation by an arc can have $\ice=1$, with no long initial power at all, while
+$\operatorname{Dio}>1$ always holds for sublinear complexity \cite{BD26}.
+
+\textbf{Four exponents, four roles, no interchangeability.} $\ice$ and $\operatorname{Dio}$ are
+properties of the word; $\mt$ and $\nt$ are properties of its $2$-adic image. Each pair of
+implications below is one-way, and the note uses them only in the direction stated:
+$\ice\le\operatorname{Dio}$ bounds the word's repetitions from below;
+$\operatorname{Dio}/\Av\le\mt$ (Proposition~\ref{p:genint}) converts repetitions into rational
+approximations; $\nt\le\mt$ (Proposition~\ref{p:twoexp}) restricts the approximants to $\Z$; and
+the realizer floor of \S\ref{sec:three} needs $\nt$, not $\mt$. In particular a transcendence
+theorem obtained from $\operatorname{Dio}$ determines no exact value of $\mt$, a bound on
+$\operatorname{Dio}$ improves no realizer floor, and neither supplies the shadow-height law (H)
+of \S\ref{sec:above}, which is a \emph{lower} bound on heights where all of these are upper
+bounds.
+
+One more identification, to prevent double notation: the \emph{drift pressure}
+$m(\delta)=\max(1,\delta\log_23)$ of \cite{All26} is the height cost $\Av$ of this note, at
+$\delta=\gamma$. We write $\Av$ throughout.
+
+Three facts about the pair $(\mt,\nt)$ organise everything below.
+
+\begin{proposition}\label{p:twoexp}
+Let $\xi\in\Zt$ be irrational.
+\begin{enumerate}
+\item $\nt(\xi)\le\mt(\xi)$, and the inequality can be strict with the right side infinite:
+  $\mt=\infty$ (a $2$-adic Liouville number) is compatible with $\nt=2$.
+\item $\mt$ is invariant under any rational affine change of variable: if $a\in\Q^{*}$,
+  $b\in\Q$ and both $\xi$ and $a\xi+b$ lie in $\Zt$, then $\mt(a\xi+b)=\mt(\xi)$. In particular
+  $\mt$ is constant along the shift orbit of a word, since
+  $2^m\PH(v)=3^{k_m}\PH(\sigma^mv)+c_m(v)$ \cite[eq.~(13)]{DJtr}; no unit hypothesis is needed,
+  as only $|a|_2$ being a fixed nonzero constant is used.
+\item $\nt$ is \emph{not} an affine invariant, because $y\mapsto ay+b$ need not preserve $\Z$.
+  One direction does transfer along the orbit, and only one is claimed: if $\xi=\PH(1w)$ and
+  $\xi'=\PH(w)$ then
+  \[
+    \nt(\xi)\ \le\ \nt(\xi') .
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) An integer $y\ge1$ has $H(y)=y$ and odd denominator, so every measure valid for all
+$r\in\Q\cap\Zt$ is in particular valid for all positive integers; since $\mt$ is also the
+infimum of the exponents admitting such a measure, $\nt\le\mt$. For the compatibility see Theorem~\ref{thm:A} with unbounded partial quotients
+together with \cite[Cor.~2]{Houze26}: at $\gamma=\log_32$ the first gives $\mt=\infty$ if the
+partial quotients of $\log_23$ are unbounded, while the second gives $\nt\le2$ unconditionally.
+(2) Both $H(ar+b)\le D\,H(r)$ and $H(r)\le D\,H(ar+b)$ hold with $D=D(a,b)$, and
+$|a\xi+b-(ar+b)|_2=|a|_2|\xi-r|_2$ with $|a|_2$ fixed; a bounded height distortion and a fixed
+factor are absorbed by $\mu\mapsto\mu-\epsilon$, $\epsilon\downarrow0$, along the necessarily
+unbounded heights. (3) For the inequality: $\xi=\PH(1w)$ begins with parity $1$, so $\xi$ is odd and
+$|\xi-n|_2=1$ for every even $n$; and for odd $n$, $T(n)=(3n+1)/2$ is an integer with
+$n<T(n)\le2n$, while \eqref{eq:iso} applied to $\sigma$ gives
+$\vtwo(\xi'-T(n))=\lcp(\sigma\pi(n),\sigma(1w))=\lcp(\pi(n),1w)-1=\vtwo(\xi-n)-1$. Hence a
+measure $|\xi'-y|_2\ge Cy^{-\mu}$ for all integers $y\ge1$ yields
+$|\xi-n|_2\ge\tfrac12C(2n)^{-\mu}$ for all integers $n\ge1$, with the same exponent. The reverse
+transfer is \emph{not} established and no equality is claimed: the $T$-preimage $(2y-1)/3$ of an
+integer $y$ is an integer only for $y\equiv2\pmod3$, so an integer measure for $\xi$ does not
+return one for $\xi'$; the affine map $y\mapsto(2y-1)/3$ sends $\Z$ into the rationals of
+denominator $3$, where only the \emph{rational} exponent $\mt$ of part~(2) is available.
+\end{proof}
+
+\begin{remark}\label{rem:nonaff}
+Proposition~\ref{p:twoexp}(3) is not pedantry; it decides a cross-paper question in
+\S\ref{sec:exit}. The integer exponent transfers from $\PH(c_\gamma)$ to $\PH(1c_\gamma)$ through
+the \emph{orbit} map $n\mapsto T(n)$, which preserves $\Z$ on odd inputs, and \emph{not} through
+the affine map on $\Q$; the opposite direction is unavailable, so $\nt$ is used below only in the
+direction the lemma supplies.
+\end{remark}
+
+\section{The exact rational exponent at and below the critical slope}\label{sec:class}
+
+\subsection{The three inputs}
+All three are theorems of \cite{DJtr}, quoted in that paper's numbering.
+
+\begin{proposition}[{\cite[Thm.~1.2]{DJtr}}]\label{p:quant}
+For every irrational $\gamma\in(0,1)$,
+\[
+  \omega_1^{(2)}\bigl(\PH(c_\gamma)\bigr)\ \ge\ \ice(c_\gamma)/\Av-1 .
+\]
+\end{proposition}
+
+\begin{proposition}[{\cite[Thm.~6.1]{DJtr}}]\label{p:liou}
+If $\gamma\in(0,1)$ is irrational with unbounded partial quotients then
+$\omega_1^{(2)}(\PH(c_\gamma))=\infty$: the value is a $2$-adic Liouville number, a $U_1$-number
+in Mahler's classification \cite{BK18}. The same holds for $\PH(1c_\gamma)$, $\PH(0c_\gamma)$ and every shift.
+No restriction on $\gamma$ is needed.
+\end{proposition}
+
+\begin{proposition}[{\cite[Thm.~7.3]{DJtr}}]\label{p:Bstar}
+Let $\gamma\in(0,\log_32]$ be irrational with bounded partial quotients. Then $\lambda,\Lambda$ are
+finite, $\lambda>1$, and for every $\mu>\max(1+\Lambda,\,1+\Lambda/\lambda)$ there is an effective
+$C>0$ with $|\PH(c_\gamma)-r|_2\ge C\,H(r)^{-\mu}$ for all $r\in\Q\cap\Zt$, and likewise for
+$\PH(1c_\gamma)$, $\PH(0c_\gamma)$ after adjusting $C$.
+\end{proposition}
+
+The mechanism behind Propositions~\ref{p:quant} and~\ref{p:Bstar} is one family of approximants.
+With $W_k$ the prefix of $c_\gamma$ of length $q_k$ and $R_k=\PH(W_k^{\infty})\in\Q\cap\Zt$ the
+\emph{periodic shadow},
+\begin{equation}\label{eq:depth}
+  L_k:=\vtwo\bigl(\PH(c_\gamma)-R_k\bigr)=\lcp(c_\gamma,W_k^{\infty})=q_{k+1}+q_k-2,
+\end{equation}
+by \eqref{eq:iso} and \cite[\S4.2]{BHZ06} (see \cite[Prop.~2.6]{DJtr}), while the heights
+$h_k:=\log_2H(R_k)$ satisfy the two-sided estimate
+\begin{equation}\label{eq:hbound}
+  q_k-O(\log q_k)\ \le\ h_k\ <\ \Av\,q_k+\log_2(3q_k)+\log_23 ,
+\end{equation}
+the upper bound being \cite[eq.~(10)]{DJtr} and the lower bound following, when $\Av=1$, from the
+separation inequality \cite[Lem.~7.1]{DJtr} applied to $R_k\ne R_{k+1}$ together with
+$\vtwo(R_k-R_{k+1})=\min(L_k,L_{k+1})=L_k$.
+
+\subsection{The classification}
+
+\begin{theorem}[Exact exponent at and below the critical slope]\label{thm:A}
+Let $\gamma\in(0,\log_32]$ be irrational. Then
+\[
+  \mt\bigl(\PH(c_\gamma)\bigr)\;=\;1+\Lambda\;=\;\ice(c_\gamma)\;\in\;[\varphi^2,\infty],
+\]
+with both sides $+\infty$ exactly when the partial quotients of $\gamma$ are unbounded. The same
+value is taken by $\PH(1c_\gamma)$, $\PH(0c_\gamma)$ and $\PH(\sigma^mc_\gamma)$ for every $m\ge0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 0.} For $\gamma\le\log_32$ one has $\gamma\log_23\le\log_32\cdot\log_23=1$, so $\Av=1$
+\emph{exactly}, with equality also at the endpoint $\gamma=\log_32$.
+
+\emph{Step 1 (lower bound).} Proposition~\ref{p:quant} and Step 0 give
+$\omega_1^{(2)}\ge\ice(c_\gamma)-1=\Lambda$, i.e.\ $\mt\ge1+\Lambda$ by $\mt=1+\omega_1^{(2)}$.
+Concretely, \eqref{eq:depth} and \eqref{eq:hbound} give
+$|\PH(c_\gamma)-R_k|_2=H(R_k)^{-(1+\Lambda)+o(1)}$ along a subsequence realising the limit
+superior.
+
+\emph{Step 2 (the threshold collapses).} If the partial quotients are bounded by $M$ then
+$q_{k+1}/q_k=a_{k+1}+q_{k-1}/q_k\ge1+1/(M+1)>1$, so $\lambda>1$ and therefore
+$\Lambda/\lambda<\Lambda$, whence $\max(1+\Lambda,1+\Lambda/\lambda)=1+\Lambda$.
+
+\emph{Step 3 (upper bound, bounded case).} Let $\mu>1+\Lambda$. By Step 2 and
+Proposition~\ref{p:Bstar} there is $C>0$ with $|\PH(c_\gamma)-r|_2\ge C\,H(r)^{-\mu}$ for all
+$r\in\Q\cap\Zt$. If some $\nu>\mu$ were admissible in \eqref{eq:mu}, infinitely many $r$ would
+satisfy $C\le H(r)^{-(\nu-\mu)}$; only finitely many rationals have height below any bound, so the
+right side tends to $0$ --- a contradiction. Hence $\mt\le\mu$, and $\mu\downarrow1+\Lambda$ gives
+$\mt\le1+\Lambda$.
+
+\emph{Step 4 (unbounded case).} Then $\Lambda=\infty=\ice(c_\gamma)$ and
+Proposition~\ref{p:liou} gives $\omega_1^{(2)}=\infty$.
+
+\emph{Step 5 (the two conventions and the shifts).} Proposition~\ref{p:twoexp}(2).
+The floor $\mt\ge\varphi^2$ is Proposition~\ref{p:gap}.
+\end{proof}
+
+\begin{remark}[What is new here, and what is not]\label{rem:novelty}
+Steps 1, 3 and 4 are Propositions~\ref{p:quant}, \ref{p:Bstar}, \ref{p:liou} verbatim, and Step 5
+is the transfer already stated there. The content made explicit is Steps 0 and 2: once
+$\lambda>1$ is noticed, the second branch of the threshold never binds and the inequality of
+\cite[Thm.~1.2]{DJtr} becomes an equality on $(0,\log_32]$. The manuscript proves both estimates
+and does not draw the equality. The framework is that of Bugeaud--Pejkovi\'c \cite{BP18}: their
+Lemma~1 is the separation inequality, their Lemma~2 the abstract measure lemma, and their
+Theorem~1 already determines exponents of this ``$\limsup$ of digit gaps'' shape for
+$\sum_ip^{c_i}$. No independent discovery is claimed.
+\end{remark}
+
+\begin{remark}[With the joint-limsup lemma, even Step 2 is unnecessary]\label{rem:joint}
+\cite[Lem.~7.2]{DJtr} takes $\liminf_kL_k/h_k$ and $\limsup_kh_{k+1}/h_k$ at \emph{different}
+indices. \cite[Lem.~2]{BP18} takes the joint limit superior, giving the threshold
+\begin{equation}\label{eq:joint}
+  \max\Bigl(\Theta,\ 1+\limsup_k\frac{h_{k+1}}{L_k-h_k}\Bigr),\qquad \Theta:=\limsup_kL_k/h_k,
+\end{equation}
+which is never larger, and which \cite[Remark after Lem.~7.2]{DJtr} itself records as the better
+of the two. When $\Av=1$, \eqref{eq:hbound} and \eqref{eq:depth} give
+$h_{k+1}/(L_k-h_k)=q_{k+1}/(q_{k+1}-2-O(\log q_k))\to1$, so \eqref{eq:joint} equals
+$\max(1+\Lambda,2)=1+\Lambda$ at once, since $\Lambda\ge\varphi>1$. Theorem~\ref{thm:A} is
+therefore more robust, and less novel, than its proof above suggests.
+\end{remark}
+
+\subsection{The sharp spectral gap}
+
+\begin{proposition}[Gap, sharp]\label{p:gap}
+For every irrational $\gamma\in(0,1)$,
+\[
+  \Lambda\in\{\varphi\}\cup[1+\sqrt2,\infty],
+\]
+with $\Lambda=\varphi$ exactly when $a_k=1$ for all large $k$. Consequently, on the range of
+Theorem~\ref{thm:A},
+\[
+  \mt\bigl(\PH(c_\gamma)\bigr)\in\{\varphi^{2}\}\cup[2+\sqrt2,\infty],\qquad
+  \varphi^{2}=2.6180339887\ldots,\quad 2+\sqrt2=3.4142135623\ldots,
+\]
+and both endpoints are attained: at $\gamma=1/\varphi$ and at $\gamma=\sqrt2-1$. In particular no
+slope in $(0,\log_32]$ has $\varphi^2<\mt<2+\sqrt2$.
+\end{proposition}
+
+\begin{proof}
+If $a_k=1$ for all large $k$ then $q_{k+1}/q_k\to\varphi$. Otherwise $a_{k+1}\ge2$ for infinitely
+many $k$; assume $\Lambda<\infty$. Fix $\delta>0$; for all large $k$, $q_k/q_{k-1}\le\Lambda+\delta$,
+so at each such $k$,
+\[
+  \frac{q_{k+1}}{q_k}=a_{k+1}+\frac{q_{k-1}}{q_k}\ \ge\ 2+\frac1{\Lambda+\delta}.
+\]
+Taking the limit superior along those $k$ and then $\delta\downarrow0$ gives
+$\Lambda\ge2+1/\Lambda$, i.e.\ $\Lambda^2-2\Lambda-1\ge0$ and $\Lambda\ge1+\sqrt2$. Both slopes
+named are in $(0,\log_32]$: $1/\varphi=0.6180\ldots<\log_32$ and $\sqrt2-1=0.4142\ldots$, with
+$\lambda=\Lambda=\varphi$ and $\lambda=\Lambda=1+\sqrt2$ respectively, and Theorem~\ref{thm:A}
+applies.
+\end{proof}
+
+\begin{remark}[Attribution]\label{rem:gapattr}
+The inequality $\Lambda\ge2+1/\Lambda$ is the argument of \cite[Rem.~24]{Houze26}, used there for
+$\gamma=\log_32$ (whose continued fraction is not eventually periodic, $\log_23$ being
+transcendental by Gelfond--Schneider, so that $a_{k+1}\ge2$ infinitely often). The abstract form
+above and its consequence for $\mt$ are the only new part. Two weaker gaps are easy to reach and
+worth distinguishing from Proposition~\ref{p:gap}: the \emph{strict} inequality $\Lambda>2$
+follows from $q_{k+1}/q_k=a_{k+1}+q_{k-1}/q_k>2$ at a single index with $a_{k+1}\ge2$, and
+$\Lambda\ge7/3$ follows from $q_{k-1}/q_k\ge1/3$ when the partial quotients are at most $2$. Both
+are superseded by $1+\sqrt2=2.4142\ldots$, which is moreover attained.
+\end{remark}
+
+\begin{example}[Constant partial quotients]\label{ex:const}
+For $\gamma=[0;\overline a]$ one has $\gamma=1/\Lambda$ and
+$\lambda=\Lambda=(a+\sqrt{a^2+4})/2$, so every such slope lies in $(0,\log_32]$ and
+Theorem~\ref{thm:A} gives $\mt=1+(a+\sqrt{a^{2}+4})/2$ exactly:
+\[
+\begin{array}{c|c|c|c}
+ a & \gamma=[0;\overline a] & \mt\bigl(\PH(c_\gamma)\bigr) & \text{decimal}\\\hline
+ 1 & 1/\varphi=0.6180339887\ldots & \varphi^2=\tfrac{3+\sqrt5}{2} & 2.6180339887498948\ldots\\
+ 2 & \sqrt2-1=0.4142135623\ldots & 2+\sqrt2 & 3.4142135623730950\ldots\\
+ 3 & \tfrac{\sqrt{13}-3}{2}=0.3027756377\ldots & \tfrac{5+\sqrt{13}}{2} & 4.3027756377319946\ldots\\
+ 4 & \sqrt5-2=0.2360679774\ldots & 3+\sqrt5 & 5.2360679774997896\ldots
+\end{array}
+\]
+\end{example}
+
+\begin{example}[The critical slope itself]\label{ex:crit}
+At $\gamma=\log_32$ Theorem~\ref{thm:A} applies unconditionally and gives
+$\mt=1+\limsup_kq_{k+1}/q_k$ formed from the continued fraction
+\[
+  \log_32=[0;1,1,1,2,2,3,1,5,2,23,2,\dots],\qquad
+  (q_k)=1,2,3,8,19,65,84,485,1054,24727,\dots\ .
+\] Which branch this is, however, is an open Diophantine question:
+it is not known whether the partial quotients of $\log_23$ are bounded. So the \emph{formula} is
+unconditional while the \emph{value} is undecided --- $\PH(c_{\log_32})$ is either a $U_1$-number
+or has a finite exponent, which, from the single ratio
+$q_{10}/q_9=24727/1054$ forced by the partial quotient $23$, is at least $24.46\ldots$ --- and we cannot say which.
+\end{example}
+
+\subsection{Scope: which words, which intercepts}\label{ss:scope}
+Theorem~\ref{thm:A} is about one word per slope and its tail-equivalence class. For a general
+Sturmian word the lower half survives verbatim and the upper half does not.
+
+\begin{proposition}[Shadow lower bound, every word]\label{p:genint}
+Let $w$ be a non-eventually-periodic balanced binary word of ones-density $\delta$. Then
+\[
+  \mt\bigl(\PH(w)\bigr)\ \ge\ \frac{\operatorname{Dio}(w)}{m(\delta)},\qquad
+  m(\delta)=\max(1,\delta\log_23).
+\]
+In particular, for $s\in X_\gamma$ Sturmian of slope $\gamma\in(0,\log_32]$, any intercept and
+either convention, $\mt(\PH(s))\ge\operatorname{Dio}(s)\ge\ice(s)\ge2$.
+\end{proposition}
+
+\begin{proof}
+Let $(U_n,V_n,L_n)$ be shadows with $|V_n|\to\infty$ and $L_n\ge(\eta-o(1))N_n$,
+$N_n=|U_nV_n|$. The isometry \eqref{eq:iso} gives
+$|\PH(w)-\PH(U_nV_n^{\infty})|_2\le2^{-L_n}$, the value $\PH(U_nV_n^{\infty})$ is a rational of
+odd denominator, and its height satisfies
+$\log_2H(\PH(U_nV_n^{\infty}))\le m(\delta)N_n+O(\log N_n)$ by \cite[Lem.~4.1]{All26} in the
+balanced case. The heights tend to infinity, so the approximants are eventually distinct, and the
+realised exponent is at least $\eta/m(\delta)-o(1)$. Take the supremum over $\eta$. For the
+Sturmian case, $\gamma\le\log_32$ gives $m(\gamma)=\Av=1$, \eqref{eq:dioice} gives
+$\operatorname{Dio}\ge\ice$, and $\ice(s)\ge2$ holds for every Sturmian word \cite{ADQZ01}.
+\end{proof}
+
+\begin{remark}\label{rem:genintsource}
+Proposition~\ref{p:genint} is the shadow argument of \cite[\S2]{All26} read as a lower bound on
+$\mt$ rather than as an irrationality criterion; the height input is his Lemma 4.1(ii), which
+covers shadows with a nonempty preperiod. The version in \cite[Thm.~1.2]{DJtr} uses initial
+powers only, i.e.\ $\ice$ in place of $\operatorname{Dio}$, and is therefore weaker for words
+whose repetitions are not initial.
+\end{remark}
+
+\begin{corollary}[The two combinatorial exponents agree below the critical slope]\label{cor:dioice}
+For every irrational $\gamma\in(0,\log_32]$,
+\[
+  \operatorname{Dio}(c_\gamma)=\ice(c_\gamma)=1+\Lambda .
+\]
+\end{corollary}
+
+\begin{proof}
+$\ge$ is \eqref{eq:dioice} and \eqref{eq:icefla}. For $\le$: Proposition~\ref{p:genint} with
+$m(\gamma)=1$ gives $\mt(\PH(c_\gamma))\ge\operatorname{Dio}(c_\gamma)$, and
+Theorem~\ref{thm:A} gives $\mt(\PH(c_\gamma))=1+\Lambda$.
+\end{proof}
+
+\begin{remark}\label{rem:dioice}
+Corollary~\ref{cor:dioice} is a purely combinatorial statement --- allowing a preperiod does not
+improve the repetition ratio of a characteristic Sturmian word of subcritical slope --- obtained
+here from a $2$-adic classification. It is the one place where Theorem~\ref{thm:A} feeds back
+into word combinatorics rather than the other way round. Exhaustive search over \emph{all}
+shadows with $|UV|\le34$ at four subcritical slopes finds the maximum ratio always at
+$U=\varnothing$ and never above $1+\Lambda$ (\S\ref{sec:verif}).
+\end{remark}
+
+\begin{remark}[The formula is not established at arbitrary intercepts]\label{rem:scopecorr}
+It is tempting to read Theorem~\ref{thm:A} as $\mt(\PH(s))=1+\Lambda$ for every $s\in X_\gamma$.
+That is \emph{not established} in general --- no counterexample to the equality is exhibited
+here --- and the reading should be resisted. Two obstructions:
+\begin{enumerate}
+\item \emph{The right-hand side is the wrong shape.} $1+\Lambda=\ice(c_\gamma)$ belongs to the
+  \emph{characteristic} word, maximal in its subshift, whereas the mechanism produces an
+  intercept-dependent quantity. By \cite[Thm.~1.1]{BHZ06} some slopes carry a Sturmian $\omega$
+  with $\ice(\omega)=2$ exactly while $1+\Lambda$ is arbitrarily large; there we can prove only
+  $\mt\ge\operatorname{Dio}(\omega)\ge2$ and no upper bound, so the equality is unsupported in
+  both directions. The conjectural right-hand side is $\operatorname{Dio}(s)/\Av$
+  (Conjecture~\ref{conj:int}), above $\ice(s)/\Av$ when the repetitions are not initial.
+\item \emph{The upper half has no proof.} The depth law \eqref{eq:depth} is a statement about
+  prefixes of the characteristic word; at a general intercept the ones of $s$ no longer sit at
+  $\lfloor j\alpha_\gamma\rfloor$ and the two exact identities carrying the proof lose their
+  right-hand sides. This is precisely \cite[\S12, problem~(1)]{DJirr}: \emph{is there an explicit
+  $L_n(\gamma,\rho)$ with $\lcp(1c_{\gamma,\rho},w_n^{\infty})=L_n$ and
+  $L_n\ge q_n+q_{n+1}-O(1)$ for infinitely many $n$, uniformly in $\rho$?} That problem is open,
+  and it is the exact missing input.
+\end{enumerate}
+What is proved at every intercept is Proposition~\ref{p:genint} (with $\operatorname{Dio}$ in
+place of $\ice$, which is stronger), and, for the shift orbit of
+$c_\gamma$ --- equivalently its tail-equivalence class, the countably many intercepts
+$\{k\gamma\}$ --- the full Theorem~\ref{thm:A}.
+\end{remark}
+
+\begin{conjecture}[Uniform intercept form]\label{conj:int}
+For every irrational $\gamma\in(0,\log_32]$ and every $s\in X_\gamma$,
+$\mt(\PH(s))=\operatorname{Dio}(s)$. Equivalent, by Proposition~\ref{p:genint}, to the upper
+bound; the missing input is \cite[\S12, problem~(1)]{DJirr}.
+\end{conjecture}
+
+\section{The exact transfer between the accelerated and shortcut pictures}\label{sec:transfer}
+
+\subsection{The dictionary}
+Fix $\bs\in[0,1)$ and let $S_j=\lfloor j\alpha+\bs\rfloor$, $d_i=S_{i+1}-S_i\in\{1,2\}$. By
+\cite[Prop.~3.1]{DJedge} the valuation words of drift width below one are exactly these, and
+\cite[Thm.~4.1]{DJedge} attaches to each the $2$-adic Hecke--Mahler value
+\begin{equation}\label{eq:Xi}
+  \Xi_{\alpha,\bs}=-\tfrac13\sum_{i\ge0}3^{-i}2^{\lfloor i\alpha+\bs\rfloor}\in\Zt,
+\end{equation}
+whose least positive residues modulo $2^{S_N+1}$ are the least realizers $r(D_N)$ of the prefixes
+$D_N=(d_0,\dots,d_{N-1})$.
+
+An accelerated step with letter $d$ is one odd step of $T$ followed by $d-1$ even ones, so it
+contributes the parity block $1\,0^{\,d-1}$ of length $d$. Hence the ones of the parity word
+$v(\bs)$ of the same orbit sit exactly at the Beatty positions
+\begin{equation}\label{eq:beatty}
+  \{\lfloor j\alpha+\bs\rfloor:\ j\ge0\},
+\end{equation}
+the parity prefix corresponding to $N$ letters has length $S_N$ and contains exactly $N$ ones, and
+counting the ones gives the parity slope
+\[
+  \gamma=1/\alpha=\log_32 .
+\]
+
+\begin{theorem}[Transfer]\label{thm:transfer}
+For every $\bs\in[0,1)$,
+\[
+  \boxed{\ \Xi_{\alpha,\bs}=\PH\bigl(v(\bs)\bigr)\ }
+\]
+in $\Zt$, with no sign change and no affine correction, where $v(\bs)$ is the mechanical word of
+slope $\gamma=\log_32$ and intercept $-\bs/\alpha\bmod1$ in the upper convention,
+$v_t=\lceil(t+1-\bs)/\alpha\rceil-\lceil(t-\bs)/\alpha\rceil$ for $\bs\in(0,1)$. At $\bs=0$,
+\[
+  v(0)=1\,c_{\log_32}=\mathbf e,
+\]
+the upper mechanical word of slope $\log_32$ and intercept $0$; hence
+$\Xi_{\alpha,0}=\PH(1c_{\log_32})$, which equals $\bigl(3\PH(c_{\log_32})+1\bigr)/2$.
+\end{theorem}
+
+The identity was verified exactly: modulo $2^{253}$ and $2^{254}$ at
+$\bs\in\{0,\frac14,\frac13,\frac25,\frac12,\frac34,\frac78\}$, computing the left side from
+\eqref{eq:Xi} and the right side from $\PH(v)\equiv-c_N(v)3^{-k_N}\pmod{2^N}$; the word identity
+$v(0)=1c_{\log_32}$ on $400$ letters; and the three periodic points of
+\cite[Rem.~4.2]{DJedge}, $\PH(1^\infty)=-1$, $\PH((10)^\infty)=1$, $\PH((110)^\infty)=-5$
+(\S\ref{sec:verif}). At $\bs=0$ the ceiling formula differs from $v$ in the first letter only:
+$j\alpha+\bs\in\Z$ occurs exactly once, at $j=0$, the single coincidence
+\cite[Prop.~3.1]{DJedge} allows.
+
+\begin{remark}[Independent agreement, and the slope is the point]\label{rem:houzeagree}
+Theorem~\ref{thm:transfer} at $\bs=0$ is not new: \cite[\S2]{Houze26} identifies the unique parity
+word keeping the coefficient $C_j=3^{a_j}/2^j$ in the corridor $[1,3]$ as
+$\mathbf e=1c_{\log_32}$, states $\xi=\PH(\mathbf e)$, and records that this is the constant
+$\Xi_{\log_23,0}$ of \cite[Thm.~4.1]{DJedge}, term by term. The two routes agree; the general
+intercept form, the intercept dictionary $\bs\mapsto-\bs/\alpha$ and the convention audit of
+\S\ref{ss:conv} are what is added. The substance of the slope entry is this: $\gamma=\log_32$ is
+\emph{exactly} the slope at which $\Av=1$ with equality, so the realizer edge does not sit near the
+critical slope of \S\ref{sec:class}, it \emph{is} that slope. In the coordinates of \cite{DJedge}
+the same resonance reads $|z_1z_2^{\alpha}|=1$ \cite[Thm.~6.5(ii)]{DJedge}; in those of
+\cite{Houze26} it is the corridor condition $1\le C_j\le3$.
+\end{remark}
+
+\subsection{Which intercepts lie in the characteristic shift orbit}
+\begin{proposition}\label{p:orbitint}
+$v(\bs)$ is tail-equivalent to $c_{\log_32}$ if and only if $-\bs/\alpha$ lies in the rotation
+orbit $\{k/\alpha\bmod1\}$, i.e.\ if and only if $\bs\in\{\{m\alpha\}:m\in\Z\}$. This set is
+countable and dense in $[0,1)$; among \emph{rational} $\bs$ it contains only $\bs=0$. In
+valuation coordinates it is exactly the shift orbit of the $\bs=0$ word, since shifting a
+valuation word by $j$ letters replaces $\bs$ by $\{j\alpha+\bs\}$.
+\end{proposition}
+
+\begin{remark}[Finite prefix agreement is not tail-equivalence]\label{rem:prefix}
+Two mechanical words of the same slope whose intercepts differ by $\delta$ agree on a prefix of
+length about $1/\delta$, so short prefixes produce spurious identifications. At $\bs=7/8$ the
+parity word agrees with $\sigma^{34}c_{\log_32}$ for $120$ letters and diverges before $400$ ---
+yet $7/8\notin\{\{m\alpha\}\}$ by Proposition~\ref{p:orbitint}, $\alpha$ being irrational. The
+criterion is arithmetic, not numerical.
+\end{remark}
+
+\subsection{Signs and anchors across the three manuscripts}\label{ss:conv}
+Three normalisations of one number are in use, and two of them differ by a sign.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+source & object & relation to $\xi:=\PH(1c_{\log_32})$ & slope symbol\\
+\midrule
+\cite[Thm.~4.1]{DJedge} & $\Xi_{\alpha,0}$ & $=+\xi$ & $\alpha=\log_23$\\
+\cite[\S2]{Houze26} & $\xi$ & $=+\xi$ & $\alpha=\log_32$ (our $\gamma$)\\
+\cite[\S1]{DJchr} & $\Xi_\alpha$ & $=-\xi$ & $\alpha=\log_23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The sign flip is stated in \cite{DJchr} itself (``in the normalisation of
+\cite{LS09,DJirr}, $\Xi_\alpha=-\PH(1c_{\log_32})$''), and with it that note's depth
+$\ell(D)=\vtwo(Q(D)+\Xi_\alpha)$ is the agreement depth of the rational anchor with $\xi$. All
+three conventions were checked against each other numerically (\S\ref{sec:verif}). The
+\emph{anchors} also differ: \cite{DJchr} measures depth against the upper word
+$\mathbf e=1c_\gamma$ and obtains $\ell(X_n)=p_n+p_{n+1}-1$ at lower convergents, whereas
+\cite{DJtr} measures against $c_\gamma$ and obtains $L_k=q_{k+1}+q_k-2$ with $q_k=p_k$; the two
+anchors differ in one letter, so the depths differ by a bounded amount and $\limsup L/h$ is
+unaffected.
+
+\subsection{What transfers to the edge, and what does not}
+
+\begin{theorem}[Irrationality at every intercept]\label{thm:irr}
+For every $\bs\in[0,1)$, $\Xi_{\alpha,\bs}\notin\Q$. Equivalently, no rational $2$-adic integer
+has an exactly mechanical accelerated valuation word of slope $\log_23$.
+\end{theorem}
+
+\begin{proof}
+$\Xi_{\alpha,\bs}=\PH(v(\bs))$ with $v(\bs)\in X_{\log_32}$ Sturmian
+(Theorem~\ref{thm:transfer}), and $\PH(X_\gamma)\cap\Q=\emptyset$ for every irrational $\gamma$
+by \cite[Cor.~10.5]{DJirr}.
+\end{proof}
+
+This settles \cite[Open Problem~1]{DJedge}, which asked exactly this. Three remarks on
+provenance. First, \cite[Rem.~11.1]{DJedge} observed that $\Xi=p/q$ in lowest terms with $q$ odd
+would give a mechanical integer orbit of $n\mapsto(3n+q)/2^{\vtwo(3n+q)}$; Theorem~\ref{thm:irr}
+excludes every odd $q$, where \cite[Cor.~5.6]{DJedge} excluded only $q=1$. Second, the case
+$\bs=0$ is also \cite[Cor.~3]{Houze26}, proved there by the same argument that gives his
+Theorem~1, and \cite[\S1.3]{Houze26} already points to \cite{DJirr} for the general statement;
+no priority is claimed for the intercept-$0$ case. Third, Theorem~\ref{thm:irr} is a corollary
+made explicit, not a new mechanism.
+
+\begin{theorem}[Transcendence on the orbit intercepts]\label{thm:tr}
+For every $\bs\in\{\{m\alpha\}:m\in\Z\}$ --- in particular $\bs=0$ --- the number
+$\Xi_{\alpha,\bs}$ is transcendental.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{p:orbitint} the word $v(\bs)$ is in the tail-equivalence class of
+$c_{\log_32}$; $\log_32<\gamma^{*}=(3+\sqrt5)/(4\log_23)=0.8258977\ldots$, so
+\cite[Thm.~1.3, Cor.~1.4]{DJtr} applies to $\PH(1c_{\log_32})$ and
+\cite[eq.~(13)]{DJtr} transports it along the orbit.
+\end{proof}
+
+Theorem~\ref{thm:tr} is \emph{not} the sharpest statement available, and the restriction to the
+orbit is an artefact of its mechanism. \cite[Thm.~1.3]{DJtr} runs on the initial critical exponent,
+and $\ice$ is intercept-dependent: by \cite[Thm.~1.1]{BHZ06} some slopes carry Sturmian words with
+$\ice=2$ exactly, for which the hypothesis $\ice>2\Av$ of \cite[eq.~(T)]{DJtr} fails, which is why
+\cite[Question~9.1]{DJtr} was left open there. That question is answered in the literature.
+
+\begin{proposition}[{\cite[Thms.~4.4 and 5.4]{All26}}; used as an input, audited below]
+\label{p:allik}
+For every Sturmian word $w$, of any slope and any intercept, $\PH(w)$ is transcendental. Two
+routes are given: for slope $\delta<0.791798\ldots$ through Ridout's $2$-adic theorem, and for
+every slope through a three-coordinate application of Schlickewei's $p$-adic Subspace Theorem at
+the places $\{\infty,2,3\}$, whose hypothesis is a shadow sequence with
+$L_n\ge(1+\varepsilon_0)m(\delta^{*})N_n$ --- satisfied by square prefixes, since
+$\tau=2>\log_23\ge m(\delta^{*})$ for every binary word.
+\end{proposition}
+
+What makes the intercept restriction disappear is the replacement of $\ice$ by the shadow
+exponent: squares occur as prefixes of \emph{every} Sturmian word \cite{ADQZ01}, so the threshold
+$2>\log_23$ is met with a fixed margin, uniformly in the intercept, where $\ice>2\Av$ is not.
+Dates: \cite{All26} is of 25 July 2026 and \cite[Thm.~1.3]{DJtr} of the revision of 6 November
+2026, which does not cite it; the thresholds are incomparable --- $0.8259$ for the characteristic
+orbit against $0.7918$ for all intercepts --- and \cite[Thm.~5.4]{All26} subsumes both. We claim
+no independent proof.
+
+\emph{What was audited here.} The three-place product identity was verified exactly: with
+$x=(3^{g+h},\,3^g2^s,\,P)$ and $Q=X_1-X_2$, the archimedean size of $X_1X_2$ cancels against its
+$2$- and $3$-adic norms because $X_1X_2=3^{2g+h}2^{s}$ is an $\{2,3\}$-unit, the coefficient
+determinant of the three forms at $v=2$ is $-1$ for every $\xi$, and
+$\Pi(x)=|P|_\infty|P|_3|\xi Q-P|_2$. The shadow value $\PH(UV^{\infty})=P/Q$ with $Q$ odd, and the
+height bounds of \cite[Lems.~2.1 and 4.1]{All26}, were checked on explicit words; at the critical
+slope the reduced heights satisfy $\log_2H=s+O(\log s)$ with $\gcd(B_V,|D_V|)=1$ at the convergent
+periods up to $s=485$ (\S\ref{sec:verif}). The Subspace step is applied in the rational form, to
+integer points with content a power of $3$, and the two degenerate cases of the exceptional
+subspace are excluded by a $2$-adic valuation and by the elementary rational case respectively.
+We found no gap. We did not re-derive Schlickewei's theorem, nor the Bugeaud--Kim repetition bound
+\cite{BK19} that \cite[Thm.~4.4]{All26} uses.
+
+\begin{corollary}[All-intercept transcendence on the realizer edge]\label{cor:alltr}
+For every $\bs\in[0,1)$ the number $\Xi_{\alpha,\bs}$ is transcendental.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:transfer}, $\Xi_{\alpha,\bs}=\PH(v(\bs))$ with $v(\bs)$ a mechanical word of
+slope $\log_32$ --- Sturmian for every $\bs$, in either boundary convention, the case $\bs=0$
+being $1c_{\log_32}$ and the single coincidence $j\alpha+\bs\in\Z$ at $j=0$ affecting one letter.
+Apply Proposition~\ref{p:allik}.
+\end{proof}
+
+\textbf{The transcendence mechanism in Corollary~\ref{cor:alltr} is Allikvere's}; what this note
+supplies is the transfer identity that makes it a statement about accelerated realizer-edge
+constants. Theorem~\ref{thm:tr} is retained because its mechanism is different --- Ridout at a
+single place, through $\ice$ and the threshold $\gamma^{*}=0.8259\ldots$ --- and because it is the
+only one of the two that is proved in the author's deposited work.
+
+\section{Three notions of approximation, and the realizer floor}\label{sec:three}
+
+\subsection{The bridge}
+Two results of \cite{DJedge} connect the integer exponent to the realizer problem. Write
+$r(D_N)$ for the least positive integer whose accelerated valuation word begins with $D_N$, and
+$E_N=S_N-\log_2r(D_N)$ for the \emph{residual}.
+
+\begin{proposition}[{\cite[Prop.~7.1]{DJedge}}]\label{p:trunc}
+$r(D_N)=\sum_{j\le S_N}\varepsilon_j2^j$, the integer formed by the first $S_N+1$ Hensel bits of
+$\Xi_{\alpha,\bs}=\sum_j\varepsilon_j2^j$; it is odd, so $\varepsilon_0=1$.
+\end{proposition}
+
+\begin{proposition}[{\cite[Thm.~5.2]{DJedge}}]\label{p:conv}
+If $|\Xi_{\alpha,\bs}-y|_2\ge Cy^{-\mu}$ for every integer $y\ge1$, then
+$r(D_N)\ge(2C)^{1/\mu}2^{S_N/\mu}$ for every $N\ge1$.
+\end{proposition}
+
+\begin{proposition}[{\cite[Prop.~7.2]{DJedge}}; audited]\label{p:equiv}
+Fix $\mu\in(1,\infty)$. The following are equivalent up to the constants: (i)
+$|\Xi_{\alpha,\bs}-y|_2\ge Cy^{-\mu}$ for every integer $y\ge1$, some $C>0$; (ii) every zero run
+in the Hensel expansion of $\Xi_{\alpha,\bs}$ ending at depth $k$ has length at most
+$(1-1/\mu)k+C'$.
+\end{proposition}
+
+The proof of Proposition~\ref{p:equiv} was replayed with the constants; it is correct, and two
+hypotheses are load-bearing and should be stated with it. (a) $\varepsilon_0=1$, i.e.\ the value
+is odd (Proposition~\ref{p:trunc}), is used in \emph{both} directions, to know that the Hensel
+truncations are positive integers to which (i) applies. (b) In (ii) the run must be the one
+\emph{immediately below} depth $k$, since the argument needs the position of the highest set bit
+below $k$. The range $\mu\in(1,\infty)$ is forced, not a convenience: the truncations give
+$|\Xi-y_k|_2\le2^{-k}\le1/y_k$, so no $\mu<1$ is possible. One consequence of the equivalence
+being \emph{exact in $\mu$} decides the shape of the remaining problem:
+
+\begin{corollary}[A fixed exponent is a linear residual bound]\label{cor:linear}
+For every fixed $\mu<\infty$, (i) is equivalent to $E_N\le(1-1/\mu)S_N+O(1)$, which is linear in
+$S_N$. No single finite exponent, however close to $1$, yields a sublinear residual; the sublinear
+statement corresponds to the \emph{family} $\{\mu_\varepsilon=1+\varepsilon\}_{\varepsilon>0}$.
+\end{corollary}
+
+\subsection{The external effective bounds}
+\begin{proposition}[{\cite[Thm.~1, Cor.~2]{Houze26}}; used as an input, not verified here]
+\label{p:houze}
+Let $\xi=\Xi_{\alpha,0}=\PH(1c_{\log_32})$ and let $\sigma_3(n)$ be the first exit of the
+coefficient $C_j(n)=3^{a_j(n)}/2^j$ from $[1,3]$. Then $\sigma_3(n)\le\lfloor\log_2(n^2)\rfloor+1$
+for every integer $n\ge2$, with equality at $n=3$; equivalently $r_L^2\ge2^L$ for $L\ge2$ and
+\[
+  |n-\xi|_2\ \ge\ n^{-2}\quad(n\in\Z_{\ge2}),\qquad\text{hence}\qquad
+  |\xi-y|_2\ \ge\ \tfrac12y^{-2}\quad(y\in\Z_{\ge1}).
+\]
+The main theorem and its corollaries are proved in Lean~4 with Mathlib using only the standard
+axioms \cite[\S11.1]{Houze26}.
+\end{proposition}
+
+\begin{proposition}[{\cite[Thm.~1, Thm.~5, Thm.~9]{P84}}; used as an input, not verified here]
+\label{p:p84}
+For every Sturmian word $s$ of slope $\log_32$, any intercept and either boundary convention,
+$|\PH(s)-y|_2\ge2^{-14}y^{-2}$ for every integer $y\ge1$; more generally, at every irrational
+slope $\gamma\in(0,1)$ there is $c_\gamma>0$, independent of the intercept, with
+$|\PH(s)-y|_2\ge c_\gamma y^{-\mu_\gamma}$, $\mu_\gamma=2/(2-\Av)$. In halving-count coordinates
+the same bound holds with $\nu_\lambda=2/(1-\max(0,\log_23/\lambda-1))$, which at the critical mean
+halving count $\lambda=\log_23$ is $\nu=2$. At the characteristic intercept, for every $\eta>0$
+there is an \emph{ineffective} $c_\eta>0$ with $|\PH(c_{\log_32})-y|_2\ge c_\eta y^{-(11/6+\eta)}$,
+equivalently $\liminf_N(\log_2m_N)/N\ge6/11$ for the least positive source $m_N$.
+\end{proposition}
+
+Proposition~\ref{p:p84} is proved in \cite{P84} by a finite collision lemma, a drift bound at the
+critical slope and an exclusion of balanced cycles --- the same three ingredients as
+\cite{Houze26}. \cite{P84} cites \cite{DJirr} for the drift estimates and \cite{DJedge} for the
+conversion to realizer floors, and \textbf{does not cite} \cite{Houze26}; we record that fact and
+draw no conclusion about independence. By date, \cite{Houze26} (version 11.10, October 2026)
+precedes \cite{P84} (2 November 2026), and both postdate the question as posed in
+\cite[OP~2]{DJedge} and \cite[\S12, problem~(2)]{DJirr}. The \emph{qualitative} statement that no
+positive integer follows the critical word forever is older than all three: it follows from
+Dubickas's lower bound on the parity complexity of a divergent $3x+1$ orbit \cite{Dubickas09}
+together with the periodicity of a cycle's parity word, as \cite[\S1.3]{Houze26} records; what
+\cite{Houze26} and \cite{P84} add is effectivity, and the exponent $2$. The
+$11/6+\eta$ bound is different in kind: it runs through Evertse's form of the Subspace Theorem,
+which is why its constant is ineffective, together with Lagarias's rational approximation to
+$\log_32$ and the standard-word construction of Bugeaud--Kim \cite{BK19}.
+
+\subsection{The floor, with constants}
+\begin{corollary}[Exponential least-realizer floor]\label{cor:floor}
+For every $\bs\in[0,1)$ and every $N$, $r(D_N)\ge2^{S_N/2-6.5}$; at $\bs=0$ the constant improves
+to
+\[
+  r(D_N)\ \ge\ 2^{(S_N+1)/2}\ =\ 2^{1/2}\cdot2^{S_N/2}\ =\ 1.4142\ldots\times2^{S_N/2};
+\]
+and at $\bs=0$, if
+\cite[Thm.~9]{P84} is correct, $\liminf_N(\log_2r(D_N))/S_N\ge6/11$.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{p:conv} with $(\mu,C)=(2,2^{-14})$ from Proposition~\ref{p:p84} gives
+$(2^{-13})^{1/2}2^{S_N/2}$. At $\bs=0$, Proposition~\ref{p:houze} gives $r_L^2\ge2^L$ for $L\ge2$
+directly, which with $L=S_N+1$ is the second claim. The third is
+Proposition~\ref{p:twoexp}(3) applied to $\mu=11/6+\eta$: the orbit map carries the integer bound
+for $\PH(c_{\log_32})$ to one for $\xi$, and Proposition~\ref{p:conv} converts it.
+\end{proof}
+
+\begin{remark}[The exponent classification contributes nothing here, and is superseded]
+\label{rem:supersede}
+Proposition~\ref{p:Bstar} is a measure against \emph{all} $r\in\Q\cap\Zt$, and $\Z\subset\Q\cap\Zt$
+with $H(y)=y$ for $y\ge1$; so it does restrict to the integers and gives an integer measure with
+any $\mu>1+\Lambda$ on the subcritical bounded-type range. That is worth stating once, because a
+reader might otherwise expect the classification to compete with
+Propositions~\ref{p:houze}--\ref{p:p84}. It does not, for three reasons:
+\begin{enumerate}
+\item its exponent $1+\Lambda\ge\varphi^2=2.618\ldots$ is worse than $2$;
+\item at the one slope the realizer edge lives on, $\gamma=\log_32$, it is conditional on the
+  partial quotients of $\log_23$ being bounded --- unknown; and if they are unbounded then
+  $\mt=\infty$ by Proposition~\ref{p:liou} and the observation is vacuous there
+  (Example~\ref{ex:crit});
+\item it covers only the characteristic word and its orbit, whereas
+  Proposition~\ref{p:p84} is uniform in the intercept.
+\end{enumerate}
+\textbf{The best known integer exponent at the critical slope is external work}
+(Propositions~\ref{p:houze}, \ref{p:p84}), and the classification of \S\ref{sec:class} neither
+proves nor improves it. What the classification does own is the \emph{rational} side, where
+Theorem~\ref{thm:A} is sharp and where Propositions~\ref{p:houze}--\ref{p:p84} say nothing.
+\end{remark}
+
+\begin{remark}[Why the two exponents behave so differently]\label{rem:whydiff}
+At $\gamma=\log_32$ the rational exponent may be $+\infty$ while the integer exponent is at most
+$2$. There is no tension: the family realising a large $\mt$ consists of the periodic shadows
+$R_k=\PH(W_k^\infty)=c_{W_k}/(2^{q_k}-3^{\kappa_k})$, whose denominators grow like
+$2^{q_k}$ and which are therefore never integers ($2^{\ell}-3^{\kappa}=\pm1$ only for
+$(\ell,\kappa)\in\{(1,1),(2,1),(3,2)\}$). A Liouville blow-up along rationals of exploding
+denominator says nothing about $\Z$. This is the content of \cite[\S9.3]{DJedge} and
+\cite[\S9.3]{DJtr}, and it is why \cite[\S12, problem~(2)]{DJirr} was a genuinely separate
+question.
+\end{remark}
+
+\section{Exit times and Hensel zero runs}\label{sec:exit}
+
+\subsection{The identity}
+Let $\bs=0$, $\xi=\Xi_{\alpha,0}$, let $r_L$ be the least residue following the first $L$ letters
+of $\mathbf e$, let $z_k$ be the number of consecutive zero digits of $\xi$ beginning at
+$\varepsilon_k$, and let $M(k)=\max\{\sigma_3(n):2\le n<2^k\}$.
+
+\begin{proposition}[{\cite[Cor.~20, Cor.~21]{Houze26}}; used as an input]\label{p:Mk}
+For $k\ge2$: $z_k$ is finite, $z_k\le k-1$, and
+\[
+  M(k)=k+1+z_k,\qquad k+1\le M(k)\le2k,
+\]
+improved to $M(k)\le2k-1$ for $k\ge3$ (by \cite[\S8]{Houze26} and a finite computation, not
+formalised). Moreover $M(k)=k+1$ for infinitely many $k$, so $\liminf_kM(k)/k=1$
+\cite[Prop.~23]{Houze26}.
+\end{proposition}
+
+The identity $M(k)=k+1+z_k$ is exact and is not in \cite{DJedge}; it converts the extremal
+exit-time question into a digit question. Its relation to Proposition~\ref{p:equiv} is a change of
+index: a run beginning at digit $t$ with length $z$ ends at depth $t+z$, so a bound
+$(1-1/\mu)d+C'$ on runs ending at depth $d$ reads $z\le(\mu-1)t+O(1)$, and
+Proposition~\ref{p:houze} is the case $\mu=2$ \emph{with exact constants}, which the
+up-to-constants equivalence does not give by itself \cite[\S9]{Houze26}.
+
+\subsection{Four levels, and which are reached}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l Y l Y@{}}
+\toprule
+level & statement & status & source\\
+\midrule
+(L1) & $z_k\le k-1$, i.e.\ $\nt(\xi)\le2$ & \textbf{proved}, effective, Lean & \cite[Cor.~2, 21]{Houze26}\\
+     & the same at every intercept, $C=2^{-14}$ & \textbf{proved}, effective & \cite[Thm.~1]{P84}\\
+(L2) & $z_k\le(1-\varepsilon)k+C$, i.e.\ $\nt<2$ & \textbf{proved} if \cite[Thm.~9]{P84} holds & \S\ref{ss:probA}\\
+(L3) & $z_k=o(k)$, i.e.\ $\nt=1$ & \textbf{open} & \cite[Prob.~B]{Houze26}, \cite[OP~3]{DJedge}\\
+(L4) & $z_k=O(\log k)$ & \textbf{open}, normality-adjacent & \cite[OP~3]{DJedge}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Problem A, and why L2 does not give L3}\label{ss:probA}
+\cite[Problem~A]{Houze26} asks for $\varepsilon,C$ with $M(k)\le(2-\varepsilon)k+C$, equivalently
+$\nt(\xi)<2$.
+
+\begin{corollary}[Conditional resolution of Problem A]\label{cor:probA}
+Assume \cite[Thm.~9]{P84}. Then for every $\eta>0$,
+$M(k)\le(11/6+\eta)k+O_\eta(1)$, so $\limsup_kM(k)/k\le11/6<2$ and
+\cite[Problem~A]{Houze26} has an affirmative answer. The constants are ineffective.
+\end{corollary}
+
+\begin{proof}
+Let $n$ be odd with $\sigma_3(n)-1=\vtwo(\xi-n)=D\ge1$. Then $T(n)=(3n+1)/2$ is a positive
+integer and, by \eqref{eq:iso} applied to $\sigma$,
+$\vtwo(\PH(c_{\log_32})-T(n))=D-1$. \cite[Thm.~9]{P84} gives
+$2^{-(D-1)}\ge c_\eta T(n)^{-(11/6+\eta)}$, and $T(n)\le2n$, so
+$D\le(11/6+\eta)\log_2n+O_\eta(1)$. Even $n$ have $\sigma_3(n)\le2$. Taking the maximum over
+$2\le n<2^k$ and adding $1$ gives the claim. (Proposition~\ref{p:twoexp}(3): the transfer is
+through the orbit map, which preserves $\Z$; the affine map $y\mapsto(2y-1)/3$ would not.)
+\end{proof}
+
+\begin{remark}[The three cautions]\label{rem:probAcaveat}
+First, Corollary~\ref{cor:probA} is conditional on an external theorem whose proof we have not
+verified, and whose constant is ineffective because it passes through the Subspace Theorem.
+Second, it does \emph{not} touch (L3): by Corollary~\ref{cor:linear} every fixed exponent is a
+linear residual bound, so $11/6$ and $1.0001$ are equally far from $z_k=o(k)$. Third, it is
+consistent with \cite[Conj.~26]{Houze26}, which predicts that the \emph{single-coincidence}
+method caps at $2$; \cite[Thm.~9]{P84} is not a single-coincidence argument.
+\end{remark}
+
+\subsection{A structural obstruction to (L3)}\label{ss:obstr}
+\begin{remark}\label{rem:nocount}
+(L3) cannot be reached by sharpening the collision count. The mechanism of
+\cite{Houze26,P84} compares the drift of the critical word with the drift of the parity word of a
+candidate integer; to exclude \emph{all} $y$ of bit length $(1-\varepsilon)k$ one must handle
+$2^{(1-\varepsilon)k}$ candidates against $O(k^2)$ Sturmian factors of length $k$, so a counting
+or pigeonhole refinement is off by an exponential in the wrong direction for every
+$\varepsilon<1$. \cite[Conj.~26]{Houze26} is the precise form of this for the single-coincidence
+certificates, with exact data: $V(b)/b$ peaks at $1.979$ just above the convergent denominator
+$1054$. An arithmetic input --- a height or $S$-unit statement about the quantities
+$2^{\ell}-3^{\kappa}$, or about the periodic $2$-adic points $B(w)/(2^{q}-3^{p})$ that
+$\mathbf e$ follows for long stretches --- is what the problem needs. This is also the reading
+\cite[\S10]{Houze26} gives.
+\end{remark}
+
+\section{The exact depth invariant for Christoffel products}\label{sec:chr}
+
+\subsection{What it proves}
+\cite{DJchr} works in the valuation picture. For a finite valuation word $D$ over $\{1,2\}$ with
+$L=|D|$, $S=\sum d_i$ and carry $C(D)$, the periodization $D^{\infty}$ is the valuation word of
+the rational anchor $Q(D)=C(D)/(2^{S}-3^{L})$, and the bit depth is
+\[
+  \ell(D)=\vtwo\bigl(Q(D)+\Xi_\alpha\bigr)=\lcp\bigl(D^{\infty},c_\alpha\bigr)
+  \qquad(\Xi_\alpha=-\xi;\ \text{\S\ref{ss:conv}}),
+\]
+by \eqref{eq:iso}. With $X_{(q,p)}$ the lower Christoffel word of slope $p/q$ over $\{1,2\}$ and
+$X_n=X_{(q_n,p_n)}$ for the convergents $p_n/q_n$ of $\alpha$, the single-block law is
+\begin{equation}\label{eq:chrlaw}
+  \ell(X_n)=
+  \begin{cases}
+    p_n-1, & p_n/q_n \text{ an upper convergent},\\
+    p_n+p_{n+1}-1, & p_n/q_n \text{ a lower convergent},
+  \end{cases}
+\end{equation}
+\cite[Thm.~4.7]{DJchr}, and \cite[Thm.~1.1]{DJchr} gives an algorithm that computes $\ell(D)$ for
+an arbitrary finite Christoffel product $D=X_{i_1}^{a_1}\cdots X_{i_k}^{a_k}$, terminating with
+fewer than $(\ell(D)+1)/\alpha$ restarts, using only floor comparisons, one division per period
+and mediant operations in the Stern--Brocot tree --- never reading $D^{\infty}$ or $c_\alpha$
+letter by letter. We verified \eqref{eq:chrlaw} exactly at $n=2,\dots,6$, both as
+$\vtwo(Q-\xi)$ and as a word $\lcp$ (\S\ref{sec:verif}), and we confirm \cite[Rem.~4.8]{DJchr}:
+the lower-convergent depths are the exponents of the L\'opez--Stoll series \cite[Thm.~1]{LS09},
+while the upper-convergent depths $p_n-1$ do not occur there.
+
+\subsection{What it would take for this to feed the exponent problem}
+The exponent is governed by pairs (depth, height): by \eqref{eq:joint} an upper bound for $\mt$
+follows from any family of distinct approximants with $h_k\to\infty$, through
+$\Theta=\limsup L_k/h_k$ and the growth term. The depth-invariant algorithm supplies the
+\emph{numerator} of $L/h$ exactly, for the much larger family of Christoffel products rather than
+just convergent prefixes. What it does not supply is the \emph{denominator}:
+$h(Q(D))=\log_2H(Q(D))$ requires controlling the reduction of the fraction. Hence:
+
+\begin{problem}[The one missing lemma for \S\ref{sec:chr} to be useful]\label{prob:Hprime}
+Show that for every finite Christoffel product $D$ over the convergents of $\alpha$,
+\[
+  \log_2\gcd\bigl(C(D),\,2^{S(D)}-3^{L(D)}\bigr)=O\bigl(\log S(D)\bigr),
+\]
+so that $h(Q(D))=\Av\,L(D)+O(\log L(D))$ with $\Av$ read in the appropriate coordinates.
+\end{problem}
+
+Problem~\ref{prob:Hprime} is the Christoffel-product form of hypothesis (H) of
+\S\ref{sec:above}; see there for the numerical evidence and for the obstruction. Without it the
+algorithm computes one side of a ratio whose other side is uncontrolled, and \emph{no
+approximation estimate follows}. We claim no improvement from \cite{DJchr} to the exponent
+problem, and \S\ref{ss:enriched} reports a computation showing that for the hardest slopes a
+denser family does not help even if (H) is granted.
+
+\section{The open region above the critical slope}\label{sec:above}
+
+\subsection{The conjecture and its two inputs}
+\begin{conjecture}[Universal formula]\label{conj:U}
+For every bounded-type irrational $\gamma\in(0,1)$,
+\[
+  \mt\bigl(\PH(c_\gamma)\bigr)=\frac{\ice(c_\gamma)}{\Av}=\frac{1+\Lambda}{\Av},
+\]
+and for unbounded type both sides are $+\infty$. Equivalently: the inequality of
+\cite[Thm.~1.2]{DJtr} is an \emph{equality} at every slope. Theorem~\ref{thm:A} is the case
+$\Av=1$.
+\end{conjecture}
+
+Above $\log_32$ two inputs are needed, of unequal difficulty.
+
+\medskip\noindent\textbf{(H) The shadow-height law.} $h_k=\Av\,q_k+O(\log q_k)$. The upper bound
+is \eqref{eq:hbound}. The lower bound is missing and is equivalent to
+\begin{equation}\label{eq:gcd}
+  \log_2\gcd\bigl(c_{W_k},2^{q_k}-3^{\kappa_k}\bigr)=O(\log q_k),
+\end{equation}
+which is what \cite[Rem.~7.4]{DJtr} identifies as the obstruction: for $\Av>1$ the Lemma-7.1 route
+gives $h_k\ge L_k-1-h_{k+1}$, whose right-hand side is negative.
+
+\medskip\noindent\textbf{(J) The joint-limsup measure lemma.} Not missing: \cite[Lem.~2]{BP18},
+threshold \eqref{eq:joint}.
+
+\subsection{What (H) and (J) buy, and where they fail}
+Under (H) the inner limit superior in \eqref{eq:joint} equals $F(\lambda)$ with
+$F(t)=\Av t/(t-\Av+1)$, which is decreasing in $t$ for $\Av>1$ and constant $=1$ at $\Av=1$. So
+(H) and (J) prove Conjecture~\ref{conj:U} exactly on the region
+\begin{equation}\label{eq:region}
+  1+\frac{\Av\lambda}{\lambda-\Av+1}\ \le\ \frac{1+\Lambda}{\Av} .
+\end{equation}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+$\gamma$ & $\Av$ & $\lambda$ & $\Lambda$ & $\Theta=\frac{1+\Lambda}{\Av}$ & $1+F(\lambda)$ & verdict\\
+\midrule
+$[0;\overline1]=1/\varphi$ & $1.00000$ & $1.61803$ & $1.61803$ & $2.61803$ & $2.00000$ & proved (Thm.~\ref{thm:A})\\
+$[0;\overline{1,1,2}]$ & $1.00000$ & $1.38743$ & $2.58114$ & $3.58114$ & $2.00000$ & proved (Thm.~\ref{thm:A})\\
+$[0;1,\overline2]$ & $1.12074$ & $2.41421$ & $2.41421$ & $3.04640$ & $2.17974$ & (H)$+$(J) suffice\\
+$[0;\overline{1,2}]=\sqrt3-1$ & $1.16027$ & $1.36603$ & $2.73205$ & $3.21653$ & $2.31450$ & (H)$+$(J) suffice\\
+$[0;\overline{1,3}]$ & $1.25416$ & $1.26376$ & $3.79129$ & $3.82031$ & $2.56989$ & (H)$+$(J) suffice\\
+$[0;\overline{1,5}]$ & $1.35372$ & $1.17082$ & $5.85410$ & $5.06316$ & $2.93974$ & (H)$+$(J) suffice\\
+$[0;1,3,\overline1]$ & $1.24175$ & $1.61803$ & $1.61803$ & $2.10834$ & $2.45987$ & \textbf{not determined}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent So (H) and (J) do \emph{not} prove Conjecture~\ref{conj:U} on every bounded-type slope
+above $\log_32$. They fail exactly on the small-$\Lambda$ part of the range, the golden-tail
+slopes: at $\gamma=[0;1,3,\overline1]=0.7834576$ the value is pinned only to
+$[2.108,2.460]$.
+
+\subsection{Evidence for (H), and the obstruction}
+Across twelve bounded-type slopes, at every level with $q_k\le2200$, computed exactly: the gcd in
+\eqref{eq:gcd} is $1$ at most levels, and where it is not, it is a single odd prime. The largest
+found is $\mathbf{10177}$ (a prime, $\log_2=13.31$) at $q_k=74$ for
+$\gamma=[0;\overline{1,4,2}]$ --- which already exceeds the allowance $\log_2(3q_k)$ of
+\eqref{eq:hbound} --- with induced deviation $h_k-\Av q_k=-2.18\log_2q_k$. Every deviation
+observed lies within a small multiple of $\log_2q_k$, so the data is consistent with (H); but the
+obstruction is real and uncontrolled. Nothing known bounds a prime dividing both $c_W$ and
+$2^{\ell}-3^{\kappa}$, and a single level with $\gcd=q_k^{\omega(1)}$ would break (H).
+\textbf{(H) is open, and it is the weakest missing lemma for the region above $\log_32$.}
+
+\subsection{A denser family does not close the golden-tail gap}\label{ss:enriched}
+The natural repair for \eqref{eq:region} is a second approximant family with heights between
+$h_k$ and $h_{k+1}$: that shrinks the numerator of the growth term. The depth-invariant algorithm
+of \S\ref{sec:chr} makes such families computable. We tested the \emph{largest} family of this
+kind --- all periodized factors of $c_\gamma$, i.e.\ for each period length $\ell$ all $\ell+1$
+factors of that length --- at $\gamma=[0;1,3,\overline1]$. To certify $\Theta$ at level $k$ one
+needs a member with
+\[
+  h_k\le h'\le(\Theta-1)(L_k-h_k)\qquad\text{and}\qquad L'-h'\ge\frac{h_{k+1}}{\Theta-1}.
+\]
+At $k=6$ ($q_k=23$, $q_{k+1}=37$, $h_k=28.56$, $h_{k+1}=45.94$, $L_k=58$) this reads
+$28.56\le h'\le32.63$ and $L'-h'\ge41.45$. Exhaustively: \textbf{no member qualifies.} The
+table shows why. The lengths with large depth are exactly the convergent lengths
+($\ell=23$: $L=58$, $L-h=28.89$; $\ell=37$: $L=95$, $L-h=48.42$), and everything between has
+depth equal to its own length to within a few letters, so $L-h$ is near zero or negative; the one
+member with a large enough gap, $\ell=37$, has $h=46.58$, far outside the window. Initial
+repetitions of near-maximal order occur only at the convergent lengths. \textbf{A denser periodic
+family of this kind therefore does not settle the golden-tail cases}, and the uncovered part of
+Conjecture~\ref{conj:U} needs a different mechanism. We report this as a failed approach.
+
+\section{The aligned two-block family: why nothing transfers}\label{sec:twoblock}
+
+The family of \cite{DJtwo} is a different object, and the exponent classification does not reach
+it. Its words are concatenations of the two parity blocks
+\[
+  A=111100,\qquad B=111010,
+\]
+acting on residues by the affine maps
+\[
+  F_A(x)=\frac{81x+65}{64}\ \ (x\equiv15\bmod64),\qquad
+  F_B(x)=\frac{81x+73}{64}\ \ (x\equiv7\bmod64),
+\]
+so each block is four odd steps in six, an odd-step density $2/3$. Three reasons the transfer
+fails, in increasing order of seriousness.
+\begin{enumerate}
+\item \emph{Wrong density.} $2/3>\log_32=0.6309\ldots$, so the family lies strictly above the
+  critical slope; the multiplier per block is $\rho=81/64>1$ and the drift grows. Nothing in
+  \S\ref{sec:class} applies, and \S\ref{sec:above} applies only to \emph{Sturmian} words, which
+  these are not.
+\item \emph{Wrong width.} The drift of an $A/B$ word is not confined to a window of width below
+  one; \cite[Prop.~3.1]{DJedge} therefore does not identify the family with a mechanical one, and
+  the whole machinery of \S\ref{sec:transfer} is unavailable.
+\item \emph{Wrong invariant.} The exponent classification measures $2$-adic proximity of a single
+  point to $\Q$; the two-block problem is a \emph{counting} problem about how many residues in a
+  window realise a prefix. The published occupation theorem of \cite{DJtwo} bounds the number of
+  depth-$m$ prefixes a fixed residue class can occupy, and the exact least realizer at depth $49$
+  recorded there ($R_{48}<2^{241}\le R_{49}$) is a frontier value, not an approximation exponent.
+\end{enumerate}
+
+What the two-block work \emph{does} offer the present note is technique, in one direction only:
+its residue-class and carry bookkeeping (the exact column-sum floor, the involution
+$J(x)=-138/17-x$ conjugating $A$ and $B$, the half-word reduction of the seed count) is the
+closest existing model for the kind of \emph{arithmetic} input that
+Remark~\ref{rem:nocount} says (L3) requires. The outstanding problem there is the fixed-origin
+count $D_m(0)$, for which only $D_m(0)\le(\pi^2/4)V_m$ and the vanishing $D_4(0)=0$ are known;
+that is Problem~\ref{prob:E} below. \textbf{The fixed-seed exit problem for this family is not
+solved}, and nothing in this note bears on it.
+
+\section{Open problems}\label{sec:open}
+
+Each problem is stated with the one missing lemma and the machinery most likely to supply it.
+None of these is a relabelling of something already proved; Propositions~\ref{p:houze} and
+\ref{p:p84} and Corollary~\ref{cor:floor} are \emph{solved} and appear here only as inputs.
+
+\begin{problem}[The exponent above the critical slope]\label{prob:A}
+Prove Conjecture~\ref{conj:U} for bounded-type $\gamma>\log_32$.
+\emph{Missing lemma:} (H), i.e.\ \eqref{eq:gcd}; equivalently Problem~\ref{prob:Hprime}.
+\emph{Status:} (H) plus the published \cite[Lem.~2]{BP18} settle the region \eqref{eq:region},
+which excludes golden-tail slopes; \S\ref{ss:enriched} shows a denser periodic family does not
+cover them. \emph{Machinery:} the Christoffel depth-invariant algorithm \cite{DJchr} computes all
+depths needed; what is missing is purely the height side.
+\end{problem}
+
+\begin{problem}[The strong zero-run law]\label{prob:B}
+Prove $z_k=o(k)$ (equivalently $\lim M(k)/k=1$, equivalently $E_N=o(S_N)$), and then
+$z_k=O(\log k)$. \emph{Missing lemma:} for every $\varepsilon>0$ an exclusion of \emph{all}
+integers of bit length $\le(1-\varepsilon)S_N$ as realizers of $D_N$; by
+Corollary~\ref{cor:linear} this is not a fixed exponent, and by Remark~\ref{rem:nocount} it
+cannot come from a collision count. \emph{Machinery:} an arithmetic statement about the periodic
+anchors $Q(D)=C(D)/(2^S-3^L)$ --- the same quantities as (H) --- or an $S$-unit estimate; the
+two-block carry bookkeeping of \S\ref{sec:twoblock} is the nearest existing model.
+\emph{Status:} \cite[Prob.~B]{Houze26} $=$ \cite[OP~3]{DJedge}; open. $z_k\le k-2$ is verified
+computationally for $3\le k<499{,}999$ in \cite[\S11.2]{Houze26}, and
+$\max_{N\le2500}E_N=14.402$ at $N=723$ (\S\ref{sec:verif}). Even the much weaker
+\cite[Question~C]{Houze26} --- is $M(k)-k$ unbounded, i.e.\ does $\Xi_{\alpha,0}$ have arbitrarily
+long zero runs? --- is open; irrationality (Theorem~\ref{thm:irr}) does not decide it, and the
+records grow slowly.
+\end{problem}
+
+\begin{problem}[The optimal integer exponent]\label{prob:C}
+Determine $\nt(\xi)$. \emph{Status:} $\nt\le2$ effectively
+(Propositions~\ref{p:houze}, \ref{p:p84}); $\nt\le11/6$ ineffectively at the characteristic
+intercept if \cite[Thm.~9]{P84} holds, which by Corollary~\ref{cor:probA} answers
+\cite[Prob.~A]{Houze26}; no lower bound above $1$ is known, and the data
+($E_N\le14.4$ for $N\le2500$) suggests $\nt=1$, i.e.\ Problem~\ref{prob:B}. \emph{Missing lemma
+for an improvement of $11/6$:} a sharper form of the balanced-cycle/standard-word input that
+\cite[\S10]{P84} feeds to Evertse's inequality. \emph{Machinery:} exact least-realizer frontier
+data can pin constants and would falsify any claimed $\nt>1$ at the first counterexample; it
+cannot move the exponent.
+\end{problem}
+
+\begin{problem}[Non-mechanical critical-density itineraries]\label{prob:D}
+Extend the \emph{effective} and \emph{quantitative} restrictions to words of ones-density
+$\log_32$ that are not mechanical --- in particular, to those with drift confined to a fixed
+corridor of width $w>1$, a proper subclass, since critical density alone does not bound the
+drift.
+
+\emph{What is already settled, and is not part of this problem.} Qualitative irrationality is
+known well beyond the mechanical class. \cite[Thm.~1.1]{BD26} gives it for \emph{every} coding of
+an irrational rotation by an arc, of any length and any intercept, by proving
+$\operatorname{Dio}(v)\ge\varphi=1.6180\ldots$ --- one of five explicit shadows of period $q_k$ or
+$q_{k+1}$, over two consecutive continued-fraction scales, achieves ratio at least
+$\varphi/(1+1/q_k)$, and no larger constant is valid for all rotations, arcs and scales --- and
+combining it with the periodic-shadow bound $\operatorname{Dio}\le m(\delta^{*})\le\log_23$ of
+\cite[Thm.~4.2(i)]{All26}, which holds for any aperiodic word with rational image. The margin is
+$\varphi-\log_23=0.0331\ldots$, i.e.\ $2^{\varphi}=3.0696>3$. Three of the five shadows have a
+nonempty preperiod, which is exactly why $\ice$ cannot replace $\operatorname{Dio}$ here:
+by Adamczewski's example a rotation coding can have $\ice=1$. For all Sturmian words,
+irrationality is \cite[Cor.~10.5]{DJirr} and transcendence is Proposition~\ref{p:allik}; for
+complementary symmetric Rote sequences at bounded-type slopes, irrationality is \cite{DJbeyond}.
+
+\emph{What remains.} Four quantitative questions, none of them answered by the above:
+(i) an effective positive-integer measure $\nt<\infty$ for these classes, hence an exponential
+least-realizer floor through Proposition~\ref{p:conv}; (ii) the exact rational exponent, for which
+Proposition~\ref{p:genint} gives only the lower bound $\mt\ge\operatorname{Dio}/m(\delta)$, i.e.\
+$\mt\ge\varphi/m(\lambda)$ for a rotation coding by an arc of length $\lambda$, and nothing above;
+(iii) rational-height \emph{lower} control for the shadows of these words, the analogue of (H);
+and (iv) symbol classes no rotation-coding theorem reaches, the width-$w$ drift words being the
+case of interest here.
+
+\emph{Missing lemma for (i).} A \emph{width-$w$ collision lemma}: a bound on how many depth-$k$
+parity cylinders compatible with a width-$w$ drift word a single integer can satisfy. The
+published bounds are the case $w<1$, where the factor complexity is $k+1$.
+\emph{Conjecture:} an effective measure with exponent $\mu(w)$ degrading continuously in $w$,
+$\mu(1)=2$. \emph{Machinery:} \cite[Thm.~5.5]{DJedge} already carries explicit width dependence
+--- its linear floor is $\frac43 2^{-(6w+c)/5}(N-3)$ with $w$ the floor depth and $c$ the ceiling
+of the band --- so the task is to insert that band-confinement input into the \emph{drift} step of
+\cite{Houze26,P84} rather than into the block-cost step.
+\end{problem}
+
+\begin{problem}[The fixed-origin occupation bound]\label{prob:E}
+For the aligned two-block family of \S\ref{sec:twoblock}, bound the fixed-origin count $D_m(0)$
+well enough to force a fixed seed to leave the family. \emph{Missing lemma:} a bound on
+$D_m(0)$ beyond $D_m(0)\le(\pi^2/4)V_m$ that survives $m\to\infty$; the four-step transfer is
+known not to close. \emph{Status:} open; \cite{DJtwo}. \emph{Machinery:} the involution $J$ gives
+one bit, the half-word reduction is exact, and the marginal identity at $j\equiv2\bmod6$ is
+available, but the correlation between levels is not controlled.
+\end{problem}
+
+\section{Verification}\label{sec:verif}
+
+\subsection{Lean}
+The module \texttt{Sturmian/Exponent.lean} (597 lines) was added to the development accompanying
+\cite{DJtr} (Lean \texttt{4.34.0}, Mathlib \texttt{v4.34.0}). \texttt{lake build Sturmian}
+succeeds (3226 jobs); the repository contains one axiom, the pre-existing
+\texttt{ridout\_single\_prime}, and no \texttt{sorry}. Thirteen new declarations were checked with
+\texttt{\#print axioms}: all depend only on \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}. In particular the Ridout axiom is \emph{not} in their dependency cone.
+
+\medskip\begin{sloppypar}\noindent\textbf{Fully formalised} (no hypothesis beyond Mathlib): the exponent
+\texttt{mu2} of \eqref{eq:mu} as a supremum in $[0,\infty]$; the separation inequality
+\texttt{sep\_height} ($=$ \cite[Lem.~7.1]{DJtr}); the ultrametric \texttt{basic\_step}; the
+passage from a measure to an exponent bound, \texttt{mu2\_le\_of\_measure} and
+\texttt{mu2\_le\_of\_measure\_eventually}; the two limiting passages
+\texttt{mu2\_le\_of\_forall\_gt}, \texttt{le\_mu2\_of\_forall\_lt}; the collapse
+\texttt{threshold\_collapse} ($\max(1+\Lambda,1+\Lambda/\lambda)=1+\Lambda$ for
+$1<\lambda\le\Lambda$); and the invariance \texttt{mu2\_le\_of\_distortion},
+\texttt{mu2\_eq\_of\_distortion} under a bounded-distortion correspondence of approximants.
+\end{sloppypar}
+
+\medskip\begin{sloppypar}\noindent\textbf{Formalised from explicit mathematical hypotheses}:
+\texttt{measure\_eventually\_of\_exponents} ($=$ \cite[Lem.~7.2]{DJtr} in $\varepsilon$-free
+form, with $\theta,\Theta,g$ as hypotheses); \texttt{measure\_of\_sturmian\_data};
+\texttt{mu2\_eq\_top\_of\_liouville}; \texttt{mu2\_eq\_of\_two\_sided} and
+\texttt{mu2\_eq\_one\_add\_Lambda}, the exact classification.
+\end{sloppypar}
+
+\medskip\begin{sloppypar}\noindent\textbf{Not formalised, and supplied as Lean hypotheses exactly where
+\cite{DJtr} cites them}: the depth law \eqref{eq:depth} and the $\ice$ formula
+\eqref{eq:icefla} (\cite[\S4.2]{BHZ06}); the height bounds \eqref{eq:hbound}; the derivation of
+$\lambda>1$ from $a_k\le M$ (the development has no continued-fraction layer); and the concrete
+affine transfers. \textbf{It would be false to say the classification is formalised from first
+principles}: its continued-fraction, height and depth inputs are hypotheses, as they are cited
+results in \cite{DJtr}.
+\end{sloppypar}
+
+\medskip\noindent\textbf{Relying on an external cited result}: nothing in the Lean development.
+Propositions~\ref{p:houze} and \ref{p:p84} are not formalised here; \cite{Houze26} reports its own
+Lean development with axiom gating for its Theorem~1 and Corollaries, which we have not run.
+
+\subsection{Exact computation}
+Standard-library integer and rational arithmetic only; no floating-point comparison decides
+anything. Scripts and logs accompany this note.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l Y r@{}}
+\toprule
+script & what it checks & checks\\
+\midrule
+\texttt{audit.py} & the inputs to Theorem~\ref{thm:A}: $\Av=1$ on $(0,\log_32]$; the depth law
+  \eqref{eq:depth} at 7 slopes, combinatorially and arithmetically; odd shadow denominators; the
+  two-sided height bounds; $\lambda>1$; the collapse; constant-CF values; even denominators
+  & 344/344\\
+\addlinespace
+\texttt{spectrum\_gap.py} & the three-term identity and the finite form of the gap on all
+  $3^{10}$ digit words over $\{1,2,3\}$ & 708{,}593/708{,}593\\
+\addlinespace
+\texttt{transfer.py} & Theorem~\ref{thm:transfer}: $\Xi_{\alpha,\bs}=\PH(v(\bs))$ mod $2^{253}$
+  at 7 intercepts; the mechanical-word form; $v(0)=1c_{\log_32}$; the three periodic points
+  & 24/24\\
+\addlinespace
+\texttt{residual.py} & $r(D_N)$ against the Terras--Everett congruence ($N\le60$) and raw
+  iteration ($N\le30$); the residual table; Proposition~\ref{p:equiv} against
+  \cite[Thm.~1]{P84}; the floor of Corollary~\ref{cor:floor} & 612/612\\
+\addlinespace
+\texttt{conventions.py} & \S\ref{ss:conv}: the three sign conventions; \eqref{eq:chrlaw} at
+  $n=2..6$; the depth law for the standard word and its failure for the $j\ge0$ word
+  (Remark~\ref{rem:index}) & 20/20\\
+\addlinespace
+\texttt{shadows.py} & the audit of \S\ref{sec:transfer}: the shadow value $P/Q$ and its odd
+  denominator; the height bounds of \cite[Lems.~2.1, 4.1]{All26}; the exact $\{2,3\}$-unit
+  cancellation in the three-place product and the determinant $-1$ at $v=2$;
+  $\gcd(B_V,|D_V|)=1$ and $\log_2H=s+O(\log s)$ at the critical convergent periods; all
+  shadows with $|UV|\le34$ at four subcritical slopes (Remark~\ref{rem:dioice});
+  $2^{\varphi}>3$ & 57/57\\
+\addlinespace
+\texttt{gcd\_scan.py} & \eqref{eq:gcd} at 12 slopes, all levels with $q_k\le2200$ & table\\
+\addlinespace
+\texttt{above\_beta.py} & the region \eqref{eq:region} at 7 slopes & table\\
+\addlinespace
+\texttt{enriched.py} & \S\ref{ss:enriched}: all periodized factors at the golden-tail slope
+  & table\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent Selected outputs. $\max_{N\le2500}E_N=14.402$ at $N=723$ for $\bs=0$, and
+$9.186,\,11.787,\,9.701$ for $\bs=\frac14,\frac12,\frac34$; the longest zero run of
+$\Xi_{\alpha,0}$ to depth $3964$ is $15$, at depth $1146$, against the $k/2+7$ permitted by
+Proposition~\ref{p:equiv} fed with \cite[Thm.~1]{P84}; the minimum slack in
+Corollary~\ref{cor:floor} over the same range is $+5.50$ in $\log_2$. These reproduce
+\cite[\S10]{DJedge} independently, including the location $N\approx723$.
+
+\section{Provenance}\label{sec:prov}
+
+Every substantive statement of this note, by category. ``Author'' means the present author.
+
+\begingroup\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}
+  >{\raggedright\arraybackslash}p{2.7cm} Y@{}}
+\toprule
+statement & category & source / remark\\
+\midrule
+\endhead
+Props.~\ref{p:quant}, \ref{p:liou}, \ref{p:Bstar} & proved, deposited (author) &
+  \cite[Thms.~1.2, 6.1, 7.3]{DJtr}\\
+Thm.~\ref{thm:A} (the classification) & corollary made explicit &
+  Steps 0 and 2 are the added observations; Remark~\ref{rem:joint} shows even Step 2 is
+  unnecessary with \cite[Lem.~2]{BP18}\\
+Prop.~\ref{p:gap} (sharp gap) & new, elementary & the inequality $\Lambda\ge2+1/\Lambda$ is
+  \cite[Rem.~24]{Houze26}; the abstract form, the attainment of both endpoints and the $\mt$
+  consequence are new\\
+Ex.~\ref{ex:const}, \ref{ex:crit} & corollaries made explicit & exact values\\
+Rem.~\ref{rem:scopecorr} & scope, made explicit &
+  at a general intercept Proposition~\ref{p:genint} is all that is proved; the obstruction to
+  equality is \cite[\S12, problem~(1)]{DJirr}\\
+Rem.~\ref{rem:index} & erratum (author) & the index range in \cite[\S2]{DJtr}; no downstream
+  consequence\\
+Thm.~\ref{thm:transfer} (transfer) & new connection, exact identity &
+  at $\bs=0$ it is \cite[\S1.3, \S2]{Houze26} and \cite[Thm.~4.1]{DJedge}; the general-intercept
+  form and the intercept dictionary are new\\
+\S\ref{ss:conv} (signs, anchors) & audit (author) & the sign flip is stated in \cite{DJchr};
+  verified numerically\\
+Thm.~\ref{thm:irr} & corollary made explicit & \cite[Cor.~10.5]{DJirr} via
+  Thm.~\ref{thm:transfer}; settles \cite[OP~1]{DJedge}. The case $\bs=0$ is also
+  \cite[Cor.~3]{Houze26}\\
+Thm.~\ref{thm:tr} & corollary made explicit & \cite[Thm.~1.3, Cor.~1.4]{DJtr}; noted already in
+  \cite[\S1.3]{Houze26}\\
+Props.~\ref{p:trunc}, \ref{p:conv}, \ref{p:equiv} & proved, deposited (author) & \cite{DJedge};
+  Prop.~\ref{p:equiv} audited here, two hypotheses made explicit\\
+Cor.~\ref{cor:linear} & observation & immediate from the exactness of Prop.~\ref{p:equiv};
+  the sharper method-specific form is \cite[Prop.~25, Conj.~26]{Houze26}\\
+Props.~\ref{p:houze}, \ref{p:p84}, \ref{p:Mk} & \textbf{other authors} &
+  \cite{Houze26}, \cite{P84}; \emph{used as inputs, not verified here}\\
+Prop.~\ref{p:allik} (all-Sturmian transcendence) & \textbf{other author} &
+  \cite[Thms.~4.4, 5.4]{All26} (25 July 2026); answers \cite[Question~9.1]{DJtr}. The product
+  identity and the Subspace step were audited here; no gap found\\
+Prop.~\ref{p:genint} (shadow lower bound) & corollary made explicit &
+  the shadow argument of \cite[\S2, Lem.~4.1]{All26} read as a lower bound on $\mt$; strictly
+  stronger than \cite[Thm.~1.2]{DJtr}, which uses $\ice$\\
+Cor.~\ref{cor:dioice} ($\operatorname{Dio}=\ice$ below $\log_32$) & new, and combinatorial &
+  from Theorem~\ref{thm:A} and \cite[Lem.~4.1]{All26}\\
+Cor.~\ref{cor:alltr} (all-intercept $\Xi$) & new connection &
+  mechanism \cite[Thm.~5.4]{All26}; the transfer identity is Theorem~\ref{thm:transfer}\\
+$\operatorname{Dio}(v)\ge\varphi$ for rotation codings & \textbf{other author} &
+  \cite[Thms.~1.1, 1.2]{BD26} (23 October 2026); settles the qualitative part of
+  Problem~\ref{prob:D}\\
+Cor.~\ref{cor:floor} & corollary of external work & the floor is theirs; only the constant
+  bookkeeping is done here\\
+Rem.~\ref{rem:supersede} & scope, made explicit & the integer measure that
+  Prop.~\ref{p:Bstar} yields is superseded by \cite{Houze26}, \cite{P84} on every count\\
+Cor.~\ref{cor:probA} & new connection, conditional & \cite[Thm.~9]{P84} answers
+  \cite[Prob.~A]{Houze26} through the orbit transfer of Prop.~\ref{p:twoexp}(3)\\
+\eqref{eq:chrlaw}, Thm.~1.1 of \cite{DJchr} & proved, deposited (author) &
+  \eqref{eq:chrlaw} re-verified here at $n=2..6$\\
+Prob.~\ref{prob:Hprime}, (H) & open & with numerical evidence and an exhibited obstruction
+  ($\gcd=10177$)\\
+Conj.~\ref{conj:U}, region \eqref{eq:region} & new conjecture & with the computed region and the
+  golden-tail failure\\
+\S\ref{ss:enriched} & new negative result & a denser periodic family does not close the gap\\
+\S\ref{sec:twoblock} & summary (author) & \cite{DJtwo}; no transfer claimed\\
+Probs.~\ref{prob:A}--\ref{prob:E} & open & each with its missing lemma\\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\section*{Acknowledgements}
+Adversarial auditing, literature search and computational verification were assisted by Claude
+(Anthropic). All mathematical claims, their framing and any errors are the author's.
+
+\begin{thebibliography}{99}
+
+\bibitem{ADQZ01} J.-P.\ Allouche, J.\,L.\ Davison, M.\ Queff\'elec and L.\,Q.\ Zamboni,
+  \emph{Transcendence of Sturmian or morphic continued fractions}, J.\ Number Theory \textbf{91}
+  (2001), 39--66. \texttt{doi:10.1006/jnth.2001.2669}.
+
+\bibitem{All26} J.\ Allikvere, \emph{Periodic shadows, drift pressure, and transcendence of the
+  $3x+1$ conjugacy map}, Zenodo, preprint, 2026. \texttt{doi:10.5281/zenodo.21543841}.
+
+\bibitem{BL96} D.\,J.\ Bernstein and J.\,C.\ Lagarias, \emph{The $3x+1$ conjugacy map},
+  Canad.\ J.\ Math.\ \textbf{48} (1996), 1154--1169. \texttt{doi:10.4153/CJM-1996-060-x}.
+
+\bibitem{BD26} J.\ Bondurant-David, \emph{Irrationality of the $3x+1$ conjugacy map on codings of
+  irrational rotations}, Zenodo, preprint, 2026. \texttt{doi:10.5281/zenodo.23604489}.
+
+\bibitem{BHZ06} V.\ Berth\'e, C.\ Holton and L.\,Q.\ Zamboni, \emph{Initial powers of Sturmian
+  sequences}, Acta Arith.\ \textbf{122} (2006), 315--347. \texttt{doi:10.4064/aa122-4-1}.
+
+\bibitem{BK18} Y.\ Bugeaud and G.\ Keke\c{c}, \emph{On Mahler's classification of $p$-adic
+  numbers}, Bull.\ Aust.\ Math.\ Soc.\ \textbf{98} (2018), 203--211.
+  \texttt{doi:10.1017/S0004972718000515}.
+
+\bibitem{BK19} Y.\ Bugeaud and D.\,H.\ Kim, \emph{A new complexity function, repetitions in
+  Sturmian words, and irrationality exponents of Sturmian numbers}, Trans.\ Amer.\ Math.\ Soc.\
+  \textbf{371} (2019), 3281--3308.
+
+\bibitem{BP18} Y.\ Bugeaud and T.\ Pejkovi\'c, \emph{Explicit examples of $p$-adic numbers with
+  prescribed irrationality exponent}, Integers \textbf{18A} (2018), \#A5.
+
+\bibitem{DJbeyond} E.\ De Jes\'us, \emph{Beyond Sturmian words in the $3x+1$ Periodicity
+  Conjecture: a periodic-approximation and arithmetic-height bridge}, Revision 5, preprint, 2026;
+  Revision 3, Zenodo, 2026, \texttt{doi:10.5281/zenodo.23068563}.
+
+\bibitem{DJchr} E.\ De Jes\'us, \emph{An exact $2$-adic depth invariant for finite Christoffel
+  products in the $3x+1$ carry equation}, Zenodo, 2026.
+  \texttt{doi:10.5281/zenodo.24057811}.
+
+\bibitem{DJedge} E.\ De Jes\'us, \emph{The Sturmian--Mahler edge of the accelerated Collatz
+  realizer problem}, Zenodo, 2026. \texttt{doi:10.5281/zenodo.22917246}.
+
+\bibitem{DJirr} E.\ De Jes\'us, \emph{The $3x+1$ conjugacy map sends every Sturmian word to an
+  irrational $2$-adic integer}, Zenodo, 2026. \texttt{doi:10.5281/zenodo.23108370}.
+
+\bibitem{DJtr} E.\ De Jes\'us, \emph{Transcendence of the $3x+1$ conjugacy map on Sturmian words},
+  Zenodo, 2026. \texttt{doi:10.5281/zenodo.23210794}. Lean development:
+  \texttt{github.com/innerlightr-wq/number-theory}, directory
+  \texttt{papers/sturmian-transcendence}.
+
+\bibitem{DJtwo} E.\ De Jes\'us, \emph{Least realizers and occupation in an aligned two-block
+  Collatz family}, Zenodo, 2026. \texttt{doi:10.5281/zenodo.24384828}.
+
+\bibitem{Dubickas09} A.\ Dubickas, \emph{On integer sequences generated by linear maps},
+  Glasg.\ Math.\ J.\ \textbf{51} (2009), 243--252. \texttt{doi:10.1017/S0017089508004655}.
+
+\bibitem{Houze26} W.\,C.\ Houze, \emph{Sharp exit bounds for the critical Sturmian parity word of
+  the $3x+1$ map, with an effective $2$-adic approximation bound}, SSRN, preprint, 2026.
+  \texttt{doi:10.2139/ssrn.7671945}. Lean development:
+  \texttt{github.com/whouxe82/hypothesis-m-lean}.
+
+\bibitem{Lagarias85} J.\,C.\ Lagarias, \emph{The $3x+1$ problem and its generalizations},
+  Amer.\ Math.\ Monthly \textbf{92} (1985), 3--23.
+  \texttt{doi:10.1080/00029890.1985.11971528}.
+
+\bibitem{LS09} J.\ L\'opez and P.\ Stoll, \emph{The $3x+1$ conjugacy map over a Sturmian word},
+  Integers \textbf{9} (2009), \#A13, 141--162. \texttt{doi:10.1515/integ.2009.014}.
+
+\bibitem{P84} L.\ Weaver, \emph{Finite approximation bounds for mechanical Collatz itineraries},
+  RStation, 2026. \texttt{rstation.ai/problems/collatz/papers/84}.
+
+\end{thebibliography}
+
+\end{document}

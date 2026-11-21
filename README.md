@@ -13,6 +13,7 @@ Collatz-specific work lives in its own repositories:
 
 | Title | DOI | Code | Scope | Status |
 |---|---|---|---|---|
+| Exact 2-Adic Irrationality Exponents and the Critical Sturmian Realizer Edge of the 3x + 1 Map | [10.5281/zenodo.24426774](https://doi.org/10.5281/zenodo.24426774) (version) | [`papers/exact-2adic-sturmian-realizer-edge`](papers/exact-2adic-sturmian-realizer-edge) | exact 2-adic irrationality exponents; Sturmian realizer edge; synthesis | deposited 2026-11-21 |
 | Transcendence of the 3x+1 conjugacy map on Sturmian words | [10.5281/zenodo.23210794](https://doi.org/10.5281/zenodo.23210794) (concept) | [`papers/sturmian-transcendence`](papers/sturmian-transcendence) | 2-adic transcendence; Sturmian words; Ridout | deposited 2026-10-07 |
 | The 3x+1 conjugacy map sends every Sturmian word to an irrational 2-adic integer | [10.5281/zenodo.23108370](https://doi.org/10.5281/zenodo.23108370) (version; concept [22920055](https://doi.org/10.5281/zenodo.22920055)) | with the deposit; primitives in [`lib/`](lib) | 2-adic irrationality; Sturmian words | deposited 2026-10-02 |
 | A δ²–L³ Sensitivity Law for Finite-Window Weil Positivity, with a Function-Field Control of the Connes–van Suijlekom Pipeline | [10.5281/zenodo.23195177](https://doi.org/10.5281/zenodo.23195177) (version) | [github.com/innerlightr-wq/weil-window-control](https://github.com/innerlightr-wq/weil-window-control) | Weil positivity on finite windows; function-field control | deposited 2026-10-06 |
@@ -20,6 +21,19 @@ Collatz-specific work lives in its own repositories:
 | The Partition Potential and the Laguerre Tower: An Exact Derivative–Response Witness | [10.5281/zenodo.21108392](https://doi.org/10.5281/zenodo.21108392) (version) | — | Laguerre tower; derivative-response witness | deposited 2026-07-01 |
 
 Every DOI above was resolved against the Zenodo API and its title checked before listing.
+
+> **Row 1 is a synthesis, not a replacement.** *Exact 2-Adic Irrationality Exponents and the
+> Critical Sturmian Realizer Edge* consolidates the Sturmian–Mahler, transcendence,
+> Christoffel-depth and two-block lines into one record: it makes the exact rational
+> approximation exponent explicit, proves a sharp gap in its values, and identifies the Collatz
+> realizer edge with the critical Sturmian slope by an exact identity. It does **not** reprove
+> the underlying theorems, and where recent work of other authors is stronger — Allikvere on
+> all-Sturmian transcendence, Houze and Weaver on effective positive-integer approximation,
+> Bondurant-David on rotation codings — it says so and uses theirs. It is deposited as a
+> supplement to [10.5281/zenodo.22917246](https://doi.org/10.5281/zenodo.22917246)
+> (*The Sturmian–Mahler Edge of the Accelerated Collatz Realizer Problem*), which is not in
+> this repository; its folder here links to that record and to the other deposited papers it
+> builds on.
 
 > **Note on rows 3 and 4.** *A δ²–L³ Sensitivity Law…* (23195177) and *Riemann Hypothesis:
 > The Weil Enforcer in Audit Coordinates* (21115524) are **two versions of a single Zenodo

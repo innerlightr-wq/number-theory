@@ -161,3 +161,18 @@
  Classical.choice,
  Quot.sound,
  Sturmian.ridout_single_prime]
+'Sturmian.mu2_le_of_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.mu2_le_of_measure_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.mu2_le_of_forall_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.le_mu2_of_forall_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.sep_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.basic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.exists_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.measure_eventually_of_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.threshold_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.measure_of_sturmian_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.mu2_eq_top_of_liouville' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.mu2_eq_of_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.mu2_eq_one_add_Lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.mu2_le_of_distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.mu2_eq_of_distortion' depends on axioms: [propext, Classical.choice, Quot.sound]

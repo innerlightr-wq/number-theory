@@ -6,10 +6,12 @@ Every Lean statement below is copied verbatim from the source files; every paper
 copied verbatim from `main.tex`, with the printed number taken from `main.pdf`.
 
 Toolchain `leanprover/lean4:v4.34.0`, Mathlib `v4.34.0`
-(rev `5ed2965256430c3649e86755f9576b54eca72435`).  18 files, 3699 lines, **no `sorry`** in the import
+(rev `5ed2965256430c3649e86755f9576b54eca72435`).  19 files, 4343 lines, **no `sorry`** in the import
 closure of `Sturmian.lean`.  **One axiom** (`ridout_single_prime`); `#print axioms` evidence
-in [`AXIOM_AUDIT.txt`](AXIOM_AUDIT.txt) — 124 results, 0 `sorryAx`, 110 depending on no named
-axiom, 14 on Ridout.
+in [`AXIOM_AUDIT.txt`](AXIOM_AUDIT.txt) — 139 results, 0 `sorryAx`, 125 depending on no named
+axiom, 14 on Ridout.  (Counts raised from 18 files / 124 results by `Sturmian/Exponent.lean`,
+added November 2026; see §8.  The review in §§0–7 covers the development as it stood at v1.1 and
+is unchanged by that module.)
 
 **Revised at v1.1.**  Three things this review flagged are now fixed: the shifts are covered
 (§3.6, formerly §5.4), `γ* < 1` is proved and `γ < 1` dropped (§4.2), and the description of
@@ -643,3 +645,44 @@ formula of Proposition 2.6, which is also cited to BHZ §4.2.
   Theorem 1.3 / Corollary 1.4 is missing; everything still uncovered is a separate theorem
   of the paper (1.2, 6.1, 7.3), an unused cited proposition (2.3, 2.6, 2.10), the equality
   half of Proposition 2.8, or material outside §§1–3.
+
+---
+
+## 8. Module `Sturmian/Exponent.lean` (added November 2026)
+
+Added for the consolidated note *Exact 2-Adic Irrationality Exponents and the Critical
+Sturmian Realizer Edge of the 3x + 1 Map*, Zenodo
+[10.5281/zenodo.24426774](https://doi.org/10.5281/zenodo.24426774). 597 lines. It does **not**
+touch any statement reviewed above, and it does **not** use the Ridout axiom: all fifteen of
+its declarations listed in [`AXIOM_AUDIT.txt`](AXIOM_AUDIT.txt) depend only on `propext`,
+`Classical.choice`, `Quot.sound`.
+
+**Proved outright, no hypothesis beyond Mathlib.**
+
+| declaration | content |
+|---|---|
+| `mu2`, `AdmExp`, `AdmExp_mono`, `le_mu2` | the exponent `μ₂ = 1 + ω₁⁽²⁾` as a supremum in `[0,∞]`, and its monotonicity |
+| `finite_height_le`, `exists_large_height` | finitely many rationals of bounded height; an infinite set of rationals has unbounded height |
+| `sep_height` | `‖R − R′‖₂ ≥ 1/(2H(R)H(R′))` for distinct odd-denominator rationals — Lemma 7.1 of the paper, multiplicative form |
+| `basic_step` | the ultrametric step inside the proof of Lemma 7.2 |
+| `hgt`, `dep`, `two_rpow_hgt`, `two_rpow_neg_dep`, `two_rpow_sep`, `height_rpow_eq`, `exists_window` | the paper's logarithmic normalisation and the window index |
+| `mu2_le_of_measure`, `mu2_le_of_measure_eventually`, `mu2_le_of_forall_gt`, `le_mu2_of_forall_lt` | measure ⟹ bound on the exponent, in the constant and threshold forms, and the two limiting passages |
+| `threshold_collapse` | `max(1+Λ, 1+Λ/λ) = 1+Λ` for `1 < λ ≤ Λ` |
+| `mu2_le_of_distortion`, `mu2_eq_of_distortion` | `μ₂` is unchanged by a bounded-distortion correspondence of approximants |
+
+**Proved from explicit mathematical hypotheses** — the hypotheses are the paper's own cited
+inputs, supplied as Lean arguments, not axioms:
+
+| declaration | hypotheses it takes |
+|---|---|
+| `measure_eventually_of_exponents` | Lemma 7.2 in ε-free form: `θ, Θ, g` given as real parameters with `θ·hgt ≤ dep ≤ Θ·hgt` and `hgt(R_{k+1}) ≤ g·hgt(R_k)` |
+| `measure_of_sturmian_data` | the above with `θ = 1+λ`, `Θ = 1+Λ`, `g = Λ` |
+| `mu2_eq_top_of_liouville` | `ApproxExp` at every exponent (Theorem 6.1 of the paper) |
+| `mu2_eq_of_two_sided`, `mu2_eq_one_add_Lambda` | the matching lower bound as a hypothesis |
+
+**Not formalised, and deliberately so.** The depth law `L_k = q_{k+1} + q_k − 2`, the `ice`
+formula and its floor ([BHZ06, §4.2]), the height bounds, the derivation of `λ > 1` from
+`a_k ≤ M` (there is no continued-fraction layer in this development), and the concrete affine
+transfers. **A successful `lake build` therefore does not mean the classification is formalised
+from first principles**: its continued-fraction, periodic-depth and rational-height inputs are
+hypotheses, exactly as they are cited results in the paper.

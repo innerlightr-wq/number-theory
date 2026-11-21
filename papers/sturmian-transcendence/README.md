@@ -15,6 +15,23 @@ in the parity word is a Diophantine approximation with no loss. The repetition s
 measured by the initial critical exponent `ice` of Berthé–Holton–Zamboni, against a height cost
 `A(γ) = max(1, γ log₂3)`; when `ice > 2A(γ)` the approximants beat the Ridout threshold.
 
+## Follow-up
+
+Two of this paper's loose ends were closed later, and are recorded in
+[`papers/exact-2adic-sturmian-realizer-edge`](../exact-2adic-sturmian-realizer-edge)
+(Zenodo [10.5281/zenodo.24426774](https://doi.org/10.5281/zenodo.24426774)):
+
+* **Theorems 1.2, 6.1 and 7.3 together determine the exponent exactly** on `(0, log₃2]`:
+  `μ₂(Φ(c_γ)) = 1 + limsup_k q_{k+1}/q_k = ice(c_γ)`, with a sharp gap
+  `μ₂ ∈ {φ²} ∪ [2+√2, ∞]` in the values it can take.
+* **Question 9.1 (general intercepts) is settled, and not by this paper's method** — by
+  Allikvere's Theorem 5.4, as §9.1 above already records.
+
+That note also gives the exact identity `Ξ_{log₂3,β*} = Φ(v(β*))` tying the accelerated realizer
+edge to this paper's words, and the Lean module
+[`lean/Sturmian/Exponent.lean`](lean/Sturmian/Exponent.lean) formalising the Diophantine half of
+the classification (documented in [`lean/STATEMENTS.md` §8](lean/STATEMENTS.md)).
+
 ## Main results, with exact scope
 
 - **Theorem 1.2 (quantitative).** For every irrational `γ ∈ (0,1)`,

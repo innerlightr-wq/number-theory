@@ -170,3 +170,22 @@ removed at stage 5 and must not appear anywhere in this output. -/
 #print axioms Sturmian.logThreeTwo_lt_gammaStar
 #print axioms Sturmian.transcendental_PhiBL_logThreeTwo
 #print axioms Sturmian.transcendental_PhiBL_logThreeTwo_shifts
+
+-- STAGE 6: Exponent (added November 2026 for the consolidated note,
+-- Zenodo 10.5281/zenodo.24426774).  None of these may list a named axiom:
+-- the exponent classification does not use Ridout.
+#print axioms Sturmian.mu2_le_of_measure
+#print axioms Sturmian.mu2_le_of_measure_eventually
+#print axioms Sturmian.mu2_le_of_forall_gt
+#print axioms Sturmian.le_mu2_of_forall_lt
+#print axioms Sturmian.sep_height
+#print axioms Sturmian.basic_step
+#print axioms Sturmian.exists_window
+#print axioms Sturmian.measure_eventually_of_exponents
+#print axioms Sturmian.threshold_collapse
+#print axioms Sturmian.measure_of_sturmian_data
+#print axioms Sturmian.mu2_eq_top_of_liouville
+#print axioms Sturmian.mu2_eq_of_two_sided
+#print axioms Sturmian.mu2_eq_one_add_Lambda
+#print axioms Sturmian.mu2_le_of_distortion
+#print axioms Sturmian.mu2_eq_of_distortion
