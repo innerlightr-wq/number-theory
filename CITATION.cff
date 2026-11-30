@@ -17,13 +17,13 @@ keywords:
   - Weil positivity
 preferred-citation:
   type: report
-  title: "Transcendence of the 3x+1 conjugacy map on Sturmian words"
+  title: "Irrationality Exponents and Transcendence of the 3x+1 Conjugacy Map on Sturmian Words"
   authors:
     - family-names: "De Jesús"
       given-names: "Elias"
       orcid: "https://orcid.org/0009-0007-0190-9143"
   year: 2026
-  month: 10
-  doi: "10.5281/zenodo.23210794"
+  month: 11
+  doi: "10.5281/zenodo.24696048"
   institution:
     name: "Zenodo"
