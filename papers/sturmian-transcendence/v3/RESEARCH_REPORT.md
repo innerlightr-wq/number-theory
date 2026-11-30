@@ -1077,3 +1077,36 @@ into the general measure discussion (the restricted theorem is now a special cas
 truncation experiment and the Hensel census to an appendix, leaving the main text on the
 mathematical argument. Those are editorial restructurings that would touch many cross-references;
 I have not made them, and they remain open for a decision.
+
+
+---
+
+## Consolidation pass (third build, 2026-11-30)
+
+Editorial restructure plus five further mathematical corrections; full record in `ERRATA_V3.md` §G.
+The mathematical core is unchanged. The corrections worth carrying forward:
+
+1. **The sign of `Δ_k` is governed by `β`, not `γ`.** `Δ_k > 0 ⟺ p_k/q_k < β`. So it is eventually
+   constant off resonance (positive below `β`, negative above) and alternates for ever only **at**
+   `γ = β`. My sign remark had said "negative at upper convergents", which is false except at `β`.
+2. **The threshold remark's `|2^ℓ−3^k| ≍ 2^ℓ` fails at `β`** — the wall is 1 at the first two
+   convergent levels of `log₃2`. Restricted to `γ < β`; resonance carried by the numerator.
+3. **The margin lemma's proof no longer invokes a height asymptotic.** The error comes from the
+   defining denominator: `e/A − (1+w̃_j) = eB_j/[A(Aℓ_j+B_j)]`.
+4. **The general coprimality follows from López–Stoll too**, via the odd-length continued-fraction
+   representation of `p/q` plus rotation invariance (1469/1469 pairs). So the Christoffel carry
+   proof is a *uniform and elementary alternative*, not a necessary input — and I have stopped
+   describing it as one.
+5. **The noble boundary table was a conservative upper bound for `A` in disguise**, and my own
+   recomputation then truncated instead of rounding. Both fixed; the fixture `boundary.py` now
+   pins all four rows to the printed digits and decides inside/outside by exact comparison.
+
+Structure: the restricted `A(γ)=1` theorem is now a corollary of the dichotomy; the truncation
+experiment, Hensel census and `829/39` counterexample live in a computational appendix; the Lean
+inventory in a formal-verification appendix; the abstract is 229 words.
+
+**Methodological note, second instalment.** The first review taught that a script and a printed
+statement must be the same object. This pass taught a smaller version of the same lesson twice: a
+table of *conservative bounds* printed as if exact, and then my own *truncation* printed as if
+rounded. Both were caught only by writing a fixture that asserts the printed digits. Every numeric
+table in the manuscript now has one.

@@ -73,11 +73,18 @@ certified digits. Its conclusion is confined to what a finite census establishes
 not Sturmian and admits no linear complexity bound with a modest constant. Full complexity at every
 length is **not** claimed.
 
+*Structure.* The restricted bounded-type development is folded into the exponent section, its
+theorem becoming the case `A(γ) = 1` of the general dichotomy, retained because it needs only an
+elementary measure lemma. The truncation comparison and the Hensel-digit census move to a
+computational appendix, and the formal-verification inventory to an appendix of its own, each with a
+pointer from the main text. The abstract is rewritten around the exponent classification.
+
 *Verification.* A reproducible exact-arithmetic suite of eleven scripts accompanies the paper;
 floors are certified by exact quadratic-integer arithmetic, by convergent brackets, or by exact
 power comparisons, and no floating-point number decides any inequality. The Lean 4 development
 gains a module containing the arithmetic core of the coprimality theorem, with no new axiom and no
-`sorry`; the development still has exactly one axiom, Ridout's theorem. The manuscript as a whole
+`sorry`; the development still has exactly one axiom, Ridout's theorem, and the appendix states its
+coverage result by result. The manuscript as a whole
 is **not** formally verified, and is not described as such.
 
 *Priority.* No claim of priority is made over Allikvere, who proved transcendence for every

@@ -1,0 +1,10 @@
+coprime pairs with an ODD-length CF representation      : 1469/1469
+the odd-index characteristic prefix M01 is a rotation    : 1469/1469
+gcd(c_M01, |2^q-3^p|) = 1 at the odd-index level         : 1469/1469
+and hence, by rotation invariance, for ALL rotations     : all 1
+
+failures: 0
+
+So Theorem 7.6 is obtainable from Lopez-Stoll's Lemma 19 + the two-case identification
++ eq. (21) alone.  Lemmas 7.3 (adjacent swap) and 7.5 (carry commutator) are NOT needed
+for it; they give a direct, uniform, elementary proof instead.

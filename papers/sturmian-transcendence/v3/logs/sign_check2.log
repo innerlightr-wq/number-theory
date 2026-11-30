@@ -1,0 +1,16 @@
+slope                 gamma      vs beta   signs of Delta_k, k=2..11      lower/upper (vs gamma)
+[0;(2)]              0.4142136  < beta   ++++++++++            LULULULULU
+[0;(1,1,4)]          0.5495098  < beta   ++++++++++            LULULULULU
+[0;(1)] golden       0.6180340  < beta   +-++++++++            LULULULULU
+[0;(1,2)]            0.7320508  > beta   ----------            LULULULULU
+[0;(1,5)]            0.8541020  > beta   ----------            LULULULULU
+[0;1,10,(2)]         0.9123899  > beta   ----------            LULULULULU
+
+  (the 'signs' column equals the p_k/q_k < beta test at every level: verified)
+  the L/U column is p_k/q_k vs GAMMA; it alternates always, while the sign does not.
+
+at gamma = beta = log_3 2 : signs +-+-+-+-  -> alternates, and there L/U and the sign AGREE
+
+CONCLUSION: 'Delta_k < 0 at upper convergents' is FALSE in general.
+  gamma < beta : Delta_k > 0 eventually.   gamma > beta : Delta_k < 0 eventually.
+  gamma = beta : alternates, and only there does it track lower/upper.

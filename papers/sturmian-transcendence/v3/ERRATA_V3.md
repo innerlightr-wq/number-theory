@@ -309,3 +309,80 @@ The manuscript now presents this short route as the one the exponent results use
 Christoffel word for every coprime `0<p<q`, whereas the determinant route reaches only the two
 rotations `M10`, `M01` that arise as convergent prefixes. The claim that the canonical coprimality
 was inaccessible from the 2009 identities is **withdrawn**; see `ATTRIBUTION_AUDIT.md`.
+
+---
+
+## G. Consolidation pass (2026-11-30, third build)
+
+A coordinated editorial restructure, together with five further mathematical corrections. All
+verified; the fixtures are named and each is tied to the exact printed statement.
+
+### G1. Mathematical corrections
+
+| # | item | correction | fixture |
+|---|---|---|---|
+| G1a | the sign of `Δ_k` | The sign remark said `Δ_k` is "positive at lower convergents and negative at upper ones". **False.** `Δ_k = 2^{q_k}−3^{p_k} > 0 ⟺ q_k > p_k log₂3 ⟺ p_k/q_k < β`, so the sign is governed by `p_k/q_k` against **β**, not against `γ`. Hence it is eventually `+` for `γ < β`, eventually `−` for `γ > β`, and alternates for ever **only at `γ = β`** — where alone it tracks lower/upper. So `N_k = −c_{W_k}` infinitely often precisely when `γ ≥ β`; the unqualified "infinitely often" is corrected everywhere | `sign_check2.py`, `verify_v3rev.py` (7) |
+| G1b | the margin lemma's proof | removed the stale `log₂H_j ≍ A(γ)ℓ_j`, which is the height lower bound that is *not* available for an arbitrary family. The error is now computed from the defining denominator alone: with `B_j = log₂(3ℓ_j)+log₂3`, `e/A − (1+w̃_j) = eB_j/[A(Aℓ_j+B_j)] = O(log ℓ_j/ℓ_j)` | `verify_v3rev.py` (9), 4000/4000 |
+| G1c | the threshold remark | its claim that `|2^ℓ−3^k| ≍ 2^ℓ` for `γ ≤ β` is false **at** `β`, where `2^ℓ` and `3^k` have the same order and the wall can be as small as 1 (it is 1 at the first two convergent levels of `log₃2`). Restricted to `γ < β`; the resonance case is carried by the numerator estimate `c_{W_k} ≥ 2^{q_k−2}` | `review_check.py` |
+| G1d | `w^sh` | now defined only where `H(R) > 1` and `0 < |ξ−R|₂`, so that both sides are finite. The sweep separating individual exponents from `ω₁`/`μ₂` is completed: the "Trend of `ω₁`" heading, the two "certified lower bound" phrasings, and the ambiguous equality claim in the slopes-above-`γ*` subsection are all corrected | — |
+| G1e | the general coprimality | **also follows from the inherited determinant**: take the odd-length continued-fraction representation of `p/q` (every rational has exactly two, of consecutive lengths), extend it to an irrational slope with `|q_kγ−p_k|` small, so that `p_k/q_k = p/q` at an **upper** convergent and `W_k = M01`; the signed determinant gives the gcd there, and eq. (21) — which needs no Christoffel theory — spreads it to every rotation. Stated as a proposition. The Christoffel carry proof is retained and described as a **uniform formulation and an alternative elementary proof**, not as a necessary input | `oddindex.py`, 1469/1469; `verify_v3rev.py` (8), 603/603 |
+
+### G2. A further numerical correction found while recomputing
+
+The noble boundary table printed `A = 1.302873, 1.345503, 1.420205` with limits
+`1.009432, 0.945766, 0.843419`. Those are a **deliberate upper bound for `A` paired with the
+matching lower bound for the limit** — conservative and correct, but unlabelled. Recomputed from the
+exact quadratic slopes `[0;1,a,(1)]`:
+
+| slope | γ | A(γ) | lim w^sh | side of γ* |
+|---|---|---|---|---|
+| `[0;(1)]` | 0.61803399 | 1.00000000 | 1.61803399 | inside |
+| `[0;1,4,(1)]` | 0.82200179 | 1.30284201 | 1.00947925 | inside |
+| `[0;1,5,(1)]` | 0.84889772 | **1.34547106** | 0.94581219 | outside |
+| `[0;1,8,(1)]` | 0.89602865 | **1.42017181** | **0.84346287** | outside |
+
+My own first attempt at this table **truncated** rather than rounded, giving `1.34547105`,
+`1.42017180`, `0.84346286`; the fixture caught it. Inside/outside is decided by the exact
+comparison `1+φ` against `2A`, never by the displayed decimals. Fixture: `boundary.py`, 4/4 rows.
+
+### G3. Global consistency
+
+- The integer-target scope is now stated the same way in the introduction, the non-claims and the
+  open-problem subsection: a finite rational measure **does** restrict to integers, so the
+  bounded-type results give an integer bound — but ineffectively, with an exponent far from 2, and
+  with nothing at `γ = β`. The effective bound is Houze's.
+- "This remains open" is reconciled: at the critical slope and intercept 0 the integer problem is
+  answered effectively by `Houze26`, and at every intercept there are the bounds reported by
+  `Weaver26`; neither proof was inspected, and both are labelled source-reported. What remains open
+  is what *this paper's* methods could add.
+- The categorical claim that every digit-based criterion provably fails is replaced throughout by
+  the accurate one: their Hensel-digit hypotheses **have not been established**. The finite census
+  proves non-Sturmian behaviour at `β` and no bound `Cn` with `C < 186.2`; it does not prove
+  non-automaticity or the failure of an asymptotic linear bound.
+- The withdrawn conservation-law interpretation is removed from the epistemic-tier list, not merely
+  qualified.
+- The limitations in the slopes-above-`γ*` subsection are those of the **convergent-shadow
+  criterion**, not of transcendence and not of every single-place argument — and by the non-noble
+  corollary that criterion already reaches every non-noble slope.
+- The rational-target control no longer claims the exponents "must" be `≤ 1`; the bound is
+  height-dependent, `w^sh(r) ≤ log₂(2H(ξ))/log₂H(r)`, and the observations are reported as such.
+- Matching bounds are distinguished from mere upper bounds wherever the region is discussed.
+
+### G4. Editorial restructure
+
+- The restricted bounded-type section is folded into the exponent section: its two measure lemmas
+  become a subsection there, and its theorem becomes the **corollary** `A(γ) = 1` of the general
+  dichotomy — retained because it needs only the elementary measure lemma, not Bugeaud–Pejković.
+- The truncation comparison, the Hensel census and the `829/39` counterexample with its
+  representation argument move to a **computational appendix**; the Lean inventory moves to a
+  **formal-verification appendix**, each with a one-line main-text pointer.
+- The abstract is rewritten to 229 words around the exponent classification, the exactness results
+  and the transcendence corollaries.
+- Title and filenames unchanged. PDF `/Title`, `/Author`, `/Subject` and `/Keywords` now set.
+
+### G5. Unresolved
+
+Nothing in the review list is left unaddressed. Two things remain genuinely open and are flagged as
+such in the manuscript: a **matching** upper bound for `μ₂` where `1 + F(λ) > Θ`, and the
+effective integer target at a general slope. One dependency is stated but not inspected: the proofs
+of `Houze26` and `Weaver26`.

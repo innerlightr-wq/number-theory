@@ -123,3 +123,90 @@ for name,pre,per in [("[0;(7)]",[],[7]),("[0;(9,1)]",[],[9,1]),("[0;(1,20)]",[],
     lam,Lam=min(r),max(r); Th=(1+Lam)/A; F=A*lam/(1+lam-A)
     print(f"    {name:<14} Lambda={float(Lam):>9.5f}>=7:{Lam>=7}  Theta={float(Th):>8.5f}"
           f"  1+F={float(1+F):>8.5f}  region={1+F<=Th}")
+
+# ---------------------------------------------------------------------------
+# Fixtures for the consolidation pass.  Each is tied to the EXACT printed form.
+# ---------------------------------------------------------------------------
+print("\n(7) Remark 'The sign is not a formality' AS PRINTED:")
+print("    printed: Delta_k > 0  <=>  q_k > p_k log_2 3  <=>  p_k/q_k < beta")
+print("    printed: gamma < beta -> eventually +;  gamma > beta -> eventually -;")
+print("             gamma = beta -> alternates for ever")
+ok=True
+for name,pre,per in [("[0;(2)]",[],[2]),("[0;(1,1,4)]",[],[1,1,4]),("[0;(1)]",[],[1]),
+                     ("[0;(1,2)]",[],[1,2]),("[0;(1,5)]",[],[1,5]),("[0;1,10,(2)]",[1,10],[2])]:
+    a=cf_digits(pre,per,60); p,q=convergents(a)
+    g=Decimal(p[40])/Decimal(q[40]); beta=1/L23
+    sg=[(1<<q[k])-3**p[k]>0 for k in range(2,14)]
+    bt=[Decimal(p[k])/Decimal(q[k])<beta for k in range(2,14)]
+    assert sg==bt, name                                    # the iff, level by level
+    tail=sg[6:]
+    exp_sign = (g<beta)
+    assert all(x==exp_sign for x in tail), (name,"eventual sign")
+    ok &= True
+    print(f"    {name:<14} gamma {'<' if g<beta else '>'} beta  -> eventual sign "
+          f"{'+' if exp_sign else '-'}  (iff with p_k/q_k<beta holds at every level)")
+# and at beta itself: alternation
+Pb,Qb=[0,1,1,2,5,12,41,53,306,665],[1,1,2,3,8,19,65,84,485,1054]
+sb=[(1<<Qb[k])-3**Pb[k]>0 for k in range(2,10)]
+assert all(sb[i]!=sb[i+1] for i in range(len(sb)-1))
+print(f"    at gamma = beta: {''.join('+' if x else '-' for x in sb)}  -> alternates, as printed")
+print("    the earlier wording 'negative at upper convergents' is FALSE and is withdrawn.")
+
+print("\n(8) Proposition 'The general statement, from the determinant' AS PRINTED:")
+print("    printed: choose the ODD-length CF of p/q, extend, then W_k = M01 and the signed")
+print("             determinant gives the gcd; eq. (21) spreads it to every rotation.")
+from fractions import Fraction as _Fr
+def cf_rat(p,q):
+    a=[];x=_Fr(p,q)
+    while x!=0:
+        inv=1/x; ai=inv.numerator//inv.denominator; a.append(ai); x=inv-ai
+    return a
+def convs_from(a):
+    pm1,qm1,p0,q0=1,0,0,1;P=[0];Q=[1]
+    for ai in a:
+        pn,qn=ai*p0+pm1,ai*q0+qm1; pm1,qm1,p0,q0=p0,q0,pn,qn; P.append(p0);Q.append(q0)
+    return P,Q
+nod=0
+for q0 in range(2,45):
+    for p0 in range(1,q0):
+        if gcd(p0,q0)!=1: continue
+        a=cf_rat(p0,q0)
+        reps=[a]+([a[:-1]+[a[-1]-1,1]] if a[-1]>=2 else [])
+        odd=[r for r in reps if len(r)%2==1]
+        assert odd, (p0,q0)
+        r=odd[0]; k=len(r); P,Q=convs_from(r)
+        assert (P[k],Q[k])==(p0,q0) and k%2==1
+        M=mword(p0,q0)[1:-1]; W=M+[0,1]
+        assert gcd(cw(W),abs((1<<q0)-3**p0))==1
+        nod+=1
+print(f"    {nod}/{nod} coprime pairs: odd-length CF exists, W_k = M01, gcd = 1")
+
+print("\n(9) Lemma 'the margin is a fixed delta' error formula AS PRINTED:")
+print("    printed: e/A - (1+wtilde_j) = e*B_j / [A (A*l_j + B_j)],  B_j = log2(3 l_j)+log2 3")
+import random
+random.seed(7); bad=0
+for _ in range(4000):
+    A=Decimal(random.uniform(1,1.5849)); e=Decimal(random.uniform(2.1,6))
+    l=Decimal(random.randint(2,10**6))
+    B=(3*l).ln()/Decimal(2).ln()+Decimal(3).ln()/Decimal(2).ln()
+    lhs=e/A-(e*l)/(A*l+B); rhs=e*B/(A*(A*l+B))
+    if abs(lhs-rhs)>Decimal("1e-25")*max(abs(lhs),1): bad+=1
+print(f"    identity verified on 4000 random (A,e,l) with A in [1,log_2 3]: {4000-bad}/4000")
+assert bad==0
+
+print("\n(10) Boundary table AS PRINTED (certified constants):")
+phi=(1+Decimal(5).sqrt())/2
+gstar=(1+phi)/(2*L23)
+printed=[("[0;(1)]",None,"1.00000000","1.61803399"),
+         ("[0;1,4,(1)]",4,"1.30284201","1.00947925"),
+         ("[0;1,5,(1)]",5,"1.34547106","0.94581219"),
+         ("[0;1,8,(1)]",8,"1.42017181","0.84346287")]
+for name,aa,Astr,limstr in printed:
+    g=1/phi if aa is None else 1/(1+1/(Decimal(aa)+1/phi))
+    A=max(Decimal(1),g*L23); lim=(1+phi)/A-1
+    okA=abs(A-Decimal(Astr))<Decimal("5.1e-9")
+    okL=abs(lim-Decimal(limstr))<Decimal("5.1e-9")
+    side="inside" if g<gstar else "outside"
+    assert okA and okL, (name,str(A)[:12],Astr,str(lim)[:12],limstr)
+    print(f"    {name:<14} A={Astr}  lim={limstr}  {side}  (both match to the digits printed)")
+print(f"    gamma* = {str(gstar)[:12]}; 'inside/outside' decided by 1+phi vs 2A, exactly.")

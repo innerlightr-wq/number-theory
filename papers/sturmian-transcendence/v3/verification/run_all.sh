@@ -27,6 +27,9 @@ run lincomb.py            # section 9 issue 5: truncation lattice combinations
 run verify_v3rev.py       # the revision: two-case carry identities, SIGNED determinant,
                           #   non-noble gap, Lambda>=7 exactness
 run review_check.py       # the three reviewer counterexamples, reproduced independently
+run sign_check2.py        # what governs sgn(Delta_k): p_k/q_k vs BETA, not vs gamma
+run oddindex.py           # the general coprimality from Lopez-Stoll via an odd-index CF
+run boundary.py           # the noble boundary table from certified constants
 run falsify_gcd.py        # section 5: falsification sweep (slowest; ~minutes)
 echo
 echo "All logs in $OUT"

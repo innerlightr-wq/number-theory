@@ -25,3 +25,32 @@
     [0;(9,1)]      Lambda=  9.90833>=7:True  Theta=10.90833  1+F= 2.00000  region=True
     [0;(1,20)]     Lambda= 20.95445>=7:True  Theta=14.51276  1+F= 3.96281  region=True
     [0;(13,2,5)]   Lambda= 13.18242>=7:True  Theta=14.18242  1+F= 2.00000  region=True
+
+(7) Remark 'The sign is not a formality' AS PRINTED:
+    printed: Delta_k > 0  <=>  q_k > p_k log_2 3  <=>  p_k/q_k < beta
+    printed: gamma < beta -> eventually +;  gamma > beta -> eventually -;
+             gamma = beta -> alternates for ever
+    [0;(2)]        gamma < beta  -> eventual sign +  (iff with p_k/q_k<beta holds at every level)
+    [0;(1,1,4)]    gamma < beta  -> eventual sign +  (iff with p_k/q_k<beta holds at every level)
+    [0;(1)]        gamma < beta  -> eventual sign +  (iff with p_k/q_k<beta holds at every level)
+    [0;(1,2)]      gamma > beta  -> eventual sign -  (iff with p_k/q_k<beta holds at every level)
+    [0;(1,5)]      gamma > beta  -> eventual sign -  (iff with p_k/q_k<beta holds at every level)
+    [0;1,10,(2)]   gamma > beta  -> eventual sign -  (iff with p_k/q_k<beta holds at every level)
+    at gamma = beta: +-+-+-+-  -> alternates, as printed
+    the earlier wording 'negative at upper convergents' is FALSE and is withdrawn.
+
+(8) Proposition 'The general statement, from the determinant' AS PRINTED:
+    printed: choose the ODD-length CF of p/q, extend, then W_k = M01 and the signed
+             determinant gives the gcd; eq. (21) spreads it to every rotation.
+    603/603 coprime pairs: odd-length CF exists, W_k = M01, gcd = 1
+
+(9) Lemma 'the margin is a fixed delta' error formula AS PRINTED:
+    printed: e/A - (1+wtilde_j) = e*B_j / [A (A*l_j + B_j)],  B_j = log2(3 l_j)+log2 3
+    identity verified on 4000 random (A,e,l) with A in [1,log_2 3]: 4000/4000
+
+(10) Boundary table AS PRINTED (certified constants):
+    [0;(1)]        A=1.00000000  lim=1.61803399  inside  (both match to the digits printed)
+    [0;1,4,(1)]    A=1.30284201  lim=1.00947925  inside  (both match to the digits printed)
+    [0;1,5,(1)]    A=1.34547106  lim=0.94581219  outside  (both match to the digits printed)
+    [0;1,8,(1)]    A=1.42017181  lim=0.84346287  outside  (both match to the digits printed)
+    gamma* = 0.8258977696; 'inside/outside' decided by 1+phi vs 2A, exactly.
