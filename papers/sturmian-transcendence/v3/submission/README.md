@@ -1,5 +1,18 @@
 # Hexagon upload package
 
+**Two equivalent options; `hexagon_v3.tex` is the simpler one.**
+
+| upload | what it is |
+|---|---|
+| `hexagon_v3.tex` | **single self-contained file.** Bibliography embedded verbatim from the verified `.bbl`; compiles with `pdflatex` alone, no BibTeX, no companion files |
+| `hexagon_v3_source.zip` | the two-file form: `main_v3.tex` + `refs.bib` + `main_v3.bbl` |
+
+`hexagon_v3.tex` retains `\bibliographystyle{amsplain}`. That is **not** a BibTeX dependency:
+amsart reads it to choose the bibliography label format, and dropping it silently reverts all 37
+labels from the AMS `N.` form to the bracketed `[N]` form. It only writes `\bibstyle` into the
+`.aux`, which nothing reads unless BibTeX is run, and `amsplain.bst` is never opened at compile
+time (confirmed: `pdflatex -recorder` records no `.bst` input).
+
 `hexagon_v3_source.zip` is the **complete upload package**. The `.tex` file alone will not
 compile: it needs `refs.bib` (or the bundled `main_v3.bbl`) in the same directory.
 
