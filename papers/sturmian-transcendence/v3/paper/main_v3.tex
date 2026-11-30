@@ -245,7 +245,7 @@ statement itself, follow from L\'opez--Stoll's determinant after the identificat
 approximants (Propositions~\ref{prop:signdet} and \ref{prop:oddindex});
 Theorem~\ref{thm:dichintro} is a new combination of it with Theorem~\ref{thm:quant}, the depth law,
 and the measure lemma of \cite[Lem.~2]{BP18}. Neither bears on arbitrary intercepts, on
-approximation by integers, or on $3x+1$ orbits; see \S\ref{ss:nonclaims} and \S\ref{ss:region}.
+effective integer-target bounds, or on $3x+1$ orbits; see \S\ref{ss:nonclaims} and \S\ref{ss:region}.
 
 Two complements. If the partial quotients of $\gamma$ are unbounded then $\ice(c_\gamma)=\infty$ and
 the conclusion sharpens to a Liouville statement (Theorem~\ref{thm:liouville}); if they are bounded
@@ -266,9 +266,9 @@ Two integer-target questions must be kept apart. Problem~(2) of \cite[\S12]{DJir
 asks for an \emph{effective} bound. A finite approximation measure against all rationals restricts
 automatically to integer targets, an integer being a rational of height itself, so
 Theorem~\ref{thm:dichotomy} \emph{partially answers the existential question}, for the
-bounded-type slopes it covers --- with constants that are in general ineffective. It does not
-answer it at $\gamma=\beta$, where finiteness would itself require the partial quotients of
-$\log_2 3$ to be bounded, which is unknown. The effective question is untouched here; see
+bounded-type slopes it covers --- with constants that are in general ineffective. At $\gamma=\beta$ the
+bounded-type argument cannot be applied unconditionally, since boundedness of the partial quotients
+of $\log_2 3$ is unknown. The effective question is untouched here; see
 \S\ref{ss:integer} and \cite{Houze26}.
 
 \subsection{Non-claims}\label{ss:nonclaims}
@@ -1824,9 +1824,9 @@ Corollary~\ref{thm:Bstar} and Theorem~\ref{thm:dichotomy} do yield
 $|\PH(c_\gamma)-y|_2\ge C\,y^{-\mu}$ for every bounded-type $\gamma$ and every $\mu$ above the
 threshold there. That \emph{partially answers the existential} problem~(2) of \cite[\S12]{DJirr},
 for the slopes covered. The constants are in general ineffective, the exponent is far from $2$, and
-the statement is silent at $\gamma=\beta$: finiteness there would itself need the partial quotients
-of $\log_2 3$ to be bounded, which is unknown, so the bounded-type argument establishes nothing at
-the critical slope. The \emph{effective} question, \cite[Open Problem 2]{DJedge}, is untouched by
+the statement is silent at $\gamma=\beta$: there the bounded-type argument cannot be applied
+unconditionally, since boundedness of the partial quotients of $\log_2 3$ is unknown. That is a
+limitation of this argument, and leaves room for integer-target bounds obtained by other methods. The \emph{effective} question, \cite[Open Problem 2]{DJedge}, is untouched by
 anything in this paper.
 
 So the status is not simply ``open''. At the critical slope and intercept $0$ an effective bound
@@ -1982,8 +1982,8 @@ conservative upper bound for $\Av$ without labelling it as one; the limitations 
 \S\ref{ss:aboveg} are those of the convergent-shadow criterion and not of every single-place
 argument; and the integer-target scope is stated consistently in
 \S\ref{ss:main}, \S\ref{ss:nonclaims} and \S\ref{ss:integer} --- a finite rational measure does
-restrict to integers, ineffectively, which is weaker than what problem~(2) asks and weaker than
-what \cite{Houze26} supplies.
+restrict to integers, which partially answers problem~(2) of \cite[\S12]{DJirr} for bounded-type
+slopes, without supplying effective constants.
 
 \section*{Acknowledgments}
 The author thanks Josefina L\'opez for identifying the earlier sources of several ingredients used
@@ -2166,8 +2166,8 @@ Both propositions are \textbf{T1}; both were checked in exact integer arithmetic
 depth $S_N\approx N\log_2 3$ against height $\approx N\log_2 3+\log_2 N$, so its exponent tends to
 $1$ --- it is \emph{sub}critical, and it is subcritical because the Weil height, not the
 denominator, is what Theorem R and the $p$-adic Liouville inequality use. A shadow $\PH(W^{\infty})$
-has depth at least $e\,|W|$ against height at most $\Av|W|+O(\log|W|)$, so its exponent tends to
-$e/\Av>2$. The gain is in the depth and not in the height: a Sturmian prefix repeats, with initial
+has depth at least $e\,|W|$ against height at most $\Av|W|+O(\log|W|)$, so its exponent has limit
+inferior at least $e/\Av>2$. The gain is in the depth and not in the height: a Sturmian prefix repeats, with initial
 power at least $1+\varphi$ by Proposition~\ref{prop:icefloor}, whereas a truncation of a series
 repeats not at all. That is the whole of the difference.
 
@@ -2194,9 +2194,8 @@ What this proves, and all that it proves, is the following. The Hensel digit wor
 $\PH(c_\beta)$ is \textbf{not Sturmian} --- a Sturmian word has exactly $n+1$ factors of length
 $n$, and $2048\ne12$ --- and it admits no complexity bound $Cn$ with $C<2048/11=186.2\ldots$. So
 the Hensel-digit hypotheses of the criteria recalled in \S\ref{ss:notcor} have not been
-established for this object, and nothing in the census at any tested length is compatible with
-them --- but the census does not \emph{disprove} an asymptotic complexity hypothesis with a larger
-constant, which is why \S\ref{ss:notcor} claims only non-establishment. From
+established for this object; the census does not \emph{disprove} an asymptotic complexity
+hypothesis with a larger constant, which is why \S\ref{ss:notcor} claims only non-establishment. From
 $n=12$ the census falls short of $2^{n}$, and the shortfalls $4$, $316$, $3325$ sit close to the
 figures $2^{n}e^{-W/2^{n}}=7.6$, $352.7$, $3399.7$ that a sequence indistinguishable from random
 would give over $W=25\,779-n+1$ windows; that is consistent with full complexity, though
@@ -2285,8 +2284,8 @@ $\lcp(c_\gamma,W^{\infty})=q_{k+1}+q_k-2$ was confirmed at $46$ of $46$ levels a
 place of $-2$ therefore holds at $0$ of $46$, i.e.\ fails at all $46$. The bound $c_W\le3\ell\max(2^{\ell},3^{k})$ and the bound \eqref{eq:hbound}
 each held at $46$ of $46$ levels, checked for these prefixes directly rather than by analogy.
 
-\emph{Trend of $\wsh$.} The single-level exponents increase towards the predicted limit
-$\ice/\Av-1$: for the golden slope $1.5654,1.5853,1.5977,1.6028,1.6102,1.6122,1.6151,1.6158,1.6169$
+\emph{Trend of $\wsh$.} The following trends concern limits or limit superiors, as specified.
+For the golden slope $1.5654,1.5853,1.5977,1.6028,1.6102,1.6122,1.6151,1.6158,1.6169$
 at $k=12,\dots,20$ against the limit $\varphi=1.618034$; for $\sqrt2-1$ to $2.41407$ against
 $1+\sqrt2=2.414214$; for $[0;5,1,5,1,\dots]$ the ratios $q_{k+1}/q_k$ do not converge --- they
 oscillate between $t=(5+\sqrt{45})/2=5.85410\ldots$, the positive root of $t^{2}-5t-5=0$, and
@@ -2330,9 +2329,9 @@ observations. On the quadratic irrational $\sqrt{17}\in\Zt$
 coprime $p/q$ with $q$ odd and $H\le1200$ gives, band by band, worst exponents
 $0.26$, $1.58$, $1.89$, $0.77$, $0.73$, $1.44$, $0.92$, $0.88$, $1.18$, $0.90$ for
 $H\in[2^{1},2^{11})$ --- each within the Liouville cap $1+\log_2 9/\log_2 H$ and decaying toward
-$1$. The contrast with the previous paragraph is the point of Lemma~\ref{lem:margin}: for an
-algebraic target the excess over $1$ \emph{is} the slack and vanishes, while for $\PH(c_\gamma)$ it
-converges to a positive constant.
+$1$. The contrast with the previous paragraph is the point of Lemma~\ref{lem:margin}: for an algebraic
+target the excess over $1$ \emph{is} the slack and vanishes, whereas under \eqref{eq:T} the
+certified lower exponents for $\PH(c_\gamma)$ retain a fixed positive excess over $1$.
 
 \emph{The parity dichotomy and the witness.} For $1c_\gamma$ the prefix power at the length-$q_n$
 prefix equals $1$ at every even $n$, confirmed at every even level of four slopes; an exhaustive
