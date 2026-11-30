@@ -281,9 +281,16 @@ Let `α` be irrational, `p_k/q_k` its convergents, and `W_k` the length-`q_k` pr
 
     S_k := Φ(W_k^∞) = c_{W_k}/(2^{q_k} − 3^{p_k})          (Lemma 14, with φ = c).
 
-**(i) `S_k = (3R_k + 1)/2`.** Verified exactly at all 74 levels tested; it is the level-k
-shadow of López–Stoll's own relation `Φ(c_α) = (3Φ(1c_α)+1)/2`, since `W_k` and
-`v_k = m_{p_k/q_k}` are the length-`q_k` prefixes of `c_α` and `1c_α`.
+**(i) `S_k = (3R_k + 1)/2`.** Verified exactly at all 74 levels tested.
+
+> **Corrected after review.** My original one-line justification — that `W_k` and `v_k` are the
+> length-`q_k` prefixes of `c_α` and `1c_α` — is **wrong in its second half**: at a *lower* (even)
+> convergent the length-`q_k` prefix of `1c_α` is `1M1`, not `v_k = 1M0`. Measured, `v_k` is that
+> prefix at only **36 of 76** levels. The identity is true but needs a two-case proof: with
+> `Δ = 2^q − 3^p`, `C = c_M` and `κ(M) = p−1`,
+> `c_{1M0} = 3^{p−1}+2C`, `c_{M01} = 3C+2^{q−1}`, `c_{M10} = 3C+2^{q−2}`, and then
+> `(3R_k+1)/2 = c_{M01}/Δ` at upper convergents, `= c_{M10}/Δ` at lower ones. All three carry
+> identities and both branches verified at 76 levels (`verify_v3rev.py`). See `ERRATA_V3.md` §F2.
 
 **(ii) `W_k` is a cyclic rotation of `m_{p_k/q_k}`.** Verified at all 74 levels.
 Structurally: `m_{p/q} = 1z0` is the upper Christoffel word and the lower one is `X(q,p) = 0z1`
@@ -297,10 +304,28 @@ because `log₂|2^{q_k}−3^{p_k}| = q_k + O(1)` when `γ < log₃2` and
 `= p_k log₂3 + O(1) = γq_k log₂3 + O(1)` when `γ > log₃2`, i.e. `A(γ)q_k + O(1)` in both
 cases, with `A(γ) = max(1, γ log₂3)`.
 
-**(iv) The adjacent determinant — PROVED, and exact.** Write `S_k = N_k/D_k` in lowest
-terms, so `N_k = c_{W_k}` and `D_k = |2^{q_k} − 3^{p_k}|` by (iii). Then
+**(iv) The adjacent determinant — PROVED, and exact.** Put `Δ_k = 2^{q_k} − 3^{p_k}`, so that
+`S_k = c_{W_k}/Δ_k`. Then
 
-    N_{k+1} D_k − N_k D_{k+1} = ± 2^{q_k + q_{k+1} − 2}.
+    c_{W_{k+1}} Δ_k − c_{W_k} Δ_{k+1} = (−1)^k 2^{q_k + q_{k+1} − 2},
+
+and in the reduced form `S_k = N_k/D_k` one has `D_k = |Δ_k|` and **`N_k = sgn(Δ_k)·c_{W_k}`**,
+whence `N_{k+1}D_k − N_kD_{k+1} = ±2^{q_k+q_{k+1}−2}`.
+
+> **The sign is essential, and I originally omitted it.** `c_{W_k} > 0` always, while `Δ_k < 0` at
+> upper convergents — at `γ = log₃2` the sign alternates at *every* level. Taking `N_k = c_{W_k}`
+> unsigned represents the wrong rational and destroys the identity: at `log₃2` the unsigned
+> determinants are `6` and `330`, neither a power of 2, against the signed `−8 = ±2³` and
+> `512 = 2⁹`. My verification script was computing the signed object all along, because Python's
+> `Fraction` normalises the sign into the numerator — so the checks passed while the printed
+> statement was false. This is the sharpest lesson of the review. See `ERRATA_V3.md` §F1.
+
+A consequence I had missed: this determinant follows from López–Stoll's Lemma 19 and the two-case
+identification **with no coprimality input**, and `gcd(c_{W_k}, Δ_k) = 1` then falls out, a common
+divisor dividing a power of 2 and dividing the odd `Δ_k`. So the coprimality the exponent argument
+needs is a corollary of the 2009 determinant, and Theorem 7.6 is a strictly *more general*
+statement rather than a necessary input — every rotation of every Christoffel word, against two of
+`q` here.
 
 *Proof.* By (i), `S_{k+1} − S_k = (3/2)(R_{k+1} − R_k)`, and by Lemma 19
 `R_{k+1} − R_k = −(−1)^{k+1}2^{q_k+q_{k+1}−1}/(Q_kQ_{k+1})`. Exactly one of `k, k+1` is
@@ -479,8 +504,30 @@ Region (20) is `1 + F(λ) ≤ Θ`; where it holds, the two bounds coincide and
 
 This reproduces **all four** of V4 Corollary 7.8's quoted exponents to the printed digits
 — 3.046398335953854 (1/√2), 3.216527967717657 (√3−1), 3.820311496675064 (`[0;1,3]`),
-5.063162286709175 (`[0;1,5]`) — from an independently written script. Region (20) fails
-exactly at the golden-tail slopes, where `λ = Λ = φ` is too small to beat the growth term.
+5.063162286709175 (`[0;1,5]`) — from an independently written script.
+
+> **Corrected after review.** I wrote that region (20) "fails exactly at the golden-tail slopes".
+> **That is false in both directions.** `γ = [0;1,10,(2)] = 0.9123899343…` is **not** noble (its
+> continued fraction is eventually all 2's) yet the region fails there: `λ = Λ = 1+√2`,
+> `A = 1.4461038…`, `Θ = 2.3609740…`, `1+F(λ) = 2.7738866…`. Certified without decimals: with
+> `r = 1+√2` the region is `(r−1)A² + 2(1+r)A − (1+r)² ≤ 0`, whose left side is increasing in `A`
+> and equals `(209√2−240)/400 = +0.1389… > 0` already at `A = 27/20 < A`. Conversely the **golden**
+> slope is noble and the region **holds** there. The region is the inequality
+> `1 + Aλ/(1+λ−A) > (1+Λ)/A` and nothing about the tail. See `ERRATA_V3.md` §F3.
+
+Two sufficient conditions, both established after review and both the reviewer's:
+
+- **Transcendence at every non-noble slope.** If `Λ < ∞` and `a_{k+1} ≥ 2` infinitely often then
+  `Λ ≥ 2 + 1/Λ`, so `Λ ≥ 1+√2` and `ice = 1+Λ ≥ 2+√2 = 3.4142136… > 3.1699250… = 2log₂3 ≥ 2A(γ)`.
+  So **(T) holds at every non-noble slope, whatever its size**, giving transcendence and
+  `μ₂ ≥ (2+√2)/log₂3 = 2.1541289215… > 2`. The only slopes outside the reach of the single-place
+  argument are the **countably many noble ones with γ ≥ γ***. This sharpens Corollary 1.4 and
+  replaces the vaguer "large partial quotients" remark.
+- **`Λ ≥ 7` ⟹ exactness.** `1+F(λ) ≤ 2/(2−A)`, so the region holds once `Λ ≥ 2A/(2−A) − 1`, whose
+  supremum over `A ≤ log₂3` is `6.6376833586… < 7`.
+
+Both verified (`verify_v3rev.py`). They separate two notions I had conflated: **nobleness** governs
+transcendence, the **region** governs exactness, and `[0;1,10,(2)]` sits on opposite sides.
 
 ### §8 — the universal formula above the critical slope is false
 
@@ -589,7 +636,12 @@ No exact formula for `ice(1c_γ)` is asserted anywhere, and none should be in V3
 proof: `1c_γ` is not characteristic, so Proposition 2.6 does not apply to it, and prefix
 powers at non-convergent lengths are not controlled by that formula.
 
-### Issue 5 — linear combinations of consecutive truncations. **OVERSTATEMENT (scope), claim survives testing.**
+### Issue 5 — linear combinations of consecutive truncations. **FALSE. REFUTED, and withdrawn.**
+
+> **Correction to my own first verdict.** I originally reported that the claim "survives testing
+> but remains unproved". That was wrong, and wrong for an instructive reason: my search box
+> `|u|,|v| ≤ 24` was far too small. The claim is not merely unproved — it is false, and trivially
+> so. See the refutation below.
 
 Proposition 5.1 (`P_NQ_{N+1} − P_{N+1}Q_N = +3^N2^{S_N}`) I verified exactly for
 `N = 1..47`, together with `3 ∤ C_N` (so the truncations are already reduced) and
@@ -611,10 +663,28 @@ denominators and within certified 2-adic precision,
 | lattice combinations | **1.684597** (N = 9, u = −10, v = 19) |
 | threshold to cross | 2 |
 
-So the claim as worded — *cannot cross the threshold* — survives testing but remains
-**unproved**; and a stronger wording such as "cannot improve" would be **false**:
-combinations nearly double the exponent (0.95 → 1.68). V3 should either prove the
-conservation-law claim or mark it T3 (interpretation) and quote the measured ceiling.
+**The refutation.** From `C_{N+1} = 3C_N + 2^{S_N}` the two vectors satisfy
+`V_{N+1} = 3V_N + (−2^{S_N}, 0)` with `V_N := (P_N, Q_N)`. Hence for **any** rational `r = p/q`
+with `q` odd and `v₂(Ξ − r) ≥ S_N`, the integer `v = −(3^N p + qC_N)/2^{S_N}` is well defined, and
+with `u = q − 3v` one gets `uV_N + vV_{N+1} = (3^N p, 3^N q)`, which reduces to `r` itself. So
+unrestricted combinations represent **every** sufficiently close odd-denominator rational —
+including the periodic shadows, which do cross the threshold. Verified for `N = 8..19`, 12/12.
+
+An explicit crossing at `N = 8`: `V_8 = (−13349, 6561)`, `V_9 = (−44143, 19683)`, and
+
+    4404·V_8 − 1455·V_9 = (5439069, 255879) = 6561·(829, 39),
+
+so `r = 829/39` with `H(r) = 829` and `v₂(Ξ − r) = 26`, giving exponent
+`26/log₂829 = 2.68173159… > 2`. The crossing is **exact**: `2^26 = 67108864 > 829² = 687241`.
+The coefficients `(4404, −1455)` lie far outside `|u|,|v| ≤ 24`, which is why my search missed it.
+
+So: the finite measurement (best exponent **1.684597** in the box, against **0.950642** for a
+single truncation) stands as a measurement, and the determinant identity and the subcriticality of
+the truncations themselves stand as theorems. The impossibility claim is **withdrawn**. A wording
+like "cannot improve" would also have been false, since combinations nearly double the exponent.
+
+*Credit: this refutation is the reviewer's; I reproduced it exactly (`review_check.py`,
+`lincomb.py`).*
 
 ### Issue 6 — full Hensel-digit complexity. **CLEAN but understated; now strengthened.**
 
@@ -964,3 +1034,46 @@ conservation-law claim is a theorem. It is not established, and the stronger rea
 lattice combinations of consecutive truncations nearly double the exponent (0.9506 → 1.6846).
 They do not reach 2 in the tested range, so the conclusion survives — but as measurement, not
 as the "conservation law" the remark asserts.
+
+
+---
+
+## Post-review addendum (2026-11-30)
+
+The first V3 build was returned for correction. Six defects were found, three of them introduced
+by me in this revision; all are repaired, and every one was independently reproduced here in exact
+arithmetic (`review_check.py`, `verify_v3rev.py`). The full record is `ERRATA_V3.md` §F. In
+summary:
+
+**What the review did not change.** The bounded-type dichotomy, the two-sided bound, the height
+law, the depth law, Theorem 7.6 and its lemmas, and the exactness on the region all survive. The
+reviewer's independent checks agreed: 44 230 cyclic rotations for the coprimality, the Hensel
+census reproduced figure for figure, and Bugeaud–Pejković Lemma 2 confirmed as containing the
+joint-limsup bound actually used.
+
+**What it changed.** A wrong sign in the printed determinant (§F1); a proof of the identification
+that fails at half the levels (§F2); a false description of the exact-exponent region (§F3); a
+**false** impossibility claim about truncation combinations, which my own too-small search box had
+let me call "survives testing" (§F4); a false Lean coverage sentence I had added (§F5); and a
+dozen smaller repairs, including the systematic separation of single-level shadow exponents from
+the asymptotic exponent, and a corrected DOI (§F6).
+
+**What it added.** Transcendence at every non-noble slope, so the only slopes outside the reach of
+the single-place argument are the countably many noble ones at or above `γ*`; `Λ ≥ 7` as a
+sufficient condition for exactness; and the observation that the coprimality the exponent needs
+follows from the 2009 determinant alone, which demotes Theorem 7.6 from a necessary input to a
+more general statement (§F7, §F8).
+
+**The methodological lesson, recorded because it cost the most.** The sign error survived
+2.49 million exact checks because the script and the printed statement were not the same object:
+`Fraction` normalises the sign into the numerator, so the code was always computing the signed
+quantity while the text described the unsigned one. Exact verification at scale is worth little
+against a statement that does not say what the code computes. Three of the six defects — the sign,
+the half-valid proof, and the region description — are of exactly that kind, and none of them was
+a numerical error.
+
+**Still not done, and flagged rather than attempted.** The reviewer also recommends folding §7
+into the general measure discussion (the restricted theorem is now a special case) and moving the
+truncation experiment and the Hensel census to an appendix, leaving the main text on the
+mathematical argument. Those are editorial restructurings that would touch many cross-references;
+I have not made them, and they remain open for a decision.

@@ -13,8 +13,12 @@ comparison with Hensel truncations and its product-formula accounting, the Liouv
 for unbounded partial quotients, a finite irrationality measure for bounded partial quotients at
 slopes `γ ≤ log₃2`, and the related-work record.
 
-**Version 3** is a revision and a substantive extension. **No statement of Versions 1–2 is
-withdrawn.**
+**Version 3** is a revision and a substantive extension. Every **principal theorem** of
+Versions 1–2 is retained with its statement unchanged. One subsidiary conclusion **is** withdrawn:
+the claim that no linear combination of two consecutive Hensel truncations can cross the Ridout
+threshold. That claim is false — an explicit crossing is exhibited, and such combinations in fact
+represent every sufficiently close odd-denominator rational — and the determinant identity and the
+subcriticality of the truncations themselves are unaffected.
 
 *New.* A section on the exponent, built on López–Stoll's 2-adic determinant identity
 (INTEGERS 9 (2009) #A13, Lemma 19), whose omitted induction is supplied and from which the
@@ -33,7 +37,18 @@ finite if and only if the partial quotients of `γ` are bounded — at every slo
 the resonance — with two-sided bounds that coincide on an explicit region, where the exponent is
 exact; four exact exponents above the resonance are recorded.
 
-*Corrected.* The value of the Koksma exponent at a rational target (it is 0 under the
+*Corrected.* The sign of the reduced numerator in the adjacent-determinant proposition: with
+`Δ_k = 2^{q_k} − 3^{p_k}` the reduced numerator is `sgn(Δ_k)·c_{W_k}`, and the unsigned form is
+wrong whenever `2^{q_k} < 3^{p_k}`, which at the resonance slope happens at every other level. The
+proof of the identification `S_k = (3R_k+1)/2`, which requires a two-case calculation because the
+upper mechanical approximant is the prefix of `1c_γ` only at upper convergents. The description of
+the exact-exponent region, which is **not** a condition on the tail of the continued fraction: a
+non-noble slope is exhibited at which it fails, and a noble one at which it holds. The distinctness
+argument in the dichotomy, which now runs through the strictly increasing approximation depths
+rather than the reduced denominators, those not being monotone at the resonance slope. The margin
+lemma, which now bounds a certified exponent from below rather than asserting a limit. The
+systematic separation of the single-level shadow exponent from the asymptotic Koksma exponent in
+every numerical table. The value of the Koksma exponent at a rational target (it is 0 under the
 reduced-rational convention used here, not ∞; the approximant family therefore excludes
 rationality by itself). The threshold on the prefix power in Step 1 of the main proof, which is
 `e > 2` for the quantitative theorem and `e > max(2A(γ),2)` only for the transcendence theorem, so
@@ -47,8 +62,16 @@ finite `S` (the finiteness theorem for two-term `S`-unit equations). The correct
 the concatenation identity, which is Halbeisen–Hungerbühler (Acta Arith. 78 (1997) 227–239) via
 López–Stoll's equation (8), and not a 2026 source.
 
+*Added.* Two corollaries. If the partial quotients are not eventually all 1 then the transcendence
+hypothesis holds at **every** slope, so the only slopes outside the reach of the single-place
+argument are the countably many noble ones at or above the critical slope, and there
+`μ₂ ≥ (2+√2)/log₂3 = 2.1541289…`. And if the slope is of bounded type with `Λ ≥ 7` then the
+exponent is exact.
+
 *Extended.* The Hensel-digit complexity census, from lengths `n ≤ 6` to `n ≤ 11`, from 25 779
-certified digits, with a sampling comparison explaining the behaviour beyond `n = 11`.
+certified digits. Its conclusion is confined to what a finite census establishes: the digit word is
+not Sturmian and admits no linear complexity bound with a modest constant. Full complexity at every
+length is **not** claimed.
 
 *Verification.* A reproducible exact-arithmetic suite of eleven scripts accompanies the paper;
 floors are certified by exact quadratic-integer arithmetic, by convergent brackets, or by exact

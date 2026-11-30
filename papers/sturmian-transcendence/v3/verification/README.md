@@ -49,6 +49,8 @@ Logs land in `../logs/`. `falsify_gcd.py` is the slowest (a few minutes); the re
 | `dichotomy.py` | 6, 7, 12 | `λ, Λ, A, Θ, 1+F(λ)`, region (20) membership for 14 slopes; `2 − log₂3 = 0.415037… > 0`; and the corrected-scan deviation `−2.010 log₂ q_k` |
 | `hensel.py` | 9 (issue 6) | Hensel-digit factor complexity of `Φ(c_{log₃2})` from 25 779 certified digits, with the coupon-collector comparison |
 | `lincomb.py` | 9 (issue 5) | Prop. 5.1 exactly for `N = 1..47`; `v₂(Ξ−Ξ_N) = S_N` for `N = 1..45`; best lattice-combination exponent **1.684597** vs **0.950642** and a threshold of 2 |
+| `verify_v3rev.py` | revision | the material added or changed in the corrective revision: the three carry identities `c_{1M0}`, `c_{M01}`, `c_{M10}`; `S_k=(3R_k+1)/2` in **both** cases separately, with the count of levels at which `v_k` is / is not the `1c_γ` prefix (36 / 40); the **SIGNED** adjacent determinant and the failure of the unsigned form; `gcd(c_{W_k},Δ_k)=1` from the determinant alone; `Λ ≥ 1+√2` and `ice > 2A` at 8 non-noble slopes; `Λ ≥ 7 ⟹` region, with `sup 2A/(2−A)−1 = 6.6376833586 < 7` |
+| `review_check.py` | revision | the three reviewer counterexamples, reproduced independently: the sign error at `log₃2` (unsigned determinants 6, 330, 27531606 vs signed −8, 512, −33554432, with `sgn Δ_k` alternating); `[0;1,10,(2)]` failing the region though non-noble, with the exact certification; and the `N=8` truncation-combination crossing `829/39`, exponent 2.68173159, `2²⁶ > 829²` |
 | `falsify_gcd.py` | 5 | falsification sweep against `gcd = 1`: 210 convergent levels over 19 slopes to `q_k ≤ 20000`; **every** rotation of **every** Christoffel word with `q ≤ 64` (54 066); 4 229 rotations at the 25 smallest walls. **58 505 tests, 0 counterexamples** |
 
 ## Evidence status
@@ -58,6 +60,18 @@ Logs land in `../logs/`. `falsify_gcd.py` is the slowest (a few minutes); the re
   the lemmas behind it; the shadow-height law; the depth law and the exact adjacent determinant;
   the bounded-type dichotomy; the exactness on region (20). The scripts **confirm** these.
 - **Numerical evidence only** (not proof): `falsify_gcd.py`'s sweep beyond the proved range;
-  the Hensel-complexity census; the lattice-combination ceiling of `lincomb.py`; the region
-  table's `λ, Λ` values, which are exact for the eventually periodic slopes listed but computed
-  from a late period of the limit cycle rather than symbolically.
+  the Hensel-complexity census — which *proves* only that the digit word is not Sturmian and
+  admits no bound `Cn` with `C < 186.2`, the coupon-collector comparison being heuristic since
+  overlapping windows are not independent trials; the lattice-combination ceiling of
+  `lincomb.py`, which is a bounded search and **not** an impossibility result (see its
+  regression fixture, which exhibits a crossing outside the box); and the region table's
+  `λ, Λ`, exact for the eventually periodic slopes listed but read off a late period of the
+  limit cycle rather than symbolically.
+
+> **A caution this suite earned the hard way.** A sign error in the printed adjacent-determinant
+> proposition survived 2.49 million exact checks, because `verify_ls.py` builds the shadow as
+> `Fraction(phi(W), 2**q - 3**p)` and `Fraction` normalises the sign **into the numerator**: the
+> script was computing the signed object while the manuscript described the unsigned one. When a
+> script and a statement are not demonstrably the same object, the checks prove nothing about the
+> statement. `verify_v3rev.py` now tests the signed and unsigned forms **separately**, so the
+> discrepancy would be caught.

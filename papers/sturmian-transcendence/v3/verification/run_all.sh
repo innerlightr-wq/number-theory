@@ -24,6 +24,9 @@ run depth_log32.py        # section 4: the depth law at log_3 2, exact
 run dichotomy.py          # sections 6-7: lambda, Lambda, Theta, region (20); corrected deviation
 run hensel.py             # section 9 issue 6: Hensel-digit complexity to n = 14
 run lincomb.py            # section 9 issue 5: truncation lattice combinations
+run verify_v3rev.py       # the revision: two-case carry identities, SIGNED determinant,
+                          #   non-noble gap, Lambda>=7 exactness
+run review_check.py       # the three reviewer counterexamples, reproduced independently
 run falsify_gcd.py        # section 5: falsification sweep (slowest; ~minutes)
 echo
 echo "All logs in $OUT"

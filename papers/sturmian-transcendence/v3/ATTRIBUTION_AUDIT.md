@@ -118,3 +118,35 @@ Every locator below was read in the primary source, not taken from a secondary c
   strengthens that.
 - **Monks–Yazinski**, Discrete Math. **275** (2004) 219–236: Thm 2.7(b) gives irrationality
   whenever the lower ones-density is `< β`; prior partial coverage, already cited in V2.
+
+---
+
+## Addendum (post-review, 2026-11-30)
+
+**9. The canonical coprimality was accessible from the 2009 identities, and the manuscript no
+longer implies otherwise.** The signed adjacent determinant
+
+    c_{W_{k+1}}Δ_k − c_{W_k}Δ_{k+1} = (−1)^k 2^{q_k+q_{k+1}−2},     Δ_k = 2^{q_k} − 3^{p_k},
+
+follows from **López–Stoll Lemma 19** together with the two-case affine identification, with no
+coprimality input; and `gcd(c_{W_k}, Δ_k) = 1` then follows because a common divisor divides a
+power of 2 and divides the odd number `Δ_k`. So the coprimality the exponent argument needs is a
+**direct consequence of the inherited determinant** (category **2**), not a new theorem.
+
+Theorem 7.6 remains category **5**, but for a precisely stated reason: it covers **every** cyclic
+rotation of **every** Christoffel word `X(q,p)`, for every coprime `0 < p < q`, whereas the
+determinant route reaches only the two rotations `M10` and `M01` that arise as convergent prefixes
+of a characteristic word — two of `q`. The revised manuscript uses the determinant route for the
+exponent results and records Theorem 7.6 for its own sake, with the generality stated.
+
+**10. The DOI of Bugeaud–Kekeç is 10.1017/S0004972718000515.** Verified against the publisher's
+record (Bull. Aust. Math. Soc. **98** (2018), no. 2, 203–211). The Hexagon `refs.bib` carried
+`10.1017/S0004972718000345`; corrected.
+
+**11. `μ₂(ξ) ≥ 2` is not Bugeaud–Kekeç Lemma 3.** That paper has no such lemma. The statement is
+proved in full in `DJexp` Proposition 7.1, by a 2-adic pigeonhole, and is now cited there.
+
+**12. Priority on irrationality versus transcendence, separated.** Of the four independent 2026
+irrationality routes, **Pham's (22 July)** is the earliest; **Allikvere's (25 July)** is the
+earliest on **transcendence**, and the first anywhere. The manuscript previously said
+"Allikvere's is the earliest" without that distinction, which conflicted with its own dates.

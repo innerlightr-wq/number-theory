@@ -6,3 +6,16 @@ best exponent over |u|,|v| <= 24 lattice combos: 1.684597  at (9, -10, 19, 17, 1
 
 Ridout threshold to cross: exponent > 2.
 Crossed: False
+
+=== REFUTATION of the unrestricted linear-combination claim ===
+  V_8 = (-13349, 6561),  V_9 = (-44143, 19683)
+  4404*V_8 + (-1455)*V_9 = (5439069, 255879) = 6561 * (829, 39)
+  r = 829/39,  H(r) = 829,  v2(Xi - r) = 26
+  exponent = 26/log2(829) = 2.68173159  > 2 : True
+  exact crossing: 2^26 = 67108864 > 829^2 = 687241 : True
+  -> the threshold IS crossed; the claim is withdrawn.
+
+=== and it is not an isolated accident: every close rational is representable ===
+  N = 8..19: the construction reproduces the target rational in 12/12 cases
+  -> unrestricted combinations of V_N, V_{N+1} represent every sufficiently
+     close odd-denominator rational, including the shadows that do cross.

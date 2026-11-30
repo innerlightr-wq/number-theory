@@ -42,6 +42,7 @@
 \newcommand{\vtwo}{v_2}
 \newcommand{\mut}{\mu_2}
 \newcommand{\Xqp}{X(q,p)}
+\newcommand{\wsh}{w^{\mathrm{sh}}}
 
 \begin{document}
 
@@ -73,8 +74,9 @@ level. Quantitatively $\om(\PH(c_\gamma))\ge\ice(c_\gamma)/\Av-1$, where $\ice$ 
 critical exponent of Berth\'e--Holton--Zamboni; their floor $\ice(c_\gamma)\ge1+\varphi$ then beats
 the Ridout threshold $\om\le1$ by a margin bounded away from zero. The result is not a corollary of
 the digit-based transcendence criteria: the $2$-adic Hensel digits of $\PH(c_{\log_3 2})$ are
-measured to have full complexity $2^n$ for every $n\le11$, against the parity word's
-$n+1$, and the shadow denominators
+measured to have full complexity $2^n$ for every $n\le11$ --- so the digit word is
+not Sturmian, and admits no linear complexity bound with a modest constant --- against the parity
+word's $n+1$, and the shadow denominators
 $2^{\ell}-3^{k}$ are not $S$-units for any fixed finite $S$. Version~3 adds the exponent side. Reading L\'opez--Stoll's $2$-adic determinant
 identity \cite[Lemma 19]{LS09} through the affine passage from the mechanical word $1c_\gamma$ to
 the characteristic word $c_\gamma$, we show that the corrected approximants
@@ -176,6 +178,16 @@ where $\varphi=(1+\sqrt5)/2$, and let $\ice$ denote the initial critical exponen
 Berth\'e--Holton--Zamboni \cite[\S2]{BHZ06} (Definition~\ref{def:ice}). Our normalisation of the
 $2$-adic Koksma exponent $\om$ is fixed in \S\ref{ss:norm}.
 
+One notational warning, used consistently from here on. For a \emph{single} approximant $R$ with
+$0<|\xi-R|_2$ we write
+\begin{equation}\label{eq:wsh}
+  \wsh(R):=\frac{\vtwo(\xi-R)}{\log_2 H(R)}-1
+\end{equation}
+for its individual approximation exponent. This is a property of one rational, whereas $\om$ and
+$\mut$ are defined by \emph{infinitely many} approximants; a large $\wsh$ at one level is not a
+lower bound for $\om$. Every numerical table below reports $\wsh$, and $\om$ or $\mut$ appear only
+where an infinite family or an upper-bound theorem justifies them.
+
 \begin{theorem}[Quantitative form]\label{thm:quant}
 For every irrational $\gamma\in(0,1)$,
 \[
@@ -224,8 +236,18 @@ Where the two coincide the exponent is exact (Corollary~\ref{cor:exact}); this i
 bounded-type $\gamma\le\beta$, where $\mut=1+\Lambda$, and four explicit slopes above $\beta$.
 \end{theorem}
 
+\begin{corollary}[Corollaries~\ref{cor:nonnoble} and \ref{cor:lambda7}]\label{cor:introextra}
+If the partial quotients of $\gamma$ are not eventually all $1$ then \eqref{eq:T} holds at every
+slope, so $\PH(c_\gamma)$ and its companions are transcendental and
+$\mut\ge(2+\sqrt2)/\log_2 3=2.1541289\ldots$; the only slopes outside the reach of the single-place
+argument are the countably many \emph{noble} ones with $\gamma\ge\gs$. And if $\gamma$ is of
+bounded type with $\Lambda\ge7$ then $\mut=\ice(c_\gamma)/\Av$ exactly.
+\end{corollary}
+
 \noindent
-Theorem~\ref{thm:coprimeintro} is Theorem 7.6 of \cite{DJexp}, reproved here in full;
+Theorem~\ref{thm:coprimeintro} is Theorem 7.6 of \cite{DJexp}, reproved here in full, although
+the coprimality the exponent argument needs follows from the inherited determinant alone
+(Proposition~\ref{prop:signdet});
 Theorem~\ref{thm:dichintro} is a new combination of it with Theorem~\ref{thm:quant}, the depth law,
 and the measure lemma of \cite[Lem.~2]{BP18}. Neither bears on arbitrary intercepts, on
 approximation by integers, or on $3x+1$ orbits; see \S\ref{ss:nonclaims} and \S\ref{ss:region}.
@@ -236,9 +258,9 @@ then $\PH(c_\gamma)$ has a finite irrationality measure
 (Theorem~\ref{thm:Bstar} for $\gamma\le\beta$, Theorem~\ref{thm:dichintro} at every slope). We
 write ``finite'' and not ``effective'': the proof of Lemma~\ref{lem:P} absorbs finitely many
 exceptions into $C$ without exhibiting a bound, and the choice of the index $N$ there depends on
-unquantified rates of convergence, so although every inequality in that proof is explicit and the
-constant is computable in principle for a given bounded-type slope, no constant is exhibited here.
-The exponent bounds themselves need no effectivity.
+unquantified rates of convergence. No constant is exhibited here, and boundedness of the partial
+quotients does not by itself supply the convergence information needed to choose that index. The
+exponent bounds themselves need no effectivity.
 
 Theorem~\ref{thm:main} and Corollary~\ref{cor:uncond} answer problem~(3) of \cite[\S12]{DJirr}
 --- ``is $\PH(1c_\beta)$, or $\PH(1c_\gamma)$ for a given irrational $\gamma$, transcendental
@@ -277,12 +299,10 @@ Example~\ref{ex:witness}, the complexity table of \S\ref{ss:notcor}, the table o
 \S\ref{ss:region}, and the quartic witness in the footnote of \S\ref{ss:norm}. No floating-point number decides any inequality anywhere in this paper.
 \textbf{T3}: interpretation, flagged as such in the text --- the reading of \eqref{eq:terms} as the
 reason the archimedean place is unavailable, the conservation-law reading in
-Remark~\ref{rem:sunit}, and the discussion in \S\ref{sec:scope}. Nothing in this paper is described
-as formally verified beyond what \S\ref{ss:priority} states: the Lean~4 development
-\cite{DJlean} covers Theorems~\ref{thm:quant}--\ref{thm:main} and
-Corollary~\ref{cor:uncond} with Ridout's theorem as its sole axiom, together with the arithmetic
-core of Theorem~\ref{thm:coprime}; \S\ref{sec:measure} and \S\ref{sec:exponent} are otherwise not
-formalised.
+Remark~\ref{rem:sunit}, and the discussion in \S\ref{sec:scope}. Formal verification is a fourth
+thing, and it is not a tier: what is machine-checked is listed, result by result, in
+\S\ref{ss:leancover}, and \textbf{no part of this paper is described as formally verified beyond
+that list}.
 
 \subsection{Why this is not a corollary of the digit-based criteria}\label{ss:notcor}
 There is a well-developed theory which concludes transcendence from low complexity of a \emph{digit
@@ -295,7 +315,7 @@ theorem would in addition supply the Mahler class. None applies, for two indepen
 
 \emph{First, the wrong coordinate.} The Sturmian structure of our object lives in the parity vector,
 not in the digits, and $\PH$ destroys it on the way to the digits. This is measurable. For
-$\gamma=\log_3 2$ we computed the first $3000$ Hensel digits of $\PH(c_\gamma)$ in exact arithmetic
+$\gamma=\log_3 2$ we computed the first $25\,779$ Hensel digits of $\PH(c_\gamma)$ in exact arithmetic
 from the parity-vector definition and counted distinct factors:
 
 \begin{center}
@@ -315,13 +335,18 @@ the parity word $c_{\log_3 2}$       & $7$ & $10$ & $12$ & $13$ & $14$ & $15$ \\
 Version~3 recomputes this census from $25\,779$ certified digits, obtained from the level
 $k=9$ approximant $S_9$ of \S\ref{sec:exponent}, whose agreement with $\PH(c_\beta)$ to
 valuation $q_9+q_{10}-2=25\,779$ is Proposition~\ref{prop:depth2}. The digits attain the
-\emph{maximum} $2^{n}$ at every length $n\le11$, while the parity word is Sturmian on the nose. From
-$n=12$ the census falls short, but only by a sampling margin: with $W=25\,779-n+1$ windows a
-sequence indistinguishable from random would leave about $2^{n}e^{-W/2^{n}}$ factors unseen, and the
-observed shortfalls $4$, $316$, $3325$ track the predicted $7.6$, $352.7$, $3399.7$. The data are
-therefore consistent with full complexity at every length, and the hypothesis of each criterion
-above fails as badly as it can. This is \textbf{T2}: measured, with the precision stated, and not
-proved. (It is also consistent with the closing conjecture of \cite{LS09}, that $\PH$ ``always maps
+\emph{maximum} $2^{n}$ at every length $n\le11$, while the parity word is Sturmian on the nose.
+What this proves, and all that it proves, is the following. The Hensel digit word of
+$\PH(c_\beta)$ is \textbf{not Sturmian} --- a Sturmian word has exactly $n+1$ factors of length
+$n$, and $2048\ne12$ --- and it admits no complexity bound $Cn$ with $C<2048/11=186.2\ldots$. So
+the hypotheses of the criteria above are not met at any length tested, by a wide margin. From
+$n=12$ the census falls short of $2^{n}$, and the shortfalls $4$, $316$, $3325$ sit close to the
+figures $2^{n}e^{-W/2^{n}}=7.6$, $352.7$, $3399.7$ that a sequence indistinguishable from random
+would give over $W=25\,779-n+1$ windows; that is consistent with full complexity, though
+overlapping windows are not independent trials and the comparison is heuristic. This is
+\textbf{T2}: measured, with the precision stated. It does \emph{not} prove full complexity at
+every length, nor non-automaticity, nor that an asymptotic linear bound with some larger constant
+is impossible, and none of those is claimed. (It is also consistent with the closing conjecture of \cite{LS09}, that $\PH$ ``always maps
 Sturmian words to infinite words of full complexity''.)
 
 \emph{Second, the denominators are not $S$-units.} Our approximants are the periodic shadows
@@ -329,7 +354,7 @@ $\PH(W^\infty)=c_W/(2^{\ell}-3^{k})$ of Proposition~\ref{prop:shadow}. No fixed 
 primes contains the prime divisors of $2^{\ell}-3^{k}$ for all $\ell,k$. This is a consequence of the
 finiteness theorem for $S$-unit equations: if $2,3\in S$ and $2^{\ell}-3^{k}$ were an $S$-unit $u$,
 then $2^{\ell}/u-3^{k}/u=1$ would be a two-term $S$-unit equation, which has only finitely many
-solutions \cite{Evertse84,vdPS91}; so only finitely many pairs $(\ell,k)$ can occur. Only the
+solutions \cite{Evertse84,EvertseGyory15}; so only finitely many pairs $(\ell,k)$ can occur. Only the
 finiteness is used, so the ineffectivity of that theorem costs nothing here. In the Adamczewski--Bugeaud
 construction the denominators are $b^{s}-b^{r}$, supported on the primes of $b$ together with
 $b^{s-r}-1$, and Ridout's $S$-unit refinement buys a full unit of exponent when the denominator is
@@ -338,6 +363,49 @@ not $\Av$, and why initial squares --- $\ice\ge2$, which holds for every Sturmia
 \cite[Theorem 1]{ADQZ2001} --- are \emph{not} enough at $\Av=1$: they give $\om\ge1$, the Ridout
 borderline, which proves nothing. The entire margin of the proof is the amount by which
 Berth\'e--Holton--Zamboni's floor $1+\varphi=2.6180\ldots$ exceeds $2$.
+
+\subsection{What the Lean development does and does not cover}\label{ss:leancover}
+The formalisation \cite{DJlean} has exactly one axiom, Theorem R, and no \texttt{sorry} outside an
+explicitly labelled stub file. Its coverage is uneven, and the table below is the authoritative
+statement of it; it is taken from the development's own statement inventory, not inferred from the
+axiom list.
+
+\begin{center}
+\begin{tabular}{@{}p{0.40\textwidth}p{0.52\textwidth}@{}}
+\toprule
+result & in Lean? \\
+\midrule
+Proposition~\ref{prop:iso} (isometry)                      & proved \\
+Proposition~\ref{prop:shadow} (periodic shadows)           & proved \\
+Proposition~\ref{prop:bhz32} (conjugate of a standard word) & not needed by the Lean route \\
+Proposition~\ref{prop:height} (height of a shadow)         & proved, with no axiom \\
+Definition~\ref{def:ice} ($\ice$)                          & formalised \\
+Proposition~\ref{prop:icefla} (the $\ice$ formula)         & \textbf{not} formalised, and not used \\
+Proposition~\ref{prop:icefloor} ($\ice\ge1+\varphi$)       & inequality proved; equality case not \\
+Proposition~\ref{prop:irr} (irrationality)                 & not used at all \\
+Theorem R (Ridout, single prime)                           & \textbf{axiom} \\
+Theorem~\ref{thm:quant} (quantitative $\om$ bound)         & \textbf{not} formalised \\
+Theorem~\ref{thm:main} (transcendence under \eqref{eq:T})  & conclusion proved at $\gamma<\gs$,
+   shifts included; \eqref{eq:T} is not a stated Lean hypothesis \\
+Corollary~\ref{cor:uncond} (unconditional range)           & \textbf{proved in full}, shifts included \\
+Theorem~\ref{thm:liouville} (Liouville alternative)        & \textbf{not} formalised \\
+Theorem~\ref{thm:Bstar} (bounded-type measure)             & \textbf{not} formalised \\
+Theorem~\ref{thm:coprime} (Christoffel coprimality)        & arithmetic core proved; Lemmas
+   \ref{lem:swap} and \ref{lem:comm} are hypotheses \\
+\S\ref{sec:parity}, \S\ref{sec:truncations}, \S\ref{sec:exponent}, \S\ref{sec:scope}
+                                                           & \textbf{not} formalised \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+So the headline Corollary~\ref{cor:uncond} is formalised in full, while the quantitative
+Theorem~\ref{thm:quant}, the Liouville alternative, the bounded-type measure and the whole of
+\S\ref{sec:exponent} are not. For Theorem~\ref{thm:coprime} the module added for Version~3 proves
+the concatenation identity \eqref{eq:concat} on the development's own carry function, the rotation
+identity \eqref{eq:rot21}, the two facts that the wall is a unit at $2$ and at $3$, and the
+separation step; the Christoffel combinatorics of Lemmas~\ref{lem:swap} and \ref{lem:comm} enters
+as an explicit hypothesis, exactly as it does for the $\ice$ formula elsewhere in the development.
 
 \subsection{The bridge}\label{ss:bridge}
 The contribution of this paper, and of \cite{DJirr} before it, is best described as a bridge rather
@@ -627,7 +695,8 @@ $\om(\xi)$ be the supremum of the real $w$ for which
 holds for infinitely many $r\in\Q$. This is Koksma's $w_1$ in the $p$-adic normalisation of
 \cite[Ch.~9]{Bugeaud04}: for $P(X)=\mathrm{den}\cdot X-\mathrm{num}$ one has
 $|P(\xi)|_2=|\mathrm{den}|_2\,|\xi-r|_2$, which equals $|\xi-r|_2$ when the denominator is odd. A
-pigeonhole over odd denominators $q\le H$ shows $\om(\xi)\ge1$ for every $\xi\in\Zt$, so
+pigeonhole over odd denominators $q\le H$ shows $\om(\xi)\ge1$ for every \emph{irrational}
+$\xi\in\Zt$, so
 $\om=1$ is the generic value and the transcendence threshold is $\om>1$, not $\om>0$. The threshold
 is the following, which we quote in its \emph{single-prime} form.\footnote{Do not quote the
 \emph{several-primes} form of Ridout's theorem that circulates in some secondary sources, namely:
@@ -666,9 +735,12 @@ has $\om=0$. Indeed let $\xi=a/b$ in lowest terms with $b$ odd and let $r=p/q\ne
 $q$ odd; then $\xi-r=(aq-bp)/(bq)$ with $bq$ odd, so
 $|\xi-r|_2=|aq-bp|_2\ge1/|aq-bp|\ge1/\bigl((|a|+b)H(r)\bigr)$, and
 $|\xi-r|_2\le H(r)^{-(1+w)}$ forces $H(r)^{w}\le|a|+b$: for each $w>0$ only finitely many $r$
-qualify. The value $\infty$ belongs instead to the \emph{polynomial} (Mahler) formulation, where one
-may take the infinitely many distinct $P_n(X)=n(bX-a)$, all with $P_n(\xi)=0$ and $H(P_n)\to\infty$.
-We use \eqref{eq:omdef} throughout.
+qualify. So under \eqref{eq:omdef} the generic value $1$ is attained only by irrational targets,
+and the rational ones sit \emph{below} the threshold rather than above it. (The value $\infty$ is
+sometimes quoted for rational targets; that requires a convention admitting the exact approximant,
+or polynomials vanishing at $\xi$. The Mahler exponent of \cite[\S2]{BK18} carries the restriction
+$0<|P(\xi)|_p$ and so does not give $\infty$ either. We use \eqref{eq:omdef} throughout, and no
+statement below depends on any other convention.)
 
 A consequence worth recording: the approximant family of \S\ref{sec:main} therefore excludes
 rationality by itself. Applying the same inequality to the $R_j$ of Step~4, with
@@ -770,8 +842,10 @@ with odd denominators, satisfying $|\PH(c_\gamma)-R_j|_2\le H(R_j)^{-(1+w_j)}$ a
 Choosing $\varepsilon>0$ with $1+w_j>2+\varepsilon$ for large $j$, Theorem R applies and
 $\PH(c_\gamma)$ is \emph{not} an algebraic irrational.
 
-It remains to exclude rationality, which Theorem R cannot do: a rational $r$ has $\om(r)=\infty$.
-By Proposition~\ref{prop:irr}, $\PH(c_\gamma)\notin\Q$ --- either directly, $c_\gamma$ being a
+Rationality is already excluded, by the computation in \S\ref{ss:norm}: applied to the
+$R_j$ above, with $|\PH(c_\gamma)-R_j|_2\le H(R_j)^{-(1+w_j)}$ and $w_j>1$, it would force
+$H(R_j)^{w_j}\le|a|+b$ were $\PH(c_\gamma)=a/b$ rational, contradicting $H(R_j)\to\infty$.
+Independently, by Proposition~\ref{prop:irr}, $\PH(c_\gamma)\notin\Q$ --- either directly, $c_\gamma$ being a
 mechanical word of slope $\gamma$ and intercept $\{\gamma\}$, or from $\PH(1c_\gamma)\notin\Q$
 through Step~6: if $\PH(c_\gamma)$ were rational then so would be
 $\PH(1c_\gamma)=(2\PH(c_\gamma)-1)/3$. There is no circularity, Step~6 transferring rationality by
@@ -812,14 +886,24 @@ the assertion. \qed
 \subsection{The margin is a fixed \texorpdfstring{$\delta$}{delta}}
 \begin{lemma}\label{lem:margin}
 Assume \eqref{eq:T} and set $\kappa:=\ice(c_\gamma)-2\Av>0$. In Case F the value
-$e:=2\Av+\kappa/2$ is admissible in Step~1, and then $w_j\to1+\delta$ with
+$e:=2\Av+\kappa/2$ is admissible in Step~1. Define the \emph{certified} exponent
+\begin{equation}\label{eq:wtilde}
+  1+\widetilde w_j:=\frac{e\,\ell_j}{\Av\,\ell_j+\log_2(3\ell_j)+\log_2 3},
+\end{equation}
+whose denominator is the upper bound \eqref{eq:hbound} on $\log_2H(R_j)$, so that
+$|\PH(c_\gamma)-R_j|_2\le H(R_j)^{-(1+\widetilde w_j)}$ and $w_j\ge\widetilde w_j$. Then
 \[
-  \delta=\frac{\kappa}{2\Av}>0,
+  \widetilde w_j\longrightarrow 1+\delta,\qquad \delta=\frac{\kappa}{2\Av}>0,
 \]
-independent of $j$, of $\ell_j$ and of $H(R_j)$. Moreover the loss in \eqref{eq:wj} is
-$O(\log\ell_j/\ell_j)=O(\log\log H_j/\log H_j)\to0$, so there is an explicit
-$L_0=L_0(\kappa,\gamma)$ with $w_j\ge1+\delta/2>1$ whenever $\ell_j\ge L_0$. In Case L,
+with $\delta$ independent of $j$, of $\ell_j$ and of $H(R_j)$, and the loss in \eqref{eq:wtilde}
+relative to $e/\Av$ is $O(\log\ell_j/\ell_j)=O(\log\log H_j/\log H_j)\to0$; so there is an explicit
+$L_0=L_0(\kappa,\gamma)$ with $\widetilde w_j\ge1+\delta/2>1$ whenever $\ell_j\ge L_0$. In Case L,
 $\kappa=\infty$ and every finite $\delta$ is achieved.
+
+Only the certified lower exponent $\widetilde w_j$ is used. The actual $w_j$ is not claimed to
+converge: that would need a matching \emph{lower} bound on $\log_2H(R_j)$, which
+\eqref{eq:hbound} does not provide and which is available only for the convergent family of
+\S\ref{sec:exponent} (Corollary~\ref{cor:height}).
 \end{lemma}
 
 \begin{proof}
@@ -903,7 +987,9 @@ certified lower bounds for $\om$ along the levels decrease, $1.1429$, $1.1067$, 
 $1$. On the \emph{same} slope the full limit superior over all $k$ is infinite (ratios
 $1.50$, $4.67$, $1.21$, $8.82$, $1.11$, $16.90$, $1.06$, $32.94$, $1.03$), so
 $\ice(c_\gamma)=\infty$; this is Case~L of Step~1, and the $c_\gamma$ route gives a measured
-$\om\ge16.886$ at the levels computed.
+$\wsh=16.886$ at the best of the levels computed. (By \eqref{eq:wsh} that is a single-level figure,
+not a lower bound for $\om$; the conclusion $\om=\infty$ here comes from
+Theorem~\ref{thm:liouville}, not from the table.)
 \end{example}
 
 So Theorem~\ref{thm:main} is formulated for $c_\gamma$ of necessity, and Step~6 is what carries the
@@ -945,16 +1031,38 @@ Write $D_N=3^{N}2^{S_N}$. Then $|D_N|_2|D_N|_3|D_N|_\infty=2^{-S_N}\cdot3^{-N}\c
 exactly: $D_N$ is an $S$-unit for $S=\{2,3,\infty\}$, so its $2$-adic depth is paid, to the last
 bit, by its archimedean size. Consequently
 $\vtwo(D_N)/\log_2|D_N|=S_N/(N\log_2 3+S_N)\to\frac12$, the exponent a Minkowski-generic lattice
-vector already achieves. The reading we draw from this --- that no linear combination of two
-consecutive truncations crosses the threshold, the obstruction being a conservation law rather than
-a loose estimate --- is \textbf{T3}: it is an interpretation of the product formula, not a theorem,
-and no derivation of it is offered here. What is measured is the following (\textbf{T2}). Over all
-lattice vectors $(p,q)=u(P_N,Q_N)+v(P_{N+1},Q_{N+1})$ with $|u|,|v|\le24$, $8\le N\le44$, odd
-denominator, and within certified $2$-adic precision, the largest exponent
-$\vtwo(q\,\Xi-p)/\log_2 H(p/q)$ attained is $1.684597$, against $0.950642$ for a single truncation
-and a threshold of $2$. So combinations do substantially \emph{improve} the exponent --- the
-stronger claim that they cannot improve it would be false --- while in the tested range they do not
-cross.
+vector already achieves. That is the whole of what the product formula gives, and it concerns the
+truncations \emph{individually}.
+
+Versions 1--2 drew a further conclusion --- that no linear combination of two consecutive
+truncations can cross the threshold, the obstruction being a conservation law rather than a loose
+estimate. \textbf{That conclusion is false, and it is withdrawn.} The reason is structural. From
+$C_{N+1}=3C_N+2^{S_N}$ the two vectors satisfy $V_{N+1}=3V_N+(-2^{S_N},0)$, where
+$V_N:=(P_N,Q_N)$. Hence for \emph{any} rational $r=p/q$ with odd $q$ and
+$\vtwo(\Xi-r)\ge S_N$, the integer
+\[
+  v=-\frac{3^{N}p+qC_N}{2^{S_N}}
+\]
+is well defined, and with $u=q-3v$ one has $uV_N+vV_{N+1}=(3^{N}p,\,3^{N}q)$, which reduces to
+$r$ itself. Unrestricted integer combinations of two consecutive truncations therefore represent
+every sufficiently close odd-denominator rational --- including the periodic shadows of
+\S\ref{sec:main}, which do cross the threshold. An explicit crossing, found at $N=8$: with
+$V_8=(-13349,6561)$ and $V_9=(-44143,19683)$,
+\[
+  4404\,V_8-1455\,V_9=(5439069,\,255879)=6561\cdot(829,\,39),
+\]
+and for $r=829/39$ one has $\vtwo(\Xi-r)=26$ and $H(r)=829$, so
+$\wsh(r)=26/\log_2 829-1=1.6817\ldots$ and the approximation exponent is
+$26/\log_2 829=2.68173\ldots>2$; the crossing is exact, since $2^{26}=67108864>829^{2}=687241$.
+
+What survives is the determinant identity (Proposition~\ref{prop:det}), the subcriticality of the
+truncations themselves (Proposition~\ref{prop:trunc}), and the following finite measurement
+(\textbf{T2}): over all lattice vectors $uV_N+vV_{N+1}$ with $|u|,|v|\le24$, $8\le N\le44$, odd
+denominator, and within certified $2$-adic precision, the largest approximation exponent attained
+is $1.684597$, against $0.950642$ for a single truncation. The counterexample above has
+$(u,v)=(4404,-1455)$ and so lies far outside that box, which is why the search did not see it.
+The honest conclusion is the one Proposition~\ref{prop:trunc} already gives: a truncation
+\emph{by itself} is subcritical, and that is why the shadows and not the truncations are used.
 \end{remark}
 
 \begin{proposition}[Truncations are subcritical against the Weil height]\label{prop:trunc}
@@ -1004,8 +1112,9 @@ the limit superior was taken over odd $n$ only; passing from $1c_\gamma$ to $c_\
 parity restriction, so unbounded partial quotients at \emph{either} parity now suffice.
 
 For $\gamma=\beta=\log_3 2$ it is unknown whether the partial quotients of $\log_2 3$ are bounded.
-We computed $1456$ certified partial quotients, with maximum $3308$; the largest certified lower
-bound on $\om(\PH(c_\beta))$ obtainable from a single level in our range is $23.274$. Whether
+We computed $1456$ certified partial quotients, with maximum $3308$; the largest single-level
+shadow exponent $\wsh$ in our range is $23.274$, which by \eqref{eq:wsh} is not a lower bound for
+$\om$. Whether
 $\om(\PH(c_\beta))$ is finite is therefore open, and equivalent to the boundedness of the partial
 quotients of $\log_2 3$. \emph{Transcendence does not depend on it}: that is the content of
 Corollary~\ref{cor:uncond}.
@@ -1185,7 +1294,7 @@ and 25 fail in $\R$. Nothing below uses any real-to-$2$-adic transfer, and in pa
 uses \cite[Theorem 1]{LS21}. Second, \cite{LS09} contains no indexing error: the $j=0$ convention
 belongs to $0c_\alpha$ and $1c_\alpha$, which is exactly what their notation says.
 
-\begin{proposition}[L\'opez--Stoll, \cite[Lemma 19]{LS09}; coprimality new]\label{prop:LSdet}
+\begin{proposition}[L\'opez--Stoll's determinant; the coprimality is a corollary]\label{prop:LSdet}
 For every $k\ge0$,
 \[
   P_{k+1}Q_k-P_kQ_{k+1}=(-1)^{k+1}\,2^{\,q_{k+1}+q_k-1},
@@ -1216,33 +1325,171 @@ and set
 \begin{proposition}\label{prop:Sk}
 For every irrational $\gamma\in(0,1)$ and every sufficiently large $k$:
 \begin{enumerate}
-\item $S_k=\dfrac{3R_k+1}{2}$;
-\item $k(W_k)=p_k$ and $W_k$ is a cyclic rotation of the Christoffel word $\Xqp$ with
-      $(q,p)=(q_k,p_k)$; indeed $W_k=M10$ at a lower convergent and $W_k=M01$ at an upper one,
-      $M$ being the central word.
+\item $k(W_k)=p_k$, and writing $M$ for the central word of $\Xqp$ at $(q,p)=(q_k,p_k)$,
+\[
+  W_k=\begin{cases}
+    M10, & p_k/q_k<\gamma\ \ \text{(a lower convergent; $k$ even)},\\[2pt]
+    M01, & p_k/q_k>\gamma\ \ \text{(an upper convergent; $k$ odd)};
+  \end{cases}
+\]
+in either case $W_k$ is a cyclic rotation of $\Xqp$.
+\item $S_k=\dfrac{3R_k+1}{2}$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) is \eqref{eq:affine} read at level $k$: $W_k$ and $v_k$ are the length-$q_k$ prefixes of
-$c_\gamma$ and $1c_\gamma$ respectively, and $\PH(c_\gamma)=(3\PH(1c_\gamma)+1)/2$ is
-\cite[p.~144]{LS09}. For (2), $|\gamma-p_k/q_k|<1/(q_kq_{k+1})$ gives
-$|j\gamma-jp_k/q_k|<1/q_k$ for $1\le j<q_k$, while $jp_k/q_k$ is at distance at least $1/q_k$ from
-every integer for those $j$ since $q_k\nmid jp_k$; hence $\lfloor j\gamma\rfloor=\lfloor
-jp_k/q_k\rfloor$ for $1\le j\le q_k-1$, which identifies the letters of $c_\gamma$ with those of
-$\Xqp$ for $1\le j\le q_k-2$, i.e.\ identifies the central word $M$. The last two letters are
-settled by $|q_k\gamma-p_k|<\min(\gamma,1-\gamma)$ for large $k$, giving $M10$ below and $M01$
-above. Both are rotations of $\Xqp=0M1$: the first is its one-place rotation, and the second is the
-one-place rotation of the upper Christoffel word $1M0$, which shares the central word $M$.
+(1) From $|\gamma-p_k/q_k|<1/(q_kq_{k+1})$ we get $|j\gamma-jp_k/q_k|<1/q_k$ for $1\le j<q_k$,
+while $jp_k/q_k$ is at distance at least $1/q_k$ from every integer for those $j$ since
+$q_k\nmid jp_k$; hence $\lfloor j\gamma\rfloor=\lfloor jp_k/q_k\rfloor$ for $1\le j\le q_k-1$,
+which identifies the letters of $c_\gamma$ with those of $\Xqp$ for $1\le j\le q_k-2$, i.e.\
+identifies $M$. The last two letters are settled by $|q_k\gamma-p_k|<\min(\gamma,1-\gamma)$, which
+holds for all large $k$, and give $M10$ below and $M01$ above. Both are rotations of $\Xqp=0M1$:
+the first is its one-place rotation, the second is the one-place rotation of the upper Christoffel
+word $v_k=1M0$, which shares the central word $M$. Finally $p_k/q_k<\gamma$ exactly for even $k$.
+
+(2) This must be proved case by case. It is \emph{not} enough to say that $W_k$ and $v_k$ are the
+length-$q_k$ prefixes of $c_\gamma$ and $1c_\gamma$: by (1), the length-$q_k$ prefix of
+$1c_\gamma$ is $1M0=v_k$ at an upper convergent but $1M1\ne v_k$ at a lower one. Write
+$\Delta=2^{q_k}-3^{p_k}$ and $C=c_M$. Reading
+$c_w=\sum_{i:w_i=1}2^{i}3^{\#\{i'>i\,:\,w_{i'}=1\}}$ off directly, and using $k(M)=p_k-1$,
+\[
+  c_{v_k}=c_{1M0}=3^{\,p_k-1}+2C,\qquad
+  c_{M01}=3C+2^{\,q_k-1},\qquad
+  c_{M10}=3C+2^{\,q_k-2}.
+\]
+(In $1M0$ the leading $1$ has $p_k-1$ ones after it and every one of $M$ is shifted one place up.
+In $M01$ every one of $M$ gains the final $1$ to its suffix count, and that $1$ contributes
+$2^{q_k-1}$. In $M10$ every one of $M$ gains the $1$ at position $q_k-2$, which itself contributes
+$2^{q_k-2}$.) At an \emph{upper} convergent $k$ is odd and the odd branch of (10) recalled in
+\S\ref{ss:LSdet} gives $R_k=c_{v_k}/\Delta$, so
+\[
+  \frac{3R_k+1}{2}=\frac{3c_{v_k}+\Delta}{2\Delta}
+   =\frac{3^{p_k}+6C+2^{q_k}-3^{p_k}}{2\Delta}
+   =\frac{3C+2^{\,q_k-1}}{\Delta}=\frac{c_{M01}}{\Delta}=\frac{c_{W_k}}{\Delta}=S_k .
+\]
+At a \emph{lower} convergent $k$ is even and the even branch gives
+$R_k=\bigl(3c_{v_k}-2^{\,q_k-1}\bigr)/(3\Delta)$, so
+\[
+  \frac{3R_k+1}{2}=\frac{3c_{v_k}-2^{\,q_k-1}+\Delta}{2\Delta}
+   =\frac{3^{p_k}+6C-2^{\,q_k-1}+2^{q_k}-3^{p_k}}{2\Delta}
+   =\frac{3C+2^{\,q_k-2}}{\Delta}=\frac{c_{M10}}{\Delta}=S_k .\qedhere
+\]
 \end{proof}
 
+The coprimality that the exponent argument needs now follows from
+Proposition~\ref{prop:LSdet} alone, with no word-theoretic input at all.
+
+\begin{proposition}[The signed adjacent determinant, and coprimality]\label{prop:signdet}
+Put $\Delta_k:=2^{q_k}-3^{p_k}$, so that $S_k=c_{W_k}/\Delta_k$ by Proposition~\ref{prop:Sk}.
+Then for all large $k$
+\begin{equation}\label{eq:signdet}
+  c_{W_{k+1}}\Delta_k-c_{W_k}\Delta_{k+1}=(-1)^{k}\,2^{\,q_k+q_{k+1}-2},
+\end{equation}
+and consequently $\gcd\bigl(c_{W_k},\Delta_k\bigr)=1$: the fraction $c_{W_k}/\Delta_k$ is already
+in lowest terms, with reduced denominator $|\Delta_k|$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:Sk}(2), $S_{k+1}-S_k=\tfrac32(R_{k+1}-R_k)$, and by
+Proposition~\ref{prop:LSdet}, $R_{k+1}-R_k=-(-1)^{k+1}2^{\,q_k+q_{k+1}-1}/(Q_kQ_{k+1})$. Exactly
+one of $k,k+1$ is even, so
+$Q_kQ_{k+1}=3(3^{p_k}-2^{q_k})(3^{p_{k+1}}-2^{q_{k+1}})=3\Delta_k\Delta_{k+1}$, and the factor $3$
+cancels against the $\tfrac32$:
+\[
+  S_{k+1}-S_k=\frac{(-1)^{k}\,2^{\,q_k+q_{k+1}-2}}{\Delta_k\Delta_{k+1}} .
+\]
+On the other hand $S_{k+1}-S_k=(c_{W_{k+1}}\Delta_k-c_{W_k}\Delta_{k+1})/(\Delta_k\Delta_{k+1})$,
+which is \eqref{eq:signdet}. No coprimality was used in deriving it. Now let $d$ be a common
+divisor of $c_{W_k}$ and $\Delta_k$. By \eqref{eq:signdet}, $d$ divides
+$2^{\,q_k+q_{k+1}-2}$; but $d$ also divides the odd number $\Delta_k$, so $d=1$.
+\end{proof}
+
+\begin{corollary}[The shadow-height law]\label{cor:height}
+For every irrational $\gamma\in(0,1)$ and all large $k$, the reduced denominator of $S_k$ is
+exactly $|\Delta_k|=|2^{q_k}-3^{p_k}|$, and
+\begin{equation}\label{eq:heightlaw}
+  h_k:=\log_2 H(S_k)=\Av\,q_k+O(\log q_k).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The reduced denominator is Proposition~\ref{prop:signdet}, so
+$H(S_k)=\max\bigl(c_{W_k},|\Delta_k|\bigr)$. The upper bound in \eqref{eq:heightlaw} is
+\eqref{eq:hbound}. For the lower bound, $|p_k-\gamma q_k|<1/q_{k+1}$ gives
+$p_k\log_2 3=\Av q_k+o(1)$ when $\Av>1$, so
+$|\Delta_k|=3^{p_k}\bigl|1-2^{\,q_k-p_k\log_2 3}\bigr|$ with exponent
+$-(\Av-1)q_k+o(1)\to-\infty$, whence $\log_2|\Delta_k|=\Av q_k+o(1)$; for $\gamma<\beta$ the same
+computation with the roles exchanged gives $q_k+o(1)=\Av q_k+o(1)$. At $\gamma=\beta$ exactly the
+two terms are comparable and a wall-based argument would need a lower bound on the linear form
+$q_k-p_k\log_2 3$, i.e.\ a quantitative result on linear forms in logarithms. That is avoided by
+bounding the \emph{numerator} instead: $\beta>\tfrac12$, so consecutive ones of $c_\beta$ sit at
+distance $1$ or $2$ and $c_\beta$ has no factor $00$; by Proposition~\ref{prop:Sk}(1) exactly one
+of the last two letters of $W_k$ is a $1$, and $c_{W_k}$ being a sum of positive terms one of which
+is that letter's, $c_{W_k}\ge2^{\,q_k-2}$. With the gcd equal to $1$ this gives
+$h_k\ge q_k-2=\Av q_k-2$, since $\Av=1$ at the critical slope. So \eqref{eq:heightlaw} holds at
+every slope, with no hypothesis on the partial quotients.
+\end{proof}
+
+\begin{proposition}[The depth law]\label{prop:depth2}
+For every irrational $\gamma\in(0,1)$ and all large $k$,
+\[
+  \vtwo\bigl(S_{k+1}-S_k\bigr)=\vtwo\bigl(\PH(c_\gamma)-S_k\bigr)=q_k+q_{k+1}-2 .
+\]
+Writing $S_k=N_k/D_k$ in lowest terms, one has
+\[
+  D_k=|\Delta_k|,\qquad N_k=\operatorname{sgn}(\Delta_k)\,c_{W_k},\qquad
+  N_{k+1}D_k-N_kD_{k+1}=\pm\,2^{\,q_k+q_{k+1}-2},
+\]
+an equality and not merely a divisibility.
+\end{proposition}
+
+\begin{proof}
+The displayed formula for $S_{k+1}-S_k$ in the proof of Proposition~\ref{prop:signdet} has odd
+denominator, so $\vtwo(S_{k+1}-S_k)=q_k+q_{k+1}-2$; and since $q_k+q_{k+1}$ is strictly
+increasing, the later differences have strictly larger valuation, so
+$\vtwo(\PH(c_\gamma)-S_k)$ equals the same value. The reduced form is
+Proposition~\ref{prop:signdet}, and the determinant is \eqref{eq:signdet} after transporting the
+sign of $\Delta_k$ into the numerator.
+\end{proof}
+
+\begin{remark}[The sign is not a formality]\label{rem:sign}
+Since $c_{W_k}>0$ always, while $\Delta_k=2^{q_k}-3^{p_k}$ is positive at lower convergents and
+negative at upper ones, the numerator $N_k$ of the reduced fraction is $-c_{W_k}$ infinitely often
+--- at $\gamma=\beta$ the sign alternates at every level. Dropping it does not merely misplace a
+sign: it changes the rational number and destroys the determinant. At $\gamma=\beta$,
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+$k$ & $W_k$ & $c_{W_k}$ & $\Delta_k$ & $S_k$\\
+\midrule
+$2$ & $10$       & $1$   & $1$  & $1$\\
+$3$ & $101$      & $7$   & $-1$ & $-7$\\
+$4$ & $10110110$ & $421$ & $13$ & $421/13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the signed numerators, $N_3D_2-N_2D_3=-7-1=-8=\pm2^{2+3-2}$ and
+$N_4D_3-N_3D_4=421+91=512=2^{3+8-2}$, as Proposition~\ref{prop:depth2} requires. Taking the
+numerators unsigned would give $7-1=6$ and $421-91=330$, neither a power of $2$.
+\end{remark}
+
 \subsection{Christoffel periods have coprime shadows}\label{ss:coprime}
-The next theorem is the arithmetic input. It is Theorem 7.6 of \cite{DJexp}; the proof is given in
-full so that this paper is self-contained. The ingredients split sharply. The concatenation
-identity \eqref{eq:concat} is \cite{HH97}, via \cite[(8)]{LS09}. The adjacent-swap combinatorics is
-classical floor calculus on Christoffel words and their Farey parents \cite{Reutenauer19}. What is
-new is the pairing of the two: the \emph{commutator} of the two orderings of the Farey
-factorisation is $\{2,3\}$-smooth, while the wall is a unit at $2$ and at $3$.
+Proposition~\ref{prop:signdet} already supplies all the coprimality the exponent argument needs,
+and it does so from the inherited determinant alone. The theorem of this subsection is a strictly
+more general statement, proved by a different and purely word-theoretic route: it covers
+\emph{every} cyclic rotation of \emph{every} Christoffel word, for every coprime pair $0<p<q$,
+whereas Proposition~\ref{prop:signdet} reaches only the two rotations $M10$ and $M01$ that arise as
+convergent prefixes of a characteristic word. We state it because that generality is what makes it
+a statement about Christoffel words rather than about one slope, and we prove it in full so that
+this paper is self-contained.
+
+We make no claim that the canonical coprimality was inaccessible from the 2009 identities ---
+Proposition~\ref{prop:signdet} shows that it was not. It is Theorem 7.6 of \cite{DJexp}. The
+ingredients split sharply. The concatenation identity \eqref{eq:concat} is \cite{HH97}, via
+\cite[(8)]{LS09}. The adjacent-swap combinatorics is classical floor calculus on Christoffel words
+and their Farey parents \cite{Reutenauer19}. What is new is the pairing of the two: the
+\emph{commutator} of the two orderings of the Farey factorisation is $\{2,3\}$-smooth, while the
+wall is a unit at $2$ and at $3$.
 
 For coprime $0<p<q$ let $\Xqp$ be the lower Christoffel word $w_i=\lfloor(i+1)p/q\rfloor-\lfloor
 ip/q\rfloor$ ($0\le i<q$), and let $(q_-,p_-)$, $(q_+,p_+)$ be its Farey parents:
@@ -1328,61 +1575,12 @@ The hypothesis cannot be dropped: the theorem is about a \emph{single} Christoff
 rotations. For \emph{products} of Christoffel blocks the gcd can grow exponentially
 (\cite[Prop.~6.1]{DJexp}), and Theorem~\ref{thm:coprime} says nothing about them.
 
-\begin{corollary}[The shadow-height law]\label{cor:height}
-For every irrational $\gamma\in(0,1)$ and all large $k$, the reduced denominator of $S_k$ is
-exactly $|2^{q_k}-3^{p_k}|$, and
-\begin{equation}\label{eq:heightlaw}
-  h_k:=\log_2 H(S_k)=\Av\,q_k+O(\log q_k).
-\end{equation}
-\end{corollary}
+Nothing downstream depends on which of the two routes is taken. For the exponent results we use
+Proposition~\ref{prop:signdet}; Theorem~\ref{thm:coprime} is recorded for its own sake.
 
-\begin{proof}
-By Proposition~\ref{prop:Sk}(2), $W_k$ is a rotation of $X(q_k,p_k)$ with $p_k\ge1$ ones, so
-Theorem~\ref{thm:coprime} gives the gcd and hence
-$H(S_k)=\max\bigl(c_{W_k},|2^{q_k}-3^{p_k}|\bigr)$. The upper bound in \eqref{eq:heightlaw} is
-\eqref{eq:hbound}. For the lower bound, $|p_k-\gamma q_k|<1/q_{k+1}$ gives
-$p_k\log_2 3=\Av q_k+o(1)$ when $\Av>1$, so
-$|2^{q_k}-3^{p_k}|=3^{p_k}\bigl|1-2^{q_k-p_k\log_2 3}\bigr|$ with exponent
-$-(\Av-1)q_k+o(1)\to-\infty$, whence $\log_2|2^{q_k}-3^{p_k}|=\Av q_k+o(1)$; for $\gamma<\beta$ the
-same computation with the roles exchanged gives $q_k+o(1)=\Av q_k+o(1)$. At $\gamma=\beta$ exactly
-the two terms are comparable and a wall-based argument would need a lower bound on the linear form
-$q_k-p_k\log_2 3$, i.e.\ a quantitative result on linear forms in logarithms. That is avoided by
-bounding the \emph{numerator} instead: $\beta>\tfrac12$, so consecutive ones of $c_\beta$ sit at
-distance $1$ or $2$ and $c_\beta$ has no factor $00$; by Proposition~\ref{prop:Sk}(2) exactly one of
-the last two letters of $W_k$ is a $1$, and $c_{W_k}$ being a sum of positive terms one of which is
-that letter's, $c_{W_k}\ge2^{q_k-2}$. With the gcd equal to $1$ this gives $h_k\ge q_k-2=\Av q_k-2$,
-since $\Av=1$ at the critical slope. So \eqref{eq:heightlaw} holds at every slope, with no
-hypothesis on the partial quotients.
-\end{proof}
 
-\begin{proposition}[The depth law, and the corrected determinant]\label{prop:depth2}
-For every irrational $\gamma\in(0,1)$ and all large $k$,
-\[
-  \vtwo\bigl(S_{k+1}-S_k\bigr)=\vtwo\bigl(\PH(c_\gamma)-S_k\bigr)=q_k+q_{k+1}-2 ,
-\]
-and, writing $S_k=N_k/D_k$ in lowest terms so that $N_k=c_{W_k}$ and
-$D_k=|2^{q_k}-3^{p_k}|$ by Corollary~\ref{cor:height},
-\[
-  N_{k+1}D_k-N_kD_{k+1}=\pm\,2^{\,q_k+q_{k+1}-2}
-\]
---- an equality, not merely a divisibility.
-\end{proposition}
 
-\begin{proof}
-By Proposition~\ref{prop:Sk}(1), $S_{k+1}-S_k=\tfrac32(R_{k+1}-R_k)$, and by
-Proposition~\ref{prop:LSdet},
-$R_{k+1}-R_k=-(-1)^{k+1}2^{q_k+q_{k+1}-1}/(Q_kQ_{k+1})$. Exactly one of $k,k+1$ is even, so
-$Q_kQ_{k+1}=3(3^{p_k}-2^{q_k})(3^{p_{k+1}}-2^{q_{k+1}})$: the factor $3$ cancels against the
-$\tfrac32$, leaving
-\[
-  S_{k+1}-S_k=\frac{(-1)^{k}\,2^{\,q_k+q_{k+1}-2}}
-                   {(3^{p_k}-2^{q_k})(3^{p_{k+1}}-2^{q_{k+1}})},
-\]
-whose denominator is $\pm D_kD_{k+1}$. Multiplying through by $D_kD_{k+1}$ gives the determinant,
-and reading off the $2$-adic valuation, the denominators being odd, gives
-$\vtwo(S_{k+1}-S_k)=q_k+q_{k+1}-2$. Since $q_k+q_{k+1}$ is strictly increasing, the later
-differences have strictly larger valuation, so $\vtwo(\PH(c_\gamma)-S_k)$ equals the same value.
-\end{proof}
+
 
 So the corrected determinant is exactly one power of two smaller than \cite[Lemma 19]{LS09}, and
 the single lost power of $2$ is the passage $x\mapsto(3x+1)/2$ from $1c_\gamma$ to $c_\gamma$. Note
@@ -1413,11 +1611,11 @@ Theorem~\ref{thm:liouville}. Assume them bounded, so $\Lambda<\infty$; the lower
 $\ice(c_\gamma)=1+\Lambda$. For the upper bound apply the measure lemma \cite[Lem.~2]{BP18} to the
 approximants $S_k$ with $\vartheta_k:=L_k/h_k$. Its hypotheses hold: $\PH(c_\gamma)\in\Zt$ and each
 $S_k\in\Q\cap\Zt$, the wall being odd; the $S_k$ are in lowest terms with reduced denominator
-$|2^{q_k}-3^{p_k}|$ by Corollary~\ref{cor:height}, so those denominators are strictly increasing and
-the $S_k$ are pairwise distinct for large $k$ --- this is where Theorem~\ref{thm:coprime} is
-load-bearing for the lemma rather than for the height, since without it one knows the reduced
-denominator only up to a gcd of unknown size, which could in principle repeat a value;
-$\log_2 D_k\to\infty$; the relation $|\PH(c_\gamma)-S_k|_2=2^{-L_k}=H(S_k)^{-\vartheta_k}$ is an
+$|\Delta_k|$ by Corollary~\ref{cor:height}; the $S_k$ are pairwise distinct for large $k$, because
+by Proposition~\ref{prop:depth2} the valuations $\vtwo(\PH(c_\gamma)-S_k)=q_k+q_{k+1}-2$ are
+strictly increasing, so no two can coincide (we do \emph{not} need the reduced denominators to be
+monotone, and at $\gamma=\beta$ they need not be: $|\Delta_2|=|\Delta_3|=1$ there);
+$h_k\to\infty$ by \eqref{eq:heightlaw}; the relation $|\PH(c_\gamma)-S_k|_2=2^{-L_k}=H(S_k)^{-\vartheta_k}$ is an
 identity by the choice of $\vartheta_k$, with $L_k=q_k+q_{k+1}-2$ from
 Proposition~\ref{prop:depth2}; and $\vartheta_k\to(1+\lambda)/\Av$ along the relevant
 subsequences, which exceeds $1$ since $\Av<\log_2 3<2\le1+\lambda$. The lemma's threshold is
@@ -1471,6 +1669,68 @@ not exceed the first. At $\Av=1$, $F\equiv1$ and the left side of \eqref{eq:regi
 continued fractions; see Appendix~\ref{app:verif}.
 \end{proof}
 
+
+\begin{lemma}[The gap at non-noble slopes]\label{lem:nonnoble}
+Call $\gamma$ \emph{noble} if its partial quotients are eventually all $1$. If $\gamma$ is not
+noble then $\Lambda\ge1+\sqrt2$, and hence $\ice(c_\gamma)=1+\Lambda\ge2+\sqrt2=3.4142135\ldots$.
+\end{lemma}
+
+\begin{proof}
+Write $r_k=q_{k+1}/q_k=a_{k+1}+1/r_{k-1}$. If $\Lambda=\infty$ there is nothing to prove, so let
+$\Lambda<\infty$ and fix $\varepsilon>0$; then $r_{k-1}<\Lambda+\varepsilon$ for all large $k$. By
+hypothesis $a_{k+1}\ge2$ for infinitely many $k$, and along those indices
+$r_k\ge2+1/r_{k-1}>2+1/(\Lambda+\varepsilon)$ eventually. Taking the limit superior over those
+indices, $\Lambda\ge2+1/(\Lambda+\varepsilon)$ for every $\varepsilon>0$, so
+$\Lambda\ge2+1/\Lambda$, i.e.\ $\Lambda^{2}-2\Lambda-1\ge0$, i.e.\ $\Lambda\ge1+\sqrt2$. The value
+of $\ice$ is Proposition~\ref{prop:icefla}.
+\end{proof}
+
+\begin{corollary}[Transcendence at every non-noble slope]\label{cor:nonnoble}
+Let $\gamma\in(0,1)$ be irrational and not noble. Then \eqref{eq:T} holds --- with no hypothesis
+on the size of $\gamma$ --- so $\PH(c_\gamma)$, $\PH(1c_\gamma)$, $\PH(0c_\gamma)$ and $\PH$ of
+every shift of these words are transcendental, and
+\[
+  \mut\bigl(\PH(c_\gamma)\bigr)\ \ge\ \frac{2+\sqrt2}{\log_2 3}\ =\ 2.1541289\ldots\ >\ 2 .
+\]
+Consequently the only slopes left outside the reach of the single-place argument of
+\S\ref{sec:main} are the noble ones with $\gamma\ge\gs$, a countable set.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:nonnoble}, $\ice(c_\gamma)\ge2+\sqrt2=3.4142135\ldots$, while
+$2\Av\le2\log_2 3=3.1699250\ldots$; hence $\ice(c_\gamma)>2\Av$, which is \eqref{eq:T}, and
+Theorem~\ref{thm:main} applies. The exponent bound is Theorem~\ref{thm:quant} in the form
+$\mut\ge\ice(c_\gamma)/\Av$, together with $\Av\le\log_2 3$. If $\gamma$ \emph{is} noble then
+$\Lambda=\varphi$ and $\ice=1+\varphi=\varphi^{2}$, so \eqref{eq:T} reads
+$\varphi^{2}>2\gamma\log_2 3$, i.e.\ $\gamma<\gs$; and the noble slopes are countable, each being
+determined by the finite tuple of partial quotients preceding its tail of $1$'s.
+\end{proof}
+
+This sharpens Corollary~\ref{cor:uncond} considerably, and it replaces the vaguer statement of
+\S\ref{ss:aboveg} that slopes above $\gs$ ``with large partial quotients'' still satisfy
+\eqref{eq:T}: the only possible failures are noble. It does \emph{not} settle the exponent there
+--- see \S\ref{ss:region}, where a non-noble slope is exhibited at which \eqref{eq:region} fails.
+
+\begin{corollary}[A sufficient condition for exactness]\label{cor:lambda7}
+Let $\gamma$ be of bounded type with $\Lambda\ge7$ --- for instance, with $a_k\ge7$ for infinitely
+many $k$. Then \eqref{eq:region} holds, so
+\[
+  \mut\bigl(\PH(c_\gamma)\bigr)=\frac{1+\Lambda}{\Av}=\frac{\ice(c_\gamma)}{\Av}.
+\]
+\end{corollary}
+
+\begin{proof}
+$F(t)=\Av t/(1+t-\Av)$ has $F'(t)$ of the sign of $\Av(1-\Av)$, so for $\Av\ge1$ it is
+non-increasing; with $\lambda\ge1$ this gives $F(\lambda)\le F(1)=\Av/(2-\Av)$ and hence
+\[
+  1+F(\lambda)\ \le\ 1+\frac{\Av}{2-\Av}\ =\ \frac{2}{2-\Av}.
+\]
+So \eqref{eq:region} holds as soon as $2/(2-\Av)\le(1+\Lambda)/\Av$, i.e.\ as soon as
+$\Lambda\ge2\Av/(2-\Av)-1$. That right-hand side is increasing in $\Av$, and
+$\Av\le\log_2 3$, so it never exceeds
+$2\log_2 3/(2-\log_2 3)-1=6.6376834\ldots<7$.
+\end{proof}
+
 \subsection{What region \texorpdfstring{\eqref{eq:region}}{(the region)} is, and what remains open}
 \label{ss:region}
 The following is \textbf{T2}: $\lambda$ and $\Lambda$ are extremes of the eventually periodic orbit
@@ -1497,11 +1757,32 @@ $[0;\overline{1,9}]$      & $0.908327$ & $1.43966$ & $1.10093$ & $9.90833$ & $7.
 \end{center}
 
 \noindent
-Region \eqref{eq:region} fails exactly at the golden-tail slopes, where $\lambda=\Lambda=\varphi$ is
-too small to beat the growth term. There the exponent is not determined by the method, and the
-conjectural value $\Theta$ cannot in general be correct, for a reason that is already visible in the
-table: a $2$-adic Dirichlet pigeonhole gives $\mut(\xi)\ge2$ for every irrational $\xi\in\Zt$
-(\cite[Lem.~3]{BK18}; see also \cite[Prop.~7.1]{DJexp}), whereas at
+The two rows of the table at which \eqref{eq:region} fails are golden-tail slopes, but
+\eqref{eq:region} is \textbf{not} a condition on the tail of the continued fraction, and must not
+be described as one. It fails at slopes that are not noble, and holds at slopes that are. For the
+first, take
+\[
+  \gamma=[0;1,10,\overline2]=0.9123899343\ldots,\qquad \lambda=\Lambda=1+\sqrt2,
+\]
+whose continued fraction is eventually all $2$'s. Here $\Av=1.4461038\ldots$,
+$\Theta=2.3609740\ldots$ and $1+F(\lambda)=2.7738866\ldots$, so \eqref{eq:region} fails. This can
+be certified without the decimals: with $r=1+\sqrt2$, \eqref{eq:region} is equivalent to
+\[
+  (r-1)\Av^{2}+2(1+r)\Av-(1+r)^{2}\le0,
+\]
+whose left side is increasing in $\Av>0$ and equals $(209\sqrt2-240)/400>0$ already at
+$\Av=27/20$, while $\Av>27/20$ for this slope. For the converse, the first row of the table ---
+the golden slope itself, $\lambda=\Lambda=\varphi$ --- \emph{satisfies} \eqref{eq:region}. The
+unresolved region is therefore defined by the inequality
+\[
+  1+\frac{\Av\lambda}{1+\lambda-\Av}\;>\;\frac{1+\Lambda}{\Av}
+\]
+and by nothing else.
+
+Where \eqref{eq:region} fails, Theorem~\ref{thm:dichotomy} still supplies an upper bound; what is
+missing is a \emph{matching} one. The conjectural value $\Theta$ cannot in general be the answer,
+for a reason already visible in the table: a $2$-adic Dirichlet pigeonhole gives $\mut(\xi)\ge2$
+for every irrational $\xi\in\Zt$ (\cite[Prop.~7.1]{DJexp}, proved there in full), whereas at
 $\gamma=[0;1,5,\overline1]$ the table gives $\Theta=1.94581\ldots<2$. The crossing point is exactly
 the constant of this paper:
 \[
@@ -1518,11 +1799,14 @@ evidence for it and do not assert it. The one-sided inequality $\mut\ge\ice/\Av$
 \noindent
 \textbf{What remains open after Version~3.} The height obstruction of Remark~\ref{rem:Bscope} is
 closed: the gcd is $1$ and \eqref{eq:heightlaw} holds at every slope. The dichotomy is settled at
-every slope. The exponent is exact on \eqref{eq:region}. What is missing is an upper bound on $\mut$
-in the golden-tail region, where $1+F(\lambda)>\Theta$; the natural repair is a denser family of
+every slope. The exponent is exact on \eqref{eq:region}. What is missing is a \emph{matching} upper
+bound on $\mut$ in the region where $1+F(\lambda)>\Theta$; the natural repair is a denser family of
 approximants with heights interleaving the $h_k$, which would shrink the numerator of the growth
 term, and \cite[\S7.6]{DJexp} reports that the largest such family of periodized factors of
-$c_\gamma$ does not suffice at $[0;1,3,\overline1]$. Arbitrary intercepts remain open
+$c_\gamma$ does not suffice at $[0;1,3,\overline1]$. Note that this region is not the noble locus:
+by Corollary~\ref{cor:nonnoble} below, nobleness is exactly what governs \emph{transcendence},
+while \eqref{eq:region} governs \emph{exactness}, and the slope $[0;1,10,\overline2]$ separates
+them. Arbitrary intercepts remain open
 (\S\ref{ss:intercepts}), as does the integer target (\S\ref{ss:integer}); nothing here bears on
 either, and in particular nothing here improves the effective integer-target bounds of
 \cite{Houze26} or the bounds reported by \cite{Weaver26}, or says anything about divergent $3x+1$
@@ -1608,7 +1892,21 @@ effective bound $|\cdot|_2\ge C\,y^{-\mu}$ against positive \emph{integers} $y$,
 \cite[Proposition 7.2]{DJedge} is equivalent to a sublinear zero-run law on the Hensel digits.
 Theorem~\ref{thm:liouville} does not obstruct it: the shadows all have large odd denominators ---
 $2^{\ell}-3^{k}=\pm1$ only for $(\ell,k)\in\{(1,1),(2,1),(3,2)\}$, by an elementary argument ---
-so none is an integer, and the Liouville blow-up does not descend to $\Z$. This remains open.
+so none is an integer, and \emph{this construction} does not establish an integer Liouville
+property. The denominators of one approximating family do not control all integer approximants, so
+nothing is concluded either way.
+
+Two remarks on what the bounded-type results do and do not give here. A finite measure against all
+rationals restricts automatically to integers, an integer $y$ being a rational of height $y$: so
+Theorem~\ref{thm:Bstar} and Theorem~\ref{thm:dichotomy} do yield
+$|\PH(c_\gamma)-y|_2\ge C\,y^{-\mu}$ for every bounded-type $\gamma$ and every $\mu$ above the
+threshold there. That bound is \emph{ineffective}, its exponent is far from $2$, and it is silent
+at $\gamma=\beta$, where finiteness is tied to the unknown boundedness of the partial quotients of
+$\log_2 3$. What problem~(2) asks for is an \emph{effective} bound, and that is what
+\cite{Houze26} supplies at the critical slope, with exponent $2$, while \cite{Weaver26} reports
+finite bounds at every intercept and stronger ineffective exponents. Nothing in this paper improves
+either, and nothing here bears on the convergence of the $3x+1$ map on the positive integers.
+This remains open.
 
 \subsection{The real place, and a remark of L\'opez and Stoll}\label{ss:realplace}
 \begin{remark}\label{rem:real}
@@ -1650,7 +1948,9 @@ height bound, with the critical slope treated in his Remark~3.5. Cassidy
 has an eventually Sturmian parity vector, for every slope and intercept, and for a wider class of
 maps: $3x+r$, $5x+1$ at slopes below $0.804$, and Mahler's map; his second route, through initial
 squares, is the method of \cite[\S10]{DJirr}. All three were found independently of \cite{DJirr} and
-precede it; Allikvere's is the earliest. None of the three has been refereed, and we make no
+precede it. On the \emph{irrationality} record Pham's note of 22 July is the earliest of the
+four; on the \emph{transcendence} record Allikvere's of 25 July is the earliest, and is the first
+anywhere. None of the three has been refereed, and we make no
 comparative claim about any of them.
 
 Transcendence of $\PH(s)$ for Sturmian words was first proved by Allikvere
@@ -1675,26 +1975,61 @@ digit expansion and our object does not satisfy them.
 Corollary~\ref{cor:uncond}, with the Lean~4 development. \textbf{Version 2}
 (arXiv:2611.00108v2): the parity obstruction of \S\ref{sec:parity}, the truncation comparison of
 \S\ref{sec:truncations}, the Liouville alternative and the bounded-type measure, and the related-work
-record. \textbf{Version 3} (the present version) is a revision and an extension; no statement of
-Versions 1--2 is withdrawn. New: \S\ref{sec:exponent} in its entirety ---
-Proposition~\ref{prop:LSdet} (L\'opez--Stoll's determinant, with its omitted induction supplied and
-the coprimality $\gcd(P_k,Q_k)=1$ added), Proposition~\ref{prop:Sk},
-Theorem~\ref{thm:coprime} with Lemmas \ref{lem:swap}--\ref{lem:comm},
-Corollary~\ref{cor:height}, Proposition~\ref{prop:depth2}, Theorem~\ref{thm:dichotomy} and
-Corollary~\ref{cor:exact}. Corrected: the value of $\om$ at a rational target in \S\ref{ss:norm}
-(it is $0$ under the convention \eqref{eq:omdef} used here, not $\infty$, and the approximant
-family therefore excludes rationality by itself, Proposition~\ref{prop:irr} becoming an independent
-confirmation); the threshold on $e$ in Step~1 of \S\ref{sec:main}, which is $e>2$ for
-Theorem~\ref{thm:quant} and $e>\max(2\Av,2)$ only for Theorem~\ref{thm:main}, so that
-Theorem~\ref{thm:quant} is unconditional as stated; the description of the Sturmian family in
-\S\ref{ss:nonclaims}, whose slopes are uncountable; the conservation-law sentence of
-Remark~\ref{rem:sunit}, now marked \textbf{T3} and accompanied by the measured ceiling; the word
-``effective'' in Theorem~\ref{thm:Bstar}; and the claim of a limit, rather than a bound, in
-\S\ref{ss:aboveg}. Supplied: the citation for the $S$-unit claim of \S\ref{ss:notcor}; the
-attribution of the concatenation identity \eqref{eq:concat} to \cite{HH97} via
-\cite[(8)]{LS09}. Extended: the Hensel-complexity census of \S\ref{ss:notcor}, from $n\le6$ to
-$n\le11$ with the sampling comparison; and Remark~\ref{rem:Bscope}, whose stated obstruction is now
-closed.
+record. \textbf{Version 3} (the present version) is a revision and an extension. Every
+\emph{principal theorem} of Versions 1--2 is retained with its statement unchanged ---
+Theorems~\ref{thm:quant}, \ref{thm:main}, \ref{thm:liouville} and \ref{thm:Bstar} and
+Corollary~\ref{cor:uncond} --- but one subsidiary conclusion is \textbf{withdrawn}, and the
+claim of Versions 1--2 that nothing was withdrawn is itself corrected here.
+
+\emph{New.} \S\ref{sec:exponent} in its entirety: Proposition~\ref{prop:LSdet} (L\'opez--Stoll's
+determinant, with its omitted induction supplied and the coprimality $\gcd(P_k,Q_k)=1$ added),
+Proposition~\ref{prop:Sk}, Proposition~\ref{prop:signdet}, Corollary~\ref{cor:height},
+Proposition~\ref{prop:depth2}, Theorem~\ref{thm:coprime} with
+Lemmas~\ref{lem:swap}--\ref{lem:comm}, Theorem~\ref{thm:dichotomy} and
+Corollary~\ref{cor:exact}; and Lemma~\ref{lem:nonnoble} with Corollaries~\ref{cor:nonnoble} and
+\ref{cor:lambda7}, which show that \eqref{eq:T} holds at every non-noble slope --- so the only
+slopes outside the reach of the single-place argument are the countably many noble ones with
+$\gamma\ge\gs$ --- and that $\Lambda\ge7$ suffices for exactness.
+
+\emph{Withdrawn.} The linear-combination conclusion of Remark~\ref{rem:sunit}: it asserted that
+no integer combination of two consecutive Hensel truncations crosses the Ridout threshold. That is
+false, and Remark~\ref{rem:sunit} now gives both an explicit crossing and the structural reason
+(such combinations represent every sufficiently close odd-denominator rational). The determinant
+identity and the subcriticality of the truncations themselves are unaffected.
+
+\emph{Corrected.} The sign of the reduced numerator in Proposition~\ref{prop:depth2}: the
+unsigned form is wrong whenever $2^{q_k}<3^{p_k}$, which happens infinitely often, and at
+$\gamma=\beta$ at every other level (Remark~\ref{rem:sign}). The proof of
+Proposition~\ref{prop:Sk}, which requires the two-case calculation, since $v_k$ is the length-$q_k$
+prefix of $1c_\gamma$ only at upper convergents. The description of the region
+\eqref{eq:region}, which is \emph{not} a condition on the tail of the continued fraction:
+$[0;1,10,\overline2]$ is a non-noble slope at which it fails and the golden slope a noble one at
+which it holds. The distinctness argument inside Theorem~\ref{thm:dichotomy}, which now runs
+through the strictly increasing depths rather than through the reduced denominators, those not
+being monotone at $\gamma=\beta$. Lemma~\ref{lem:margin}, which now bounds the certified exponent
+\eqref{eq:wtilde} from below instead of asserting a limit for $w_j$. The separation of the
+single-level shadow exponent \eqref{eq:wsh} from $\om$ throughout the numerical tables, including
+the boundary table of \S\ref{ss:aboveg} and the figures at $\gamma=\beta$. The value of $\om$ at a
+rational target in \S\ref{ss:norm} --- it is $0$ under the convention \eqref{eq:omdef} used here,
+not $\infty$ --- with the matching repair in Step~5 of \S\ref{sec:main} and the qualifier
+``irrational'' restored in the pigeonhole bound. The threshold on $e$ in Step~1 of
+\S\ref{sec:main}, which is $e>2$ for Theorem~\ref{thm:quant} and $e>\max(2\Av,2)$ only for
+Theorem~\ref{thm:main}, so that Theorem~\ref{thm:quant} is unconditional as stated. The
+description of the Sturmian family in \S\ref{ss:nonclaims}, whose slopes are uncountable. The word
+``effective'' in Theorem~\ref{thm:Bstar}. A claim of a limit where only a bound was available, in
+\S\ref{ss:aboveg}.
+
+\emph{Supplied.} The citation for the $S$-unit claim of \S\ref{ss:notcor}. The attribution of the
+concatenation identity \eqref{eq:concat} to \cite{HH97} via \cite[(8)]{LS09}. The corrected DOI for
+\cite{BK18}. A theorem-by-theorem statement of what the Lean development covers
+(\S\ref{ss:leancover}), replacing a summary that overstated it. And
+Proposition~\ref{prop:signdet}, which obtains the coprimality the exponent argument needs from the
+inherited determinant alone, so that Theorem~\ref{thm:coprime} stands as a more general statement
+rather than as a necessary input.
+
+\emph{Extended.} The Hensel-complexity census of \S\ref{ss:notcor}, from $n\le6$ to $n\le11$, with
+its conclusion confined to what a finite census can establish. And Remark~\ref{rem:Bscope}, whose
+stated obstruction is now closed.
 
 \section*{Acknowledgments}
 The author thanks Josefina L\'opez for identifying the earlier sources of several ingredients used
@@ -1857,19 +2192,21 @@ each held at $46$ of $46$ levels, checked for these prefixes directly rather tha
 $\ice/\Av-1$: for the golden slope $1.5654,1.5853,1.5977,1.6028,1.6102,1.6122,1.6151,1.6158,1.6169$
 at $k=12,\dots,20$ against the limit $\varphi=1.618034$; for $\sqrt2-1$ to $2.41407$ against
 $1+\sqrt2+1=2.414214$; for $[0;5,1,5,1,\dots]$ to $5.853$ against $5.854$; and at $\gamma=\log_3 2$
-all seven computed levels exceed $1$, reaching $23.274$.
+all seven computed levels have $\wsh>1$, reaching $23.274$.
 
 \emph{Boundary, both sides.} On noble slopes, where $\ice=1+\varphi$ exactly and the margin is
-smallest:
+smallest. The last column records only whether the \emph{selected shadow family} reaches the
+Ridout threshold; a row with $\wsh\le1$ says that this family does not prove transcendence at that
+slope, not that $\om\le1$ there:
 \begin{center}
 \begin{tabular}{lcccl}
 \toprule
-$\gamma$ & $\Av$ & predicted limit & measured max & outcome \\
+$\gamma$ & $\Av$ & predicted limit & measured $\max\wsh$ & outcome \\
 \midrule
-$0.61803399$ & $1.000000$ & $1.618034$ & $1.616895$ & $\om>1$ \\
-$0.82200179$ & $1.302873$ & $1.009432$ & $1.009305$ & $\om>1$ (inside $\gs$) \\
-$0.84889772$ & $1.345503$ & $0.945766$ & $0.945573$ & $\om\le1$ (outside $\gs$) \\
-$0.89602865$ & $1.420205$ & $0.843419$ & $0.843273$ & $\om\le1$ \\
+$0.61803399$ & $1.000000$ & $1.618034$ & $1.616895$ & $\wsh>1$ \\
+$0.82200179$ & $1.302873$ & $1.009432$ & $1.009305$ & $\wsh>1$ (inside $\gs$) \\
+$0.84889772$ & $1.345503$ & $0.945766$ & $0.945573$ & $\wsh\le1$ (outside $\gs$) \\
+$0.89602865$ & $1.420205$ & $0.843419$ & $0.843273$ & $\wsh\le1$ \\
 \bottomrule
 \end{tabular}
 \end{center}

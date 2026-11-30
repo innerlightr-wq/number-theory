@@ -178,3 +178,134 @@ Per the brief, the incorrectly indexed examples are preserved as regression fixt
 The two `κ = 0` degenerate levels of §C1 are printed by `count_levels.py` at `kstart = 1`.
 The buggy depth sequence `3,3,19,19,84,84` at `γ = log₃2` is printed by `depth_log32.py`
 alongside the correct one.
+
+---
+
+## F. Corrections to Version 3's own first draft (post-review pass, 2026-11-30)
+
+The first build of the V3 manuscript was returned for correction. Six defects were found in it,
+three of which I had introduced in this revision. All are now repaired in the manuscript, and the
+items below are the record. Credit for finding them is the reviewer's; every one was independently
+reproduced here in exact arithmetic (`review_check.py`, `verify_v3rev.py`).
+
+### F1. The reduced numerator lost its sign — **a wrong theorem, now corrected**
+
+The depth-law proposition printed `S_k = N_k/D_k` with `N_k = c_{W_k}` and
+`D_k = |2^{q_k} − 3^{p_k}|`. But `c_{W_k} > 0` always, while `Δ_k := 2^{q_k} − 3^{p_k}` is negative
+at upper convergents, so that pair represents the **wrong rational number**, and the determinant
+identity fails. The correct statement is
+
+    Δ_k = 2^{q_k} − 3^{p_k},   D_k = |Δ_k|,   N_k = sgn(Δ_k)·c_{W_k},
+    N_{k+1}D_k − N_kD_{k+1} = ±2^{q_k+q_{k+1}−2}.
+
+At `γ = log₃2` the sign alternates at **every** level (`+,−,+,−,+,−,…`), so this is not a
+small-index exception:
+
+| k | W_k | c_{W_k} | Δ_k | S_k |
+|---|---|---|---|---|
+| 2 | 10 | 1 | 1 | 1 |
+| 3 | 101 | 7 | −1 | −7 |
+| 4 | 10110110 | 421 | 13 | 421/13 |
+
+Unsigned determinants: `7−1 = 6`, `421−91 = 330` — neither a power of 2. Signed: `−7−1 = −8 = ±2³`,
+`421+91 = 512 = 2⁹` ✓. **Why the verification suite did not catch it:** `verify_ls.py` builds the
+shadow as `Fraction(phi(W), 2**q − 3**p)`, and Python's `Fraction` normalises the sign **into the
+numerator**. The script was therefore computing the signed object all along while the printed
+proposition described the unsigned one. This is the sharpest lesson of the review: millions of
+exact checks cannot detect a theorem stated with the wrong sign, because the script and the
+statement were not the same object. The manuscript now carries the worked table above as a remark,
+so the two cannot drift apart again.
+
+### F2. The identification `S_k = (3R_k+1)/2` had a one-line proof that fails at half the levels
+
+The printed proof asserted that `W_k` and `v_k` are the length-`q_k` prefixes of `c_γ` and `1c_γ`
+respectively. The second half is false at **lower** (even) convergents: there the length-`q_k`
+prefix of `1c_γ` is `1M1`, not `v_k = 1M0`. Measured: `v_k` is that prefix at **36 of 76** levels
+tested and fails at the other **40** — i.e. at every lower convergent.
+
+The identity is true; it needs the two-case calculation, which the manuscript now gives. With
+`Δ = 2^q − 3^p`, `C = c_M` and `κ(M) = p−1`:
+
+    c_{1M0} = 3^{p−1} + 2C,     c_{M01} = 3C + 2^{q−1},     c_{M10} = 3C + 2^{q−2},
+
+and then at an upper convergent (`k` odd, `R = c_v/Δ`, `W = M01`) one gets
+`(3R+1)/2 = (3C + 2^{q−1})/Δ = c_{M01}/Δ`, while at a lower convergent
+(`k` even, `R = (3c_v − 2^{q−1})/(3Δ)`, `W = M10`) one gets
+`(3R+1)/2 = (3C + 2^{q−2})/Δ = c_{M10}/Δ`. All three carry identities and both branches verified
+exactly at 76 levels across 9 slopes. The order of the proposition is now reversed: the word
+description is proved first, then used.
+
+### F3. "Region (19) fails exactly at the golden-tail slopes" — **false in both directions**
+
+A non-noble counterexample: `γ = [0;1,10,(2)] = 0.9123899343…`, whose continued fraction is
+eventually all **2**'s, has `λ = Λ = 1+√2`, `A = 1.4461038…`, `Θ = 2.3609740…` and
+`1+F(λ) = 2.7738866…`, so the region **fails**. Certified without decimals: with `r = 1+√2` the
+region is equivalent to `(r−1)A² + 2(1+r)A − (1+r)² ≤ 0`, whose left side is increasing in `A > 0`
+and already equals `(209√2 − 240)/400 = +0.13892659… > 0` at `A = 27/20`, while `A > 27/20` here.
+
+Conversely the golden slope itself — noble, `λ = Λ = φ` — **satisfies** the region (it is the first
+row of the manuscript's own table). So the region is not a condition on the continued-fraction
+tail at all, and is now defined only by the inequality `1 + Aλ/(1+λ−A) > (1+Λ)/A`.
+
+This also separates two things I had conflated: **nobleness** governs *transcendence* (§F6 below),
+while the **region** governs *exactness*, and `[0;1,10,(2)]` lies on opposite sides of the two.
+
+### F4. The linear-combination claim is **FALSE** — see §D6 as revised, and the correction there
+
+My own earlier verdict ("survives testing but unproved") was wrong, because my search box
+`|u|,|v| ≤ 24` was far too small. Withdrawn in the manuscript, with the counterexample and the
+general representability argument printed. Details in `RESEARCH_REPORT.md` §9 Issue 5.
+
+### F5. The Lean coverage sentence I added was false
+
+I wrote that the development "covers Theorems 1.2–1.3 and Corollary 1.4". The repository's own
+`STATEMENTS.md` records **Theorem 1.2 as not formalised** and **(T) as not a stated Lean
+hypothesis**; only Corollary 1.4 is proved in full. The manuscript now carries a
+theorem-by-theorem table (its §1.7) taken from that inventory. See `LEAN_AUDIT_V3.md`.
+
+### F6. Smaller repairs, all applied
+
+| item | repair |
+|---|---|
+| `ω₁ ≥ 1 for every ξ ∈ ℤ₂` | restricted to **irrational** `ξ`, consistent with `ω₁(rational) = 0` |
+| Step 5 still said `ω₁(rational) = ∞` | the stale paragraph is deleted; rationality is excluded by the approximants themselves |
+| the "Mahler formulation gives ∞" explanation | **withdrawn**: the Mahler exponent of Bugeaud–Kekeç carries `0 < |P(ξ)|_p`, so vanishing polynomials do not give `∞` either. Only the convention actually used is now described |
+| Theorem 8.9's distinctness argument | now runs through the strictly increasing **depths**; the reduced denominators need not be monotone, and at `γ = β` they are not (`|Δ₂| = |Δ₃| = 1`) |
+| Lemma 3.1 asserted `w_j → 1+δ` | replaced by a **certified** exponent `1+w̃_j := eℓ_j/(Aℓ_j + log₂(3ℓ_j) + log₂3)`, which is all the transcendence argument needs; the limit for `w_j` would require a height lower bound that §3 does not have |
+| finite vs asymptotic exponents | a separate symbol `w^sh(R) := v₂(ξ−R)/log₂H(R) − 1` is introduced and used in **every** numerical table; `ω₁`/`μ₂` now appear only where an infinite family or an upper-bound theorem justifies them. The figures 16.886 and 23.274 and the boundary-table labels are relabelled accordingly |
+| Hensel census interpretation | confined to what it establishes: the digit word is **not Sturmian** (2048 ≠ 12 at `n = 11`) and admits no bound `Cn` with `C < 186.2`; the coupon-collector comparison is flagged heuristic, since overlapping windows are not independent trials. Full complexity, non-automaticity and the failure of every criterion are **not** claimed. The stale "3000 Hensel digits" is now 25 779 |
+| "computable in principle" (effectivity) | deleted; boundedness of the partial quotients does not supply the convergence data needed to choose the index |
+| integer targets | a finite rational measure **does** restrict to integers, so the bounded-type results give an *ineffective* integer bound; what is open is the *effective* one, which is Houze's contribution. Stated explicitly |
+| "the Liouville blow-up does not descend to ℤ" | softened to "**this construction** does not establish an integer Liouville property" |
+| `[19, ?]` | the `S`-unit citation now resolves (`Evertse84`, `EvertseGyory15`) |
+| malformed Proposition heading showing literal `LS09` | `\cite` removed from the optional argument |
+| `[9, Lem. 3]` for `μ₂ ≥ 2` | **withdrawn**: Bugeaud–Kekeç has no such lemma. Now cited to `DJexp` Prop. 7.1, which proves it in full by a 2-adic pigeonhole |
+| DOI of Bugeaud–Kekeç | **corrected to 10.1017/S0004972718000515** (verified against the publisher's record: Bull. Aust. Math. Soc. **98** (2018), no. 2, 203–211). My `refs.bib` had `…000345` |
+| "Allikvere's is the earliest" | separated: Pham (22 July) is earliest on **irrationality**; Allikvere (25 July) is earliest on **transcendence**, and first anywhere |
+| "no statement of Versions 1–2 is withdrawn" | corrected — one subsidiary conclusion now *is* withdrawn. The version history says which |
+
+### F7. Two new corollaries, both from the reviewer, both verified
+
+- **Transcendence at every non-noble slope.** If `Λ < ∞` and `a_{k+1} ≥ 2` infinitely often then
+  `r_k ≥ 2 + 1/r_{k−1}` along those indices, so `Λ ≥ 2 + 1/Λ`, i.e. `Λ ≥ 1+√2`. Hence
+  `ice = 1+Λ ≥ 2+√2 = 3.4142136… > 3.1699250… = 2log₂3 ≥ 2A(γ)`, so **(T) holds at every
+  non-noble slope, irrespective of its size**, and `μ₂ ≥ (2+√2)/log₂3 = 2.1541289215… > 2`.
+  The only slopes left outside the single-place argument are the **countably many noble ones with
+  `γ ≥ γ*`**. This sharpens Corollary 1.4 substantially and replaces the vaguer §8.2 remark about
+  "large partial quotients". Verified at 8 non-noble slopes.
+- **`Λ ≥ 7` ⟹ exactness.** Since `F` is non-increasing for `A ≥ 1` and `λ ≥ 1`,
+  `1+F(λ) ≤ 1 + A/(2−A) = 2/(2−A)`, so the region holds once `Λ ≥ 2A/(2−A) − 1`, whose supremum
+  over `A ≤ log₂3` is `6.6376833586… < 7`. Verified at 4 slopes.
+
+### F8. The coprimality the exponent needs follows from the 2009 determinant alone
+
+The reviewer observed, correctly, that the signed adjacent determinant can be derived from
+López–Stoll's Lemma 19 and the affine identification **without any coprimality input**, and that
+coprimality then falls out: a common divisor of `c_{W_k}` and `Δ_k` divides
+`±2^{q_k+q_{k+1}−2}` and divides the odd `Δ_k`, hence is 1. Verified at 67 levels.
+
+The manuscript now presents this short route as the one the exponent results use, and
+**Theorem 7.6 as a strictly more general statement** — it covers every rotation of every
+Christoffel word for every coprime `0<p<q`, whereas the determinant route reaches only the two
+rotations `M10`, `M01` that arise as convergent prefixes. The claim that the canonical coprimality
+was inaccessible from the 2009 identities is **withdrawn**; see `ATTRIBUTION_AUDIT.md`.

@@ -80,3 +80,43 @@ print(f"best exponent from a single truncation      : {best_tr[0]:.6f}  (N={best
 print(f"best exponent over |u|,|v| <= {B} lattice combos: {best[0]:.6f}  at {best[1]}")
 print(f"\nRidout threshold to cross: exponent > 2.")
 print(f"Crossed: {best[0] > 2}")
+
+# ---------------------------------------------------------------------------
+# REGRESSION FIXTURE (added in the corrective revision).
+# The claim "no linear combination of two consecutive truncations crosses the
+# threshold" is FALSE.  The box |u|,|v| <= 24 searched above is far too small.
+# ---------------------------------------------------------------------------
+print("\n=== REFUTATION of the unrestricted linear-combination claim ===")
+u, v = 4404, -1455
+pp = u*P[8] + v*P[9]
+qq = u*Q[8] + v*Q[9]
+g = gcd(abs(pp), abs(qq))
+pr, qr = pp//g, qq//g
+r = Fr(pr, qr)
+val = v2(Xi - r)
+Hh = max(abs(pr), qr)
+print(f"  V_8 = ({P[8]}, {Q[8]}),  V_9 = ({P[9]}, {Q[9]})")
+print(f"  {u}*V_8 + ({v})*V_9 = ({pp}, {qq}) = {g} * ({pr}, {qr})")
+print(f"  r = {r},  H(r) = {Hh},  v2(Xi - r) = {val}")
+print(f"  exponent = {val}/log2({Hh}) = {val/log2(Hh):.8f}  > 2 : {val/log2(Hh) > 2}")
+print(f"  exact crossing: 2^{val} = {2**val} > {Hh}^2 = {Hh**2} : {2**val > Hh**2}")
+assert val/log2(Hh) > 2 and 2**val > Hh**2
+print("  -> the threshold IS crossed; the claim is withdrawn.")
+
+print("\n=== and it is not an isolated accident: every close rational is representable ===")
+# V_{N+1} = 3 V_N + (-2^{S_N}, 0); so for any odd-denominator r with v2(Xi-r) >= S_N,
+# v = -(3^N p + q C_N)/2^{S_N} is an integer and u = q - 3v gives u V_N + v V_{N+1} = 3^N (p,q).
+bad = 0
+for N in range(8, 20):
+    M = Sv[N]
+    rint = (Xi.numerator * pow(Xi.denominator, -1, 1 << M)) % (1 << M)   # v2(Xi - rint) >= S_N
+    rr = Fr(rint, 1)
+    num = 3**N * rr.numerator + rr.denominator * C[N]
+    if num % (1 << M) != 0: bad += 1; continue
+    vv = -num // (1 << M); uu = rr.denominator - 3*vv
+    got = Fr(uu*P[N] + vv*P[N+1], uu*Q[N] + vv*Q[N+1])
+    if got != rr: bad += 1
+print(f"  N = 8..19: the construction reproduces the target rational in {12-bad}/12 cases")
+assert bad == 0
+print("  -> unrestricted combinations of V_N, V_{N+1} represent every sufficiently")
+print("     close odd-denominator rational, including the shadows that do cross.")

@@ -69,10 +69,35 @@ Stated plainly, because the brief requires it and because the distinction matter
   (determinant / coprimality / dichotomy) beyond the arithmetic core above.
 
 **The revised manuscript is therefore NOT formally verified as a whole, and must not be
-described as such.** What is machine-checked is: Theorems 1.2–1.3 and Corollary 1.4 with
-Ridout's theorem as the sole axiom, the shifts included; `ice(c_γ) ≥ 1+φ` and `ice(c_γ) > 2`
-with no axiom; the irrationality of `log₃2`; the 2-adic Liouville inequality and the
-exclusion of rational targets; and now the arithmetic core of Theorem 7.6.
+described as such.**
+
+> **Correction.** An earlier draft of this audit, and a sentence I added to the manuscript's
+> epistemic-tiers subsection, said the development "covers Theorems 1.2–1.3 and Corollary 1.4".
+> **That is false**, and the repository's own `STATEMENTS.md` says so. The accurate coverage,
+> taken from that inventory:
+>
+> | result | in Lean? |
+> |---|---|
+> | Prop. 2.1 (isometry), Prop. 2.2 (periodic shadows), Prop. 2.4 (height of a shadow) | proved |
+> | Def. 2.5 (`ice`) | formalised |
+> | Prop. 2.6 (the `ice` formula) | **not formalised**, and not used |
+> | Prop. 2.8 (`ice ≥ 1+φ`) | inequality proved; equality case not |
+> | Prop. 2.10 (irrationality) | not used at all |
+> | Theorem R | **axiom** |
+> | **Theorem 1.2** (quantitative `ω` bound) | **NOT formalised** |
+> | Theorem 1.3 (transcendence under (T)) | conclusion proved at `γ < γ*`, shifts included; **(T) is not a stated Lean hypothesis** |
+> | **Corollary 1.4** (unconditional range) | **proved in full**, shifts included |
+> | Theorem 6.1 (Liouville alternative) | **not formalised** |
+> | Theorem 7.3 (bounded-type measure) | **not formalised** |
+> | Theorem 7.6 (Christoffel coprimality) | arithmetic core proved (below); Lemmas 7.3 and 7.5 are hypotheses |
+> | §4, §5, §8 (the exponent section), §9 | **not formalised** |
+>
+> The manuscript now carries this table verbatim as its own §1.7, so the claim and the
+> inventory cannot drift apart again. *Credit: the reviewer caught this by checking the
+> inventory at the cited tag.*
+
+Also machine-checked, with no axiom: `ice(c_γ) ≥ 1+φ`, `ice(c_γ) > 2`, the irrationality of
+`log₃2`, the 2-adic Liouville inequality, and the exclusion of rational targets.
 
 ## Natural next steps, in order of feasibility
 
