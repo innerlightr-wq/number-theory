@@ -21,8 +21,9 @@ Collatz-specific work lives in its own repositories:
 | The Partition Potential and the Laguerre Tower: An Exact Derivative–Response Witness | [10.5281/zenodo.21108392](https://doi.org/10.5281/zenodo.21108392) (version) | — | Laguerre tower; derivative-response witness | deposited 2026-07-01 |
 
 Publication details are recorded in each paper's folder. The latest Sturmian manuscript is
-[Version 3](papers/sturmian-transcendence/v3/README.md); its submitted single-file TeX source
-is included there. The Hexagon status above is recorded as of 30 November 2026.
+[Version 3](papers/sturmian-transcendence/v3/README.md); its submitted single-file TeX source,
+the compiled PDF, the verification suite and the Lean module are all included there. The
+Hexagon status above is recorded as of 30 November 2026.
 
 > **Row 1 is a synthesis, not a replacement.** *Exact 2-Adic Irrationality Exponents and the
 > Critical Sturmian Realizer Edge* consolidates the Sturmian–Mahler, transcendence,
@@ -69,9 +70,15 @@ python3 lib/tests/test_ntlib.py          # 23 library tests                     
 cd papers/sturmian-transcendence/verification && python3 rev_main.py   # Appendix B   7 s
 ```
 
-These commands run the existing library and earlier Sturmian verification suite. See the
-[Version 3 record](papers/sturmian-transcendence/v3/README.md) for the scope of the newly
-added submission files.
+These commands run the existing library and earlier Sturmian verification suite. The
+Version 3 suite is separate:
+
+```
+cd papers/sturmian-transcendence/v3/verification && PY=python3 ./run_all.sh   # 16 scripts
+```
+
+See the [Version 3 record](papers/sturmian-transcendence/v3/README.md) for the full inventory
+of submitted and supporting files.
 
 ## License
 

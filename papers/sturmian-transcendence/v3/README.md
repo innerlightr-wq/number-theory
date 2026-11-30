@@ -43,13 +43,50 @@ details and attribution. The former claim about combinations of consecutive Hens
 truncations is withdrawn. Computational material and the precise Lean coverage inventory
 are collected in appendices.
 
-## Scope of this repository update
+## What is in this directory
 
-This directory contains the submitted source and its publication record. The manuscript
-source has not been changed to add the DOI. Earlier paper, verification, and Lean files
-remain in the parent directory; the additional audit files, verification scripts, and Lean
-commits on the author's local `research/hexagon-v3` branch are not included here. This
-publication update does not represent a merge of that local branch.
+The manuscript source has not been changed to add the DOI. The Version 3 research branch has
+now been merged, so the supporting material is here as well.
+
+| Path | Contents |
+|---|---|
+| [`submission/hexagon_v3.tex`](submission/hexagon_v3.tex) | the exact submitted standalone source, bibliography embedded |
+| [`submission/hexagon_v3.pdf`](submission/hexagon_v3.pdf) | the 37-page PDF compiled from that source alone |
+| [`submission/hexagon_v3_source.zip`](submission/hexagon_v3_source.zip) | the equivalent two-file upload: `main_v3.tex` + `refs.bib` + `main_v3.bbl` |
+| [`submission/README.md`](submission/README.md) | which of the two uploads to use, and why `\bibliographystyle` is retained |
+| [`paper/`](paper/) | source of record: [`main_v3.tex`](paper/main_v3.tex), [`refs.bib`](paper/refs.bib), [`hexagon_v3.pdf`](paper/hexagon_v3.pdf) |
+| [`verification/`](verification/) | 16 exact-arithmetic scripts driven by [`run_all.sh`](verification/run_all.sh), plus the shared certified-bracket module `certified.py`; see [`verification/README.md`](verification/README.md) |
+| [`logs/`](logs/) | the recorded output of every script |
+| [`lean/`](lean/) | [`Coprime.lean`](lean/Coprime.lean) as submitted to the development, and its [axiom audit](lean/AXIOM_AUDIT_Coprime.txt) |
+| [`RESEARCH_REPORT.md`](RESEARCH_REPORT.md) | the full investigation, with proofs, counterexamples and open obstacles |
+| [`ATTRIBUTION_AUDIT.md`](ATTRIBUTION_AUDIT.md) | primary-source locator and provenance for every main statement |
+| [`ERRATA_V3.md`](ERRATA_V3.md) | every mathematical and computational correction made in this version |
+| [`LEAN_AUDIT_V3.md`](LEAN_AUDIT_V3.md) | the formalization's coverage, result by result |
+| [`VERSION_HISTORY.md`](VERSION_HISTORY.md) | the version statement as submitted |
+
+The earlier `paper/`, `verification/` and `lean/` directories in the parent folder are
+retained unchanged as the earlier snapshot.
+
+### Reproducing the verification
+
+```sh
+cd verification && PY=python3 ./run_all.sh      # standard library only; logs land in ../logs
+```
+
+Exact integer or exact-rational arithmetic throughout; no floating-point number decides any
+inequality. Floors are certified three ways — exact quadratic integers, certified convergent
+brackets, and exact power comparisons at the resonance slope.
+
+### Formalization
+
+[`lean/Coprime.lean`](lean/Coprime.lean) is the module added for this version: seven proved
+declarations, **no new axiom and no `sorry`**, all depending only on Lean's three standard
+axioms (`propext`, `Classical.choice`, `Quot.sound`) — see
+[`lean/AXIOM_AUDIT_Coprime.txt`](lean/AXIOM_AUDIT_Coprime.txt). It lives in the development at
+[`papers/sturmian-transcendence/lean/Sturmian/Coprime.lean`](../lean/Sturmian/Coprime.lean).
+The development still has exactly one axiom, Ridout's theorem. **The manuscript is not
+formally verified as a whole**, and Appendix C states the coverage result by result; see
+[`LEAN_AUDIT_V3.md`](LEAN_AUDIT_V3.md).
 
 ## How to cite
 

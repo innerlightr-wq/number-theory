@@ -29,11 +29,17 @@ on Sturmian Words*. Zenodo. https://doi.org/10.5281/zenodo.24696048
 
 ## Repository versions
 
-The current submission is in [`v3/`](v3/). The existing `paper/`, `verification/`, and
-`lean/` directories are retained from the earlier repository snapshot. The additional
-Version 3 verification scripts, research reports, and Lean changes from the author's local
-research branch are not included in this publication update. Appendix C of the current
-manuscript states the formalization's coverage.
+The current submission is in [`v3/`](v3/), which now holds the submitted source and PDF, the
+source of record, the [verification suite](v3/verification/) and its [logs](v3/logs/), the
+[research report](v3/RESEARCH_REPORT.md), [attribution audit](v3/ATTRIBUTION_AUDIT.md),
+[errata](v3/ERRATA_V3.md) and [Lean audit](v3/LEAN_AUDIT_V3.md). The `paper/`,
+`verification/` and `lean/` directories here are retained from the earlier snapshot.
+
+The Version 3 formalization module is
+[`lean/Sturmian/Coprime.lean`](lean/Sturmian/Coprime.lean): seven proved declarations with no
+new axiom and no `sorry`. The development still has exactly one axiom, Ridout's theorem.
+Appendix C of the manuscript states the coverage result by result, and the manuscript is not
+described as formally verified beyond that inventory.
 
 The original documentation below is retained as a historical record of the earlier version.
 Its theorem numbering, scope statements, and verification claims describe that version;
