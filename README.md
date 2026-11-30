@@ -14,13 +14,15 @@ Collatz-specific work lives in its own repositories:
 | Title | DOI | Code | Scope | Status |
 |---|---|---|---|---|
 | Exact 2-Adic Irrationality Exponents and the Critical Sturmian Realizer Edge of the 3x + 1 Map | [10.5281/zenodo.24426774](https://doi.org/10.5281/zenodo.24426774) (version) | [`papers/exact-2adic-sturmian-realizer-edge`](papers/exact-2adic-sturmian-realizer-edge) | exact 2-adic irrationality exponents; Sturmian realizer edge; synthesis | deposited 2026-11-21 |
-| Transcendence of the 3x+1 conjugacy map on Sturmian words | [10.5281/zenodo.23210794](https://doi.org/10.5281/zenodo.23210794) (concept) | [`papers/sturmian-transcendence`](papers/sturmian-transcendence) | 2-adic transcendence; Sturmian words; Ridout | deposited 2026-10-07 |
+| Irrationality Exponents and Transcendence of the 3x+1 Conjugacy Map on Sturmian Words | [10.5281/zenodo.24696048](https://doi.org/10.5281/zenodo.24696048) | [`papers/sturmian-transcendence`](papers/sturmian-transcendence) | 2-adic irrationality exponents; Sturmian words; transcendence | Zenodo deposit; [Hexagon 2611.00108](https://hexagonmath.org/2611.00108) v3 awaiting moderator approval (2026-11-30) |
 | The 3x+1 conjugacy map sends every Sturmian word to an irrational 2-adic integer | [10.5281/zenodo.23108370](https://doi.org/10.5281/zenodo.23108370) (version; concept [22920055](https://doi.org/10.5281/zenodo.22920055)) | with the deposit; primitives in [`lib/`](lib) | 2-adic irrationality; Sturmian words | deposited 2026-10-02 |
 | A δ²–L³ Sensitivity Law for Finite-Window Weil Positivity, with a Function-Field Control of the Connes–van Suijlekom Pipeline | [10.5281/zenodo.23195177](https://doi.org/10.5281/zenodo.23195177) (version) | [github.com/innerlightr-wq/weil-window-control](https://github.com/innerlightr-wq/weil-window-control) | Weil positivity on finite windows; function-field control | deposited 2026-10-06 |
 | Riemann Hypothesis: The Weil Enforcer in Audit Coordinates | [10.5281/zenodo.21115524](https://doi.org/10.5281/zenodo.21115524) (version) | — | Weil positivity, audit coordinates | deposited 2026-07-01 |
 | The Partition Potential and the Laguerre Tower: An Exact Derivative–Response Witness | [10.5281/zenodo.21108392](https://doi.org/10.5281/zenodo.21108392) (version) | — | Laguerre tower; derivative-response witness | deposited 2026-07-01 |
 
-Every DOI above was resolved against the Zenodo API and its title checked before listing.
+Publication details are recorded in each paper's folder. The latest Sturmian manuscript is
+[Version 3](papers/sturmian-transcendence/v3/README.md); its submitted single-file TeX source
+is included there. The Hexagon status above is recorded as of 30 November 2026.
 
 > **Row 1 is a synthesis, not a replacement.** *Exact 2-Adic Irrationality Exponents and the
 > Critical Sturmian Realizer Edge* consolidates the Sturmian–Mahler, transcendence,
@@ -67,7 +69,9 @@ python3 lib/tests/test_ntlib.py          # 23 library tests                     
 cd papers/sturmian-transcendence/verification && python3 rev_main.py   # Appendix B   7 s
 ```
 
-The full verification suite of every paper in this repository runs in about 11 seconds.
+These commands run the existing library and earlier Sturmian verification suite. See the
+[Version 3 record](papers/sturmian-transcendence/v3/README.md) for the scope of the newly
+added submission files.
 
 ## License
 

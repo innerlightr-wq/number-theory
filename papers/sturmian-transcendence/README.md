@@ -1,3 +1,47 @@
+# Irrationality Exponents and Transcendence of the 3x+1 Conjugacy Map on Sturmian Words
+
+**Elias De Jesús · Version 3 · November 2026**
+
+- **Zenodo:** [10.5281/zenodo.24696048](https://doi.org/10.5281/zenodo.24696048).
+- **Hexagon:** [hexagon:2611.00108](https://hexagonmath.org/2611.00108).
+  Version 3 has been submitted and is **awaiting moderator approval**, as of 30 November 2026.
+- **Submitted source:** [`v3/submission/hexagon_v3.tex`](v3/submission/hexagon_v3.tex).
+  The bibliography is embedded; no companion bibliography file is required.
+- **Version details and citation:** [`v3/README.md`](v3/README.md).
+
+## What Version 3 adds
+
+Version 3 integrates the irrationality-exponent results: for characteristic Sturmian
+conjugacy values, finiteness of the 2-adic irrationality exponent is equivalent to bounded
+partial quotients of the slope. It gives two-sided bounds, exact values in specified regions,
+and stronger corollaries for the single-place transcendence argument.
+
+The revision derives coprimality and height control from López–Stoll's determinant
+identities, corrects attribution and proof details, and withdraws the earlier claim about
+combinations of consecutive Hensel truncations failing to cross the Ridout threshold.
+Computational material and the statement-by-statement Lean coverage inventory are in
+appendices.
+
+## Citation
+
+De Jesús, Elias. (2026). *Irrationality Exponents and Transcendence of the 3x+1 Conjugacy Map
+on Sturmian Words*. Zenodo. https://doi.org/10.5281/zenodo.24696048
+
+## Repository versions
+
+The current submission is in [`v3/`](v3/). The existing `paper/`, `verification/`, and
+`lean/` directories are retained from the earlier repository snapshot. The additional
+Version 3 verification scripts, research reports, and Lean changes from the author's local
+research branch are not included in this publication update. Appendix C of the current
+manuscript states the formalization's coverage.
+
+The original documentation below is retained as a historical record of the earlier version.
+Its theorem numbering, scope statements, and verification claims describe that version;
+consult Version 3 for the corrected statements.
+
+<details>
+<summary>Historical documentation for the earlier version</summary>
+
 # Transcendence of the 3x+1 conjugacy map on Sturmian words
 
 **Concept DOI:** [10.5281/zenodo.23210794](https://doi.org/10.5281/zenodo.23210794) ·
@@ -344,3 +388,5 @@ lake env lean scripts/AxiomAudit.lean > AXIOM_AUDIT.txt
 ## License
 
 Paper and documentation CC BY 4.0; code MIT. See the repository root.
+
+</details>
