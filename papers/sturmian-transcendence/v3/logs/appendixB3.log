@@ -1,0 +1,18 @@
+(a) depth identity lcp(c_gamma, W^oo) = q_{k+1}+q_k-2 vs the -1 variant
+    golden [0;(1)]     17 levels
+    sqrt2-1 [0;(2)]    9 levels
+    [0;(5,1)]          7 levels
+    log_3 2            4 levels
+    total levels = 37;  -2 formula holds at 37/37;  -1 variant holds at 0/37
+    => the -1 variant FAILS at 37/37.  The manuscript says 'failing at 0 of 46'.
+
+(b) the silver limit
+    1+sqrt2       = 2.414213562373095048801688724209698078570  -> 2.414214 to 6 dp : True
+    1+sqrt2+1     = 3.414213562373095048801688724209698078570  (what the manuscript prints as equal to 2.414214)
+    the limit of w_sh at gamma = sqrt2-1 is Lambda = 1+sqrt2 = 2.414214
+
+(c) [0;(5,1)] : the ratio q_{k+1}/q_k has TWO subsequential limits
+    late ratios: [5.8541, 1.17082, 5.8541, 1.17082, 5.8541, 1.17082]
+    liminf = 1.17082   limsup = 5.8541
+    exact: roots of t^2-5t-5=0 give 5.8541 and 1+1/t = 1.17082
+    so 5.85410 is the LIMSUP, not a limit; the other subsequence tends to 1.17082.

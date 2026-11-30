@@ -30,6 +30,8 @@ run review_check.py       # the three reviewer counterexamples, reproduced indep
 run sign_check2.py        # what governs sgn(Delta_k): p_k/q_k vs BETA, not vs gamma
 run oddindex.py           # the general coprimality from Lopez-Stoll via an odd-index CF
 run boundary.py           # the noble boundary table from certified constants
+run appendixB3.py         # the three numeric reports in Appendix B.3 (depth variant, silver
+                          #   limit, the two subsequential limits at [0;(5,1)])
 run falsify_gcd.py        # section 5: falsification sweep (slowest; ~minutes)
 echo
 echo "All logs in $OUT"

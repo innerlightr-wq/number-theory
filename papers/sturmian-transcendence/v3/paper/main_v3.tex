@@ -78,7 +78,8 @@ The engine is L\'opez--Stoll's $2$-adic determinant identity, transported across
 passage from the mechanical word $1c_\gamma$ to $c_\gamma$. The approximants
 $S_k=\PH(W_k^{\infty})$ attached to the convergents are then already in lowest terms, with reduced
 denominator exactly $|2^{q_k}-3^{p_k}|$; their approximation depth is exactly $q_k+q_{k+1}-2$ and
-their adjacent determinant exactly $2^{q_k+q_{k+1}-2}$. Coprimality of numerator and denominator is
+the absolute value of their adjacent determinant exactly $2^{q_k+q_{k+1}-2}$. Coprimality of
+numerator and denominator is
 thus a consequence of the inherited determinant, and it gives
 $\log_2 H(S_k)=\Av\,q_k+O(\log q_k)$ at every slope.
 
@@ -214,8 +215,8 @@ $\lambda=\liminf_k q_{k+1}/q_k$, $\Lambda=\limsup_k q_{k+1}/q_k$ and $\mut=1+\om
 For coprime $0<p<q$ and every cyclic rotation $w$ of the Christoffel word $\Xqp$,
 $\gcd(c_w,2^{q}-3^{p})=1$. Consequently the reduced denominator of $\PH(W_k^{\infty})$ is exactly
 $|2^{q_k}-3^{p_k}|$ and $\log_2 H(\PH(W_k^{\infty}))=\Av q_k+O(\log q_k)$ at every slope
-(Corollary~\ref{cor:height}), and the adjacent determinant of these approximants is exactly
-$2^{q_k+q_{k+1}-2}$ (Proposition~\ref{prop:depth2}).
+(Corollary~\ref{cor:height}), and the absolute value of the adjacent determinant of these
+approximants is exactly $2^{q_k+q_{k+1}-2}$ (Proposition~\ref{prop:depth2}).
 \end{theorem}
 
 \begin{theorem}[Dichotomy; Theorem~\ref{thm:dichotomy}]\label{thm:dichintro}
@@ -259,14 +260,16 @@ exponent bounds themselves need no effectivity.
 Theorem~\ref{thm:main} and Corollary~\ref{cor:uncond} answer problem~(3) of \cite[\S12]{DJirr}
 --- ``is $\PH(1c_\beta)$, or $\PH(1c_\gamma)$ for a given irrational $\gamma$, transcendental
 over $\Q$?'' --- for every irrational $\gamma<\gs$, the resonance slope $\gamma=\beta$ included.
-Problem~(2) of \cite[\S12]{DJirr} is a different and more demanding question: it asks for an
-\emph{effective} $\mu<\infty$ and $C>0$ with $|\PH(1c_\gamma)-y|_2\ge C|y|^{-\mu}$ for all
-\emph{integers} $y\ge1$. A finite measure against all rationals does restrict to integers, an
-integer being a rational of height itself, so Theorem~\ref{thm:dichotomy} yields such a bound for
-every bounded-type slope --- but \emph{ineffectively}, with an exponent far from the optimal $2$,
-and with nothing at $\gamma=\beta$, where finiteness is itself tied to the unknown boundedness of
-the partial quotients of $\log_2 3$. The effective bound is due to \cite{Houze26}; see
-\S\ref{ss:integer}.
+Two integer-target questions must be kept apart. Problem~(2) of \cite[\S12]{DJirr} asks for the
+\emph{existence} of $\mu<\infty$ and $C>0$ with $|\PH(1c_\gamma)-y|_2\ge C|y|^{-\mu}$ for all
+\emph{integers} $y\ge1$; it does not ask for effective constants. \cite[Open Problem 2]{DJedge}
+asks for an \emph{effective} bound. A finite approximation measure against all rationals restricts
+automatically to integer targets, an integer being a rational of height itself, so
+Theorem~\ref{thm:dichotomy} \emph{partially answers the existential question}, for the
+bounded-type slopes it covers --- with constants that are in general ineffective. It does not
+answer it at $\gamma=\beta$, where finiteness would itself require the partial quotients of
+$\log_2 3$ to be bounded, which is unknown. The effective question is untouched here; see
+\S\ref{ss:integer} and \cite{Houze26}.
 
 \subsection{Non-claims}\label{ss:nonclaims}
 Stated plainly, so that the scope is not inferred from the title. This paper does \emph{not} bear on
@@ -280,9 +283,11 @@ one word by shifting, namely $\{\{m\gamma\}:m\in\Z\}$ (\S\ref{ss:intercepts}). I
 Theorem~\ref{thm:main} gives under its hypothesis~\eqref{eq:T}, and $\gs$ is sufficient, not
 necessary: slopes above $\gs$ with large partial quotients still satisfy \eqref{eq:T}
 (\S\ref{ss:aboveg}). It says nothing about intercepts other than $0$ beyond \S\ref{ss:intercepts},
-and nothing \emph{effective} about approximation by \emph{integers}: that is problem~(2) of
-\cite[\S12]{DJirr}, and while the bounded-type results here restrict to integers automatically,
-they do so only ineffectively and not at the resonance slope (\S\ref{ss:integer}). No claim of priority is made over \cite{Allikvere26} or
+and it does not establish or improve any \emph{effective} integer-target bound: that is
+\cite[Open Problem 2]{DJedge}. The bounded-type results do restrict to integer targets
+automatically, which partially answers the existential problem~(2) of \cite[\S12]{DJirr} for the
+slopes they cover, but with ineffective constants and with nothing at the resonance slope
+(\S\ref{ss:integer}). No claim of priority is made over \cite{Allikvere26} or
 \cite{Cassidy26}; see \S\ref{ss:priority} and \S\ref{sec:related}.
 
 \subsection{Epistemic tiers}\label{ss:tiers}
@@ -385,11 +390,16 @@ Lean~4 formalization \cite{DJlean}. The transcendence conclusion itself, for
 $\gamma<0.791798\ldots$, is contained in \cite[Theorem 4.4]{Allikvere26}.
 
 Three ingredients are the author's \emph{prior} work. They are quoted here with exact locators and
-are not claimed as new: the depth law at both convergent parities is \cite[Theorem 8.3]{DJirr}
-(used in \S\ref{sec:parity}, and see Remark~\ref{rem:depthfromP1}); the height bound
-$c_W\le3\ell\max(2^{\ell},3^{k})$ for cyclic permutations of standard words is
-\cite[Lemma 10.4]{DJirr} (Proposition~\ref{prop:height}); and the transfer identities are
-\cite[Corollaries 7.1 and 8.8]{DJirr} (equation~\eqref{eq:affine}). Everything else is inherited:
+are not claimed as new, and two of the three are in turn inherited from \cite{LS09}. Both
+branches of the depth law for the mechanical shadows follow from L\'opez--Stoll's corrected
+approximants, \cite[eq.~(9) and Lemma 21]{LS09}; \cite[Theorem 8.3]{DJirr} gives a direct
+derivation in accelerated-word coordinates, which is the form used in \S\ref{sec:parity} (see
+Remark~\ref{rem:depthfromP1}). The height bound $c_W\le3\ell\max(2^{\ell},3^{k})$ for cyclic
+permutations of standard words is \cite[Lemma 10.4]{DJirr} (Proposition~\ref{prop:height}). The
+affine transfer identities are already recorded in \cite[p.~144]{LS09}, in the $2$-adic
+normalisation and for every irrational slope; \cite[Corollaries 7.1 and 8.8]{DJirr} re-derives
+them, and here they transfer the conclusions between the corresponding words
+(equation~\eqref{eq:affine}). Everything else is inherited:
 in particular the isometry is \cite{BL96}, the periodic shadows and their approximation depths are
 \cite[Theorem 1]{LS09}, the term-size estimate is \cite[Lemma 43, \S11]{LS21}, the $\ice$ formula
 and its floor are \cite[\S4.2]{BHZ06}, and the threshold is \cite[Theorem 1.3]{BK18}. Where we
@@ -563,9 +573,13 @@ For the characteristic Sturmian sequence of slope $\alpha=[0;a_1,a_2,\dots]$,
 \]
 \end{proposition}
 
-\begin{remark}[The $c_\gamma$ depth from {\cite[Theorem 8.3]{DJirr}}]\label{rem:depthfromP1}
-The depth $q_{n+1}+q_n-2$ of Proposition~\ref{prop:icefla} can be read off the author's depth law
-for $1c_\gamma$. Let $w_n$ be the periodic word attached to the convergent $p_n/q_n$ as in
+\begin{remark}[The $c_\gamma$ depth from the mechanical depth law]\label{rem:depthfromP1}
+The depth $q_{n+1}+q_n-2$ of Proposition~\ref{prop:icefla} can be read off the depth law for
+$1c_\gamma$, whose two branches follow from \cite[eq.~(9) and Lemma 21]{LS09} and which
+\cite[Theorem 8.3]{DJirr} derives directly in accelerated-word coordinates. The two statements are
+related but distinct and their conventions are not interchangeable: the mechanical law is about
+$\lcp(1c_\gamma,w_n^{\infty})$ at the periodic words $w_n$, whereas
+Proposition~\ref{prop:icefla} is about the characteristic prefix and gives $q_{n+1}+q_n-2$. Let $w_n$ be the periodic word attached to the convergent $p_n/q_n$ as in
 \cite[\S8]{DJirr}. Then \cite[Theorem 8.3]{DJirr} gives
 $\lcp(1c_\gamma,w_n^{\infty})=q_n+q_{n+1}-1$ for $n$ odd. Since $c_\gamma=\sigma(1c_\gamma)$
 and the two words agree in their first letter, shifting removes exactly one position from the common
@@ -802,11 +816,12 @@ algebraic or simultaneously transcendental; the same holds for every $\PH(\sigma
 $3^{k_m(v)}\PH(v)-3^{k_m(w)}\PH(w)=c_m(w)-c_m(v)$. This proves Theorem~\ref{thm:main}. \qed
 
 \medskip
-The identity \eqref{eq:affine} is not new. \cite[Lemma 37]{LS21} (equivalently
-\cite[Lemma 25]{LS21}) gives $\PH_{\R}(0c_\alpha)=3\PH_{\R}(1c_\alpha)+1$ in the \emph{real}
-normalisation for $\alpha>\beta$, and the $2$-adic form used here, valid for every irrational
-slope, is the author's prior work \cite[Corollaries 7.1 and 8.8]{DJirr}. What this paper adds is
-only the observation that, being $\Q$-affine, it carries transcendence along the shift orbit. We verified
+The identity \eqref{eq:affine} is not new. It is already recorded, in the $2$-adic normalisation
+and for every irrational slope, on \cite[p.~144]{LS09}; \cite[Corollaries 7.1 and 8.8]{DJirr}
+re-derives it in accelerated-word coordinates, and \cite[Lemma 37]{LS21} (equivalently
+\cite[Lemma 25]{LS21}) gives the corresponding \emph{real} statement
+$\PH_{\R}(0c_\alpha)=3\PH_{\R}(1c_\alpha)+1$ for $\alpha>\beta$. What this paper adds is only the
+observation that, being $\Q$-affine, it carries transcendence along the shift orbit. We verified
 \eqref{eq:affine} exactly modulo $2^{400}$ at three slopes (Appendix~\ref{app:verif}).
 
 \subsection{Proof of Theorem~\ref{thm:quant}}\label{ss:proofquant}
@@ -844,7 +859,8 @@ converge: that would need a matching \emph{lower} bound on $\log_2H(R_j)$, which
 
 \begin{proof}
 $e=2\Av+\kappa/2$ lies strictly between $\max(2\Av,2)$ and $\ice=2\Av+\kappa$, so it is admissible,
-and $e/\Av=2+\kappa/(2\Av)=1+\delta$ with $\delta$ as stated. The error in \eqref{eq:wtilde} is
+and $e/\Av=2+\kappa/(2\Av)=2+\delta$ with $\delta$ as stated, so that
+$1+\widetilde w_j\to e/\Av=2+\delta$ and hence $\widetilde w_j\to1+\delta$. The error in \eqref{eq:wtilde} is
 computed directly from its own denominator, with no reference to the true height: putting
 $B_j:=\log_2(3\ell_j)+\log_2 3$,
 \[
@@ -910,8 +926,9 @@ is phrased in terms of $\PH(c_\gamma)$, $\PH(1c_\gamma)$ and $\PH(0c_\gamma)$.
 
 It is natural to try to run \S\ref{sec:main} directly on $1c_\gamma$, the word whose $\PH$-value is
 the object of \cite{DJirr} and of the realizer problem of \cite{DJedge}. That fails, and the failure
-is not an artifact. By the depth law of \cite[Theorems 5.3 and 8.3]{DJirr} --- the author's prior work, and the
-one place where both convergent parities are computed exactly --- the length-$q_n$ prefix of
+is not an artifact. By the depth law for $1c_\gamma$ --- both of whose branches follow from
+\cite[eq.~(9) and Lemma 21]{LS09}, and which \cite[Theorems 5.3 and 8.3]{DJirr} derives directly in
+accelerated-word coordinates --- the length-$q_n$ prefix of
 $1c_\gamma$ has prefix power exactly $1$ at every \emph{even} $n$, whereas at odd $n$ it is
 $(q_n+q_{n+1}-1)/q_n$. Consequently
 \begin{equation}\label{eq:parity}
@@ -950,8 +967,8 @@ conclusion back to $1c_\gamma$ and $0c_\gamma$ through \eqref{eq:affine}. The tr
 in the limit: a shadow $R=u/v$ of $\PH(c_\gamma)$ with depth $D$ and odd $v$ becomes $2R=2u/v$ for
 $0c_\gamma$ and $(2R-1)/3=(2u-v)/(3v)$ for $1c_\gamma$, each with depth exactly $D+1$, each with
 odd denominator, and with height cost only $\log_2 H+1$, respectively $\log_2 H+\log_2 3$. Since
-$\log_2 H(R_j)\asymp\Av\ell_j\to\infty$, the limit in \eqref{eq:wj} is unchanged for all three
-words. In our sweep over every prefix length $\ell<900$ of $1c_\gamma$, no other prefix family repairs
+$\log_2 H(R_j)\to\infty$, these bounded height costs preserve the asymptotic lower bound in
+\eqref{eq:wj} for all three words. In our sweep over every prefix length $\ell<900$ of $1c_\gamma$, no other prefix family repairs
 the parity loss.
 
 
@@ -1689,14 +1706,21 @@ every slope. The exponent is exact on \eqref{eq:region}. What is missing is a \e
 bound on $\mut$ in the region where $1+F(\lambda)>\Theta$; the natural repair is a denser family of
 approximants with heights interleaving the $h_k$, which would shrink the numerator of the growth
 term, and \cite[\S7.6]{DJexp} reports that the largest such family of periodized factors of
-$c_\gamma$ does not suffice at $[0;1,3,\overline1]$. Note that this region is not the noble locus:
-by Corollary~\ref{cor:nonnoble} below, nobleness is exactly what governs \emph{transcendence},
-while \eqref{eq:region} governs \emph{exactness}, and the slope $[0;1,10,\overline2]$ separates
-them. Arbitrary intercepts remain open
-(\S\ref{ss:intercepts}), as does the integer target (\S\ref{ss:integer}); nothing here bears on
-either, and in particular nothing here improves the effective integer-target bounds of
-\cite{Houze26} or the bounds reported by \cite{Weaver26}, or says anything about divergent $3x+1$
-orbits.
+$c_\gamma$ does not suffice at $[0;1,3,\overline1]$. Note that this region is not the noble locus, and the two conditions govern different things.
+What nobleness governs is the \emph{reach of the criterion used here}: by
+Corollary~\ref{cor:nonnoble}, \eqref{eq:T} holds for every non-noble slope, and among noble slopes
+it holds precisely when $\gamma<\gs$. Condition \eqref{eq:region} governs \emph{exactness} of the
+exponent, and the slope $[0;1,10,\overline2]$ lies on opposite sides of the two. Neither condition
+is a statement about transcendence in general: that is settled for every Sturmian word of every
+slope and intercept by \cite[Theorem 5.4]{Allikvere26}, by a different route (\S\ref{ss:intercepts},
+Question~\ref{q:subspace}).
+
+Arbitrary intercepts remain open for the method of this paper (\S\ref{ss:intercepts}), though the
+transcendence question there is settled in \cite{Allikvere26}. For the integer target
+(\S\ref{ss:integer}) the bounded-type results here do give an ineffective bound, by restriction
+from the rationals; what this paper does not do is establish or improve the \emph{effective}
+integer-target bounds of \cite{Houze26} or those reported by \cite{Weaver26}. Nothing here says
+anything about divergent $3x+1$ orbits.
 
 
 \section{Scope and open problems}\label{sec:scope}
@@ -1777,33 +1801,43 @@ prime $2$ buys no unit of exponent --- and it is the one an argument over $\{\in
 be in a position to attack.
 
 \subsection{The integer target}\label{ss:integer}
-A different and more demanding question is attached to the realizer problem of \cite{DJedge}: an
-effective bound $|\cdot|_2\ge C\,y^{-\mu}$ against positive \emph{integers} $y$, which by
-\cite[Proposition 7.2]{DJedge} is equivalent to a sublinear zero-run law on the Hensel digits.
+Two questions are attached to the realizer problem, and they differ in exactly one respect.
+Problem~(2) of \cite[\S12]{DJirr} asks for the \emph{existence} of $\mu<\infty$ and $C>0$ with
+$|\cdot|_2\ge C\,y^{-\mu}$ against positive \emph{integers} $y$; \cite[Open Problem 2]{DJedge} asks
+for an \emph{effective} such bound. For a fixed $\mu>1$, \cite[Proposition 7.2]{DJedge} shows the
+bound equivalent to a \emph{linear zero-run bound with coefficient strictly less than one} on the
+Hensel digits, namely
+\[
+  \ell(k)\ \le\ \Bigl(1-\frac1\mu\Bigr)k+O(1) ;
+\]
+that is a linear bound with slope $1-1/\mu<1$, and it does \emph{not} assert $\ell(k)=o(k)$.
 Theorem~\ref{thm:liouville} does not obstruct it: the shadows all have large odd denominators ---
 $2^{\ell}-3^{k}=\pm1$ only for $(\ell,k)\in\{(1,1),(2,1),(3,2)\}$, by an elementary argument ---
 so none is an integer, and \emph{this construction} does not establish an integer Liouville
 property. The denominators of one approximating family do not control all integer approximants, so
-nothing is concluded either way.
+nothing is concluded either way --- and in particular an infinite rational approximation exponent
+does not exclude a finite positive-integer bound.
 
-Two remarks on what the bounded-type results do and do not give here. A finite measure against all
-rationals restricts automatically to integers, an integer $y$ being a rational of height $y$: so
-Theorem~\ref{thm:Bstar} and Theorem~\ref{thm:dichotomy} do yield
+What the bounded-type results give, and what they do not. A finite measure against all rationals
+restricts automatically to integers, an integer $y$ being a rational of height $y$: so
+Corollary~\ref{thm:Bstar} and Theorem~\ref{thm:dichotomy} do yield
 $|\PH(c_\gamma)-y|_2\ge C\,y^{-\mu}$ for every bounded-type $\gamma$ and every $\mu$ above the
-threshold there. That bound is \emph{ineffective}, its exponent is far from $2$, and it is silent
-at $\gamma=\beta$, where finiteness is tied to the unknown boundedness of the partial quotients of
-$\log_2 3$. What problem~(2) asks for is an \emph{effective} bound, and that is what
-\cite{Houze26} supplies at the critical slope, with exponent $2$, while \cite{Weaver26} reports
-finite bounds at every intercept and stronger ineffective exponents. Nothing in this paper improves
-either, and nothing here bears on the convergence of the $3x+1$ map on the positive integers.
+threshold there. That \emph{partially answers the existential} problem~(2) of \cite[\S12]{DJirr},
+for the slopes covered. The constants are in general ineffective, the exponent is far from $2$, and
+the statement is silent at $\gamma=\beta$: finiteness there would itself need the partial quotients
+of $\log_2 3$ to be bounded, which is unknown, so the bounded-type argument establishes nothing at
+the critical slope. The \emph{effective} question, \cite[Open Problem 2]{DJedge}, is untouched by
+anything in this paper.
 
-So the status of problem~(2) is not simply ``open''. At the critical slope and intercept $0$ it is
-answered, effectively and with exponent $2$, by \cite{Houze26}; at every intercept there are the
-bounds reported by \cite{Weaver26}. We have not inspected either proof, and we record them as
-source-reported. What remains open here is what this paper's methods could contribute: an effective
-integer bound at a general slope, and any improvement on exponent $2$ at $\gamma=\beta$. The
-equivalence with a sublinear zero-run law on the Hensel digits, \cite[Proposition 7.2]{DJedge},
-remains the sharpest reformulation we know.
+So the status is not simply ``open''. At the critical slope and intercept $0$ an effective bound
+with exponent $2$ is reported by \cite{Houze26}; at every intercept there are the bounds reported
+by \cite{Weaver26}, with stronger ineffective exponents. We have not inspected either proof, and we
+record them as source-reported and outside the dependencies of anything proved here; we also make
+no optimality claim for the exponent $2$, a rational-approximation threshold being no evidence of
+optimality for positive-integer approximation. What remains open, and what this paper does not
+address, is an effective integer bound at a general slope. The equivalence with a linear zero-run
+bound of coefficient strictly less than one, \cite[Proposition 7.2]{DJedge}, remains the sharpest
+reformulation we know.
 
 \subsection{The real place, and a remark of L\'opez and Stoll}\label{ss:realplace}
 \begin{remark}\label{rem:real}
@@ -1864,8 +1898,8 @@ single place $2$ cannot reach.
 
 On the archimedean side the analogous programme is well developed: Ferenczi--Mauduit \cite{FM97},
 Adamczewski--Bugeaud \cite{AB07}, and for Hecke--Mahler values Bugeaud--Laurent
-\cite{BugeaudLaurent23}. As explained in \S\ref{ss:notcor}, the hypotheses of these results are on a
-digit expansion and our object does not satisfy them.
+\cite{BugeaudLaurent23}. As explained in \S\ref{ss:notcor}, the hypotheses of these
+results are on a digit expansion, and those hypotheses have not been established for this object.
 
 \section*{Version history}
 \textbf{Version 1} (October 2026): the Ridout route, Theorems~\ref{thm:quant}--\ref{thm:main} and
@@ -1895,8 +1929,10 @@ false, and Remark~\ref{rem:sunit} now gives both an explicit crossing and the st
 identity and the subcriticality of the truncations themselves are unaffected.
 
 \emph{Corrected.} The sign of the reduced numerator in Proposition~\ref{prop:depth2}: the
-unsigned form is wrong whenever $2^{q_k}<3^{p_k}$, which happens infinitely often, and at
-$\gamma=\beta$ at every other level (Remark~\ref{rem:sign}). The proof of
+unsigned form is wrong whenever $2^{q_k}<3^{p_k}$, i.e.\ whenever $p_k/q_k>\beta$. So for
+$\gamma>\beta$ the denominator is eventually negative, for $\gamma<\beta$ eventually positive, and
+at $\gamma=\beta$ it alternates with the parity of the convergent, so that there the unsigned form
+fails at every other level (Remark~\ref{rem:sign}). The proof of
 Proposition~\ref{prop:Sk}, which requires the two-case calculation, since $v_k$ is the length-$q_k$
 prefix of $1c_\gamma$ only at upper convergents. The description of the region
 \eqref{eq:region}, which is \emph{not} a condition on the tail of the continued fraction:
@@ -2157,9 +2193,10 @@ valuation $q_9+q_{10}-2=25\,779$ is Proposition~\ref{prop:depth2}. The digits at
 What this proves, and all that it proves, is the following. The Hensel digit word of
 $\PH(c_\beta)$ is \textbf{not Sturmian} --- a Sturmian word has exactly $n+1$ factors of length
 $n$, and $2048\ne12$ --- and it admits no complexity bound $Cn$ with $C<2048/11=186.2\ldots$. So
-the Hensel-digit hypotheses of the criteria recalled in \S\ref{ss:notcor} are not met at any
-length tested, by a wide margin --- though they are not \emph{disproved} either, which is why
-\S\ref{ss:notcor} claims only that they have not been established. From
+the Hensel-digit hypotheses of the criteria recalled in \S\ref{ss:notcor} have not been
+established for this object, and nothing in the census at any tested length is compatible with
+them --- but the census does not \emph{disprove} an asymptotic complexity hypothesis with a larger
+constant, which is why \S\ref{ss:notcor} claims only non-establishment. From
 $n=12$ the census falls short of $2^{n}$, and the shortfalls $4$, $316$, $3325$ sit close to the
 figures $2^{n}e^{-W/2^{n}}=7.6$, $352.7$, $3399.7$ that a sequence indistinguishable from random
 would give over $W=25\,779-n+1$ windows; that is consistent with full complexity, though
@@ -2244,15 +2281,19 @@ $N=3,5,10,40,160,640,2560$ --- bounded, as claimed. The crossover $C_N>3^{N}$ fi
 
 \emph{Depth identity and heights.} For the prefixes of $c_\gamma$ at the convergent lengths,
 $\lcp(c_\gamma,W^{\infty})=q_{k+1}+q_k-2$ was confirmed at $46$ of $46$ levels across four slopes
-(golden $19$, $\sqrt2-1$ $11$, $[0;5,1,5,1,\dots]$ $9$, $\log_3 2$ $7$), the variant with $-1$
-failing at $0$ of $46$. The bound $c_W\le3\ell\max(2^{\ell},3^{k})$ and the bound \eqref{eq:hbound}
+(golden $19$, $\sqrt2-1$ $11$, $[0;5,1,5,1,\dots]$ $9$, $\log_3 2$ $7$); the variant with $-1$ in
+place of $-2$ therefore holds at $0$ of $46$, i.e.\ fails at all $46$. The bound $c_W\le3\ell\max(2^{\ell},3^{k})$ and the bound \eqref{eq:hbound}
 each held at $46$ of $46$ levels, checked for these prefixes directly rather than by analogy.
 
 \emph{Trend of $\wsh$.} The single-level exponents increase towards the predicted limit
 $\ice/\Av-1$: for the golden slope $1.5654,1.5853,1.5977,1.6028,1.6102,1.6122,1.6151,1.6158,1.6169$
 at $k=12,\dots,20$ against the limit $\varphi=1.618034$; for $\sqrt2-1$ to $2.41407$ against
-$1+\sqrt2+1=2.414214$; for $[0;5,1,5,1,\dots]$ to $5.853$ against $5.854$; and at $\gamma=\log_3 2$
-all seven computed levels have $\wsh>1$, reaching $23.274$.
+$1+\sqrt2=2.414214$; for $[0;5,1,5,1,\dots]$ the ratios $q_{k+1}/q_k$ do not converge --- they
+oscillate between $t=(5+\sqrt{45})/2=5.85410\ldots$, the positive root of $t^{2}-5t-5=0$, and
+$1+1/t=1.17082\ldots$, so that $\liminf=1.17082\ldots$ and $\limsup=5.85410\ldots$ --- and along
+the larger-ratio subsequence
+$\wsh$ rises to $5.853$ against that $\limsup$ of $5.854$; and at $\gamma=\log_3 2$ all seven
+computed levels have $\wsh>1$, reaching $23.274$.
 
 \emph{Boundary, both sides.} On noble slopes, where $\ice=1+\varphi$ exactly and the margin is
 smallest. The slopes are the exact quadratic irrationals named in the first column, and $\Av$ and
