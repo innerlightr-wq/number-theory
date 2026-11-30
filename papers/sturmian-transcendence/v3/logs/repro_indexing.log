@@ -1,0 +1,22 @@
+continued fraction of gamma from exact floors: [0, 1, 4, 2, 1, 4, 2, 1, 4, 2, 1, 4, 2]    (expect [0,1,4,2,1,4,2,...])
+convergents p_k/q_k: ['0/1', '1/1', '4/5', '9/11', '13/16', '61/75', '135/166', '196/241', '919/1130']
+levels with q in {74,75}: [(61, 75)]
+
+the convergent at this level is 61/75  (the brief says 61/75, not 74)
+
+j>=0 word: length 75,  ones = 60,  first 12 = [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1]
+j>=1 word: length 75, ones = 61, first 12 = [1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1]
+the j>=0 word is the j>=1 word with a 0 prepended: True
+
+j>=0 (published script):  ones kappa = 60
+   c_W      = 110964301988612985718955580290
+   2^75 - 3^60 = -42391120496284340557132723633
+   gcd      = 10177
+
+j>=1 (standard c_gamma):  ones kappa = 61
+   c_W      = 166446471872385410057014225219
+   2^75 - 3^61 = -127173437046716747585721590035
+   gcd      = 1
+
+RESULT: wrong indexing gcd = 10177   correct indexing gcd = 1
+brief's claim (60 ones / gcd 10177 vs 61 ones / gcd 1): True

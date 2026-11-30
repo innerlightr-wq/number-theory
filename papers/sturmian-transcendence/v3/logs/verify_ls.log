@@ -1,0 +1,70 @@
+
+[0;(1)]:  levels k=2..15, q_K=987
+   k= 2 q_k=    2 q_k+1=    3  v2(det)=    3  q_k+q_k+1-2=    3  |det|=2^e exactly: True
+   k= 3 q_k=    3 q_k+1=    5  v2(det)=    6  q_k+q_k+1-2=    6  |det|=2^e exactly: True
+   k= 4 q_k=    5 q_k+1=    8  v2(det)=   11  q_k+q_k+1-2=   11  |det|=2^e exactly: True
+   k= 5 q_k=    8 q_k+1=   13  v2(det)=   19  q_k+q_k+1-2=   19  |det|=2^e exactly: True
+   k=14 q_k=  610 q_k+1=  987  v2(det)= 1595  q_k+q_k+1-2= 1595  |det|=2^e exactly: True
+
+[0;(1,4,2)]:  levels k=2..8, q_K=1130
+   k= 2 q_k=    5 q_k+1=   11  v2(det)=   14  q_k+q_k+1-2=   14  |det|=2^e exactly: True
+   k= 3 q_k=   11 q_k+1=   16  v2(det)=   25  q_k+q_k+1-2=   25  |det|=2^e exactly: True
+   k= 4 q_k=   16 q_k+1=   75  v2(det)=   89  q_k+q_k+1-2=   89  |det|=2^e exactly: True
+   k= 5 q_k=   75 q_k+1=  166  v2(det)=  239  q_k+q_k+1-2=  239  |det|=2^e exactly: True
+   k= 7 q_k=  241 q_k+1= 1130  v2(det)= 1369  q_k+q_k+1-2= 1369  |det|=2^e exactly: True
+
+[0;(1,2)]:  levels k=2..11, q_K=780
+   k= 2 q_k=    3 q_k+1=    4  v2(det)=    5  q_k+q_k+1-2=    5  |det|=2^e exactly: True
+   k= 3 q_k=    4 q_k+1=   11  v2(det)=   13  q_k+q_k+1-2=   13  |det|=2^e exactly: True
+   k= 4 q_k=   11 q_k+1=   15  v2(det)=   24  q_k+q_k+1-2=   24  |det|=2^e exactly: True
+   k= 5 q_k=   15 q_k+1=   41  v2(det)=   54  q_k+q_k+1-2=   54  |det|=2^e exactly: True
+   k=10 q_k=  571 q_k+1=  780  v2(det)= 1349  q_k+q_k+1-2= 1349  |det|=2^e exactly: True
+
+[0;2,(1,1,3)]:  levels k=2..10, q_K=1186
+   k= 2 q_k=    3 q_k+1=    5  v2(det)=    6  q_k+q_k+1-2=    6  |det|=2^e exactly: True
+   k= 3 q_k=    5 q_k+1=   18  v2(det)=   21  q_k+q_k+1-2=   21  |det|=2^e exactly: True
+   k= 4 q_k=   18 q_k+1=   23  v2(det)=   39  q_k+q_k+1-2=   39  |det|=2^e exactly: True
+   k= 5 q_k=   23 q_k+1=   41  v2(det)=   62  q_k+q_k+1-2=   62  |det|=2^e exactly: True
+   k= 9 q_k=  333 q_k+1= 1186  v2(det)= 1517  q_k+q_k+1-2= 1517  |det|=2^e exactly: True
+
+[0;(1,5)]:  levels k=2..7, q_K=329
+   k= 2 q_k=    6 q_k+1=    7  v2(det)=   11  q_k+q_k+1-2=   11  |det|=2^e exactly: True
+   k= 3 q_k=    7 q_k+1=   41  v2(det)=   46  q_k+q_k+1-2=   46  |det|=2^e exactly: True
+   k= 4 q_k=   41 q_k+1=   48  v2(det)=   87  q_k+q_k+1-2=   87  |det|=2^e exactly: True
+   k= 5 q_k=   48 q_k+1=  281  v2(det)=  327  q_k+q_k+1-2=  327  |det|=2^e exactly: True
+   k= 6 q_k=  281 q_k+1=  329  v2(det)=  608  q_k+q_k+1-2=  608  |det|=2^e exactly: True
+
+[0;1,3,(1)]:  levels k=2..14, q_K=1076
+   k= 2 q_k=    4 q_k+1=    5  v2(det)=    7  q_k+q_k+1-2=    7  |det|=2^e exactly: True
+   k= 3 q_k=    5 q_k+1=    9  v2(det)=   12  q_k+q_k+1-2=   12  |det|=2^e exactly: True
+   k= 4 q_k=    9 q_k+1=   14  v2(det)=   21  q_k+q_k+1-2=   21  |det|=2^e exactly: True
+   k= 5 q_k=   14 q_k+1=   23  v2(det)=   35  q_k+q_k+1-2=   35  |det|=2^e exactly: True
+   k=13 q_k=  665 q_k+1= 1076  v2(det)= 1739  q_k+q_k+1-2= 1739  |det|=2^e exactly: True
+
+[0;(2,3,5,7)]:  levels k=2..5, q_K=569
+   k= 2 q_k=    7 q_k+1=   37  v2(det)=   42  q_k+q_k+1-2=   42  |det|=2^e exactly: True
+   k= 3 q_k=   37 q_k+1=  266  v2(det)=  301  q_k+q_k+1-2=  301  |det|=2^e exactly: True
+   k= 4 q_k=  266 q_k+1=  569  v2(det)=  833  q_k+q_k+1-2=  833  |det|=2^e exactly: True
+
+[0;(1,1,4)]:  levels k=2..10, q_K=1121
+   k= 2 q_k=    2 q_k+1=    9  v2(det)=    9  q_k+q_k+1-2=    9  |det|=2^e exactly: True
+   k= 3 q_k=    9 q_k+1=   11  v2(det)=   18  q_k+q_k+1-2=   18  |det|=2^e exactly: True
+   k= 4 q_k=   11 q_k+1=   20  v2(det)=   29  q_k+q_k+1-2=   29  |det|=2^e exactly: True
+   k= 5 q_k=   20 q_k+1=   91  v2(det)=  109  q_k+q_k+1-2=  109  |det|=2^e exactly: True
+   k= 9 q_k=  919 q_k+1= 1121  v2(det)= 2038  q_k+q_k+1-2= 2038  |det|=2^e exactly: True
+
+[0;(7)]:  levels k=2..3, q_K=357
+   k= 2 q_k=   50 q_k+1=  357  v2(det)=  405  q_k+q_k+1-2=  405  |det|=2^e exactly: True
+
+=== totals (certified integer / exact-rational arithmetic throughout) ===
+(10)+Lemma 14+Def 16 consistency of P_k,Q_k :    83  exact
+Lemma 19  P_k+1 Q_k - P_k Q_k+1 = (-1)^k+1 2^(q_k+q_k+1-1) :    83  exact
+Q_k odd and gcd(P_k,Q_k)=1 (NOT stated in LS)              :    83  exact
+Lemma 21  v2(R_k+1 - R_k) = q_k+q_k+1-1                    :    83  exact
+q_k+q_k+1 strictly increasing (gives Lemma 21 from Lemma 20):    74  exact
+W_k (j>=1 prefix, length q_k) is a rotation of m_(p_k/q_k)  :    74  exact
+S_k = Phi(W_k^oo) has reduced denominator |2^q_k - 3^p_k|   :    74  exact
+S_k = (3 R_k + 1)/2                                        :    74  exact
+v2(adjacent determinant of S_k) = q_k+q_k+1-2              :    65  exact
+   of which |det| = 2^(q_k+q_k+1-2) EXACTLY                :    65
+

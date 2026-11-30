@@ -1,0 +1,21 @@
+convergents q_k: [1, 1, 2, 3, 8, 19, 65, 84, 485, 1054, 24727]
+using level k=9: q_k=1054, p_k=665, certified digit depth L_k = 25779
+
+first 40 Hensel digits of Phi(c_beta): 1001111110010001101110010111010110000000
+  n  distinct     2^n  missing  expected missing  full?  c_beta
+  1         2       2        0               0.0   True       2
+  2         4       4        0               0.0   True       3
+  3         8       8        0               0.0   True       4
+  4        16      16        0               0.0   True       5
+  5        32      32        0               0.0   True       6
+  6        64      64        0               0.0   True       7
+  7       128     128        0               0.0   True       8
+  8       256     256        0               0.0   True       9
+  9       512     512        0               0.0   True      10
+ 10      1024    1024        0               0.0   True      11
+ 11      2048    2048        0               0.0   True      12
+ 12      4092    4096        4               7.6  False      13
+ 13      7876    8192      316             352.7  False      14
+ 14     13059   16384     3325            3399.7  False      15
+
+(digits available: 25779; a length-n census needs about n + 2^n digits to be able to see all 2^n factors)

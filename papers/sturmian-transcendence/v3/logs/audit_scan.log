@@ -1,0 +1,41 @@
+slope          start levels   max gcd   nonunit gcds (k, q_k, gcd)
+[0;(1)]            0     15        23   k=5 q=8 gcd=7, k=9 q=55 gcd=23, k=15 q=987 gcd=5
+[0;(1)]            1     15         1   none
+[0;(2)]            0      7         1   none
+[0;(2)]            1      7         1   none
+[0;(1,1,2)]        0     12        37   k=5 q=12 gcd=37, k=11 q=456 gcd=13
+[0;(1,1,2)]        1     12         1   none
+[0;1,(2)]          0      8         1   none
+[0;1,(2)]          1      8         1   none
+[0;(1,2)]          0     11         1   none
+[0;(1,2)]          1     11         1   none
+[0;(1,3)]          0      9         1   none
+[0;(1,3)]          1      9         1   none
+[0;1,3,(1)]        0     14         5   k=15 q=1741 gcd=5
+[0;1,3,(1)]        1     14         1   none
+[0;(1,5)]          0      7         7   k=7 q=329 gcd=7
+[0;(1,5)]          1      7         1   none
+[0;(1,1,4)]        0     10       781   k=5 q=20 gcd=781, k=7 q=111 gcd=7, k=11 q=2040 gcd=451
+[0;(1,1,4)]        1     10         1   none
+[0;1,1,(1,2)]      0     12         7   k=9 q=153 gcd=7
+[0;1,1,(1,2)]      1     12         1   none
+[0;(1,4,2)]        0      7     10177   k=5 q=75 gcd=10177
+[0;(1,4,2)]        1      7         1   none
+[0;2,(1,1,3)]      0     10         1   none
+[0;2,(1,1,3)]      1     10         1   none
+
+--- aggregate ---
+start=0: 12 nonunit gcds across the scan, largest = 10177 (prime: True, log2 = 13.31)
+     [0;(1)]        k=5   q_k=8     gcd=7        kappa=4
+     [0;(1)]        k=9   q_k=55    gcd=23       kappa=33
+     [0;(1)]        k=15  q_k=987   gcd=5        kappa=609
+     [0;(1,1,2)]    k=5   q_k=12    gcd=37       kappa=6
+     [0;(1,1,2)]    k=11  q_k=456   gcd=13       kappa=264
+     [0;1,3,(1)]    k=15  q_k=1741  gcd=5        kappa=1363
+     [0;(1,5)]      k=7   q_k=329   gcd=7        kappa=280
+     [0;(1,1,4)]    k=5   q_k=20    gcd=781      kappa=10
+     [0;(1,1,4)]    k=7   q_k=111   gcd=7        kappa=60
+     [0;(1,1,4)]    k=11  q_k=2040  gcd=451      kappa=1120
+     [0;1,1,(1,2)]  k=9   q_k=153   gcd=7        kappa=96
+     [0;(1,4,2)]    k=5   q_k=75    gcd=10177    kappa=60
+start=1: 0 nonunit gcds across the scan, largest = 1

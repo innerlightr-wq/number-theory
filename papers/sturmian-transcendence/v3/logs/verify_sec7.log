@@ -1,0 +1,8 @@
+Lemma 7.3 (adjacent swap)        :     7741 (q,p) pairs, all identities hold
+Lemma 7.4 eq.(21), all splits    :   831435 checks, all exact
+Lemma 7.5 (carry commutator)     :     7741 pairs, exact
+Theorem 7.6 parity, rotations    :   823694 rotations, gcd = 1 throughout
+Theorem 7.6 valuation, rotations :   823694 rotations, gcd = 1 throughout
+valuation commutator -2^(S(V)-1) 3^(L(U)-1) : exact on all 7741 pairs
+
+TOTAL checks: 2494305

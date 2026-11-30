@@ -1,0 +1,8 @@
+Proposition 5.1 verified exactly for N = 1..47
+depth of the N-th truncation = S_N exactly, N = 1..45
+
+best exponent from a single truncation      : 0.950642  (N=43)
+best exponent over |u|,|v| <= 24 lattice combos: 1.684597  at (9, -10, 19, 17, 1091)
+
+Ridout threshold to cross: exponent > 2.
+Crossed: False

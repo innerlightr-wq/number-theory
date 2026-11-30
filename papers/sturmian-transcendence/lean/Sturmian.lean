@@ -44,4 +44,5 @@ import Sturmian.Rotation
 import Sturmian.Records
 import Sturmian.Floor
 import Sturmian.TierA
+import Sturmian.Coprime
 import Sturmian.Exponent

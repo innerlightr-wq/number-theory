@@ -1,0 +1,7 @@
+'Sturmian.cw_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.rotation_identity' depends on axioms: [propext, Quot.sound]
+'Sturmian.dvd_rotation_transfer' depends on axioms: [propext, Quot.sound]
+'Sturmian.wall_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.not_three_dvd_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.isUnit_of_dvd_wall_of_dvd_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sturmian.shadow_gcd_eq_one_of_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
