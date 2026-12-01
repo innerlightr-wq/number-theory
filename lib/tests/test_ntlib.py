@@ -25,6 +25,7 @@ def log3_2(D=400):
 print("ntlib tests")
 
 # --- Prop 2.1 isometry: v2(Phi(v)-Phi(w)) = lcp(v,w) ------------------------------
+# The isometry itself is Bernstein-Lagarias 1996; Prop 2.1 is where the paper records it.
 Nlo, Nhi, D = log3_2()
 c = c_gamma(Nlo, Nhi, D, 400)
 L = 300
@@ -40,7 +41,11 @@ for w in ([1,0,1], [1,1,0,1,0], c[:19], c[:84]):
     rhs = Fraction(c_w(w), 2 ** len(w) - 3 ** sum(w))
     check("periodic value, l=%d" % len(w), lhs == rhs)
 
-# --- depth identity  lcp(c_gamma, W^inf) = q_{k+1} + q_k - 2  (Appendix B) --------
+# --- initial-power identity  lcp(c_gamma, W_k^inf) = q_{k+1} + q_k - 2  (Appendix B) ---
+# W_k is the length-q_k prefix of c_gamma.  The identity is Berthe-Holton-Zamboni 2006
+# Sec. 4.2 (inherited); it has no parity split.  It is NOT the author's two-parity depth
+# law on 1c_beta ([P1] Thms 5.3, 8.3), which uses mechanical approximants and reads
+# q_n - 1 / q_n + q_{n+1} - 1.
 a = cf_pinned(Nlo, D)[1:]          # drop a_0 = 0
 conv = convergents(a)   # conv[i] = p_{i+1}/q_{i+1} in the paper's Convention 2.6 indexing
 c_long = c_gamma(Nlo, Nhi, D, 30000)
@@ -51,9 +56,9 @@ for k in range(2, 10):
         break
     dep = max_periodic_prefix(c_long, q)
     rows.append((q, q1, dep))
-    check("depth law at q_%d=%d (%s)" % (k+1, q, "odd" if (k+1) % 2 else "even"),
+    check("initial-power identity at q_%d=%d (%s)" % (k+1, q, "odd" if (k+1) % 2 else "even"),
           dep == q + q1 - 2, "got %d want %d" % (dep, q + q1 - 2))
-check("depth law checked at >= 6 levels, both parities", len(rows) >= 6)
+check("initial-power identity checked at >= 6 consecutive levels", len(rows) >= 6)
 
 # --- Step-2 height bound (9):  log2 H < A*l + log2(3l) + log2 3 -------------------
 import math
